@@ -401,4 +401,273 @@
             const auto = autoEl ? (parseFloat(autoEl.value) || 2.0) : 2.0;
 
             if
+     <script>
+    (function () {
+      var ADMIN_PASSCODE = "2026";
+      var balance = 1000;
+      var nextCrashMultiplier = 2.45;
+      var roundInterval = null;
+      var currentMult = 1.0;
+      var roundActive = false;
+      var registeredUser = null;
+      var paymentLink = "";
+      var deposits = [];
+
+      var bets = {
+        1: { active: false, stake: 0, auto: 2.0, cashedOut: false },
+        2: { active: false, stake: 0, auto: 1.5, cashedOut: false }
+      };
+
+      var balancePill = document.getElementById("balance-pill");
+      var liveMultEl = document.getElementById("live-multiplier");
+      var roundStatusEl = document.getElementById("round-status");
+      var roundSubtextEl = document.getElementById("round-subtext");
+
+      function updateBalanceUI() {
+        if (!balancePill) return;
+        balancePill.textContent = balance.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function renderDeposits() {
+        var listEl = document.getElementById("deposits-list");
+        if (!listEl) return;
+        if (!deposits.length) {
+          listEl.innerHTML = '<li style="color: #9ca3af;">Hakuna amana zilizorekodiwa bado.</li>';
+          return;
+        }
+        var html = "";
+        for (var i = 0; i < deposits.length; i++) {
+          var d = deposits[i];
+          html += '<li style="background:#0b1120; padding:0.45rem 0.65rem; border-radius:6px; border:1px solid #1f2937;">' +
+            d.phone + ' — <strong>' + d.amount + '</strong> (' + d.time + ')</li>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      function cashoutStaker(num) {
+        var b = bets[num];
+        var cashBtn = document.getElementById("cash-btn-" + num);
+        var infoEl = document.getElementById("info-" + num);
+        if (!b || !b.active || b.cashedOut || !roundActive) return;
+
+        b.cashedOut = true;
+        b.active = false;
+        var win = Math.round(b.stake * currentMult * 100) / 100;
+        balance += win;
+        updateBalanceUI();
+
+        if (cashBtn) cashBtn.disabled = true;
+        if (infoEl) {
+          infoEl.textContent = "Umechomoa Mdau " + num + " @ " + currentMult.toFixed(2) + "x (+" + win + ")";
+          infoEl.style.color = "#4ade80";
+        }
+      }
+
+      function startFlightRound() {
+        if (roundInterval || roundActive) return;
+        if (!liveMultEl || !roundStatusEl || !roundSubtextEl) return;
+
+        roundActive = true;
+        currentMult = 1.0;
+        var targetCrash = Number(nextCrashMultiplier);
+        if (!targetCrash || targetCrash < 1.2) {
+          targetCrash = 2.45;
+        }
+
+        liveMultEl.style.color = "#ffffff";
+        liveMultEl.textContent = "1.00x";
+        roundStatusEl.textContent = "INAENDELEA • INARUKA";
+        roundStatusEl.style.color = "#4ade80";
+        roundSubtextEl.textContent = "Ndege inaruka! Chomoa kabla haijaondoka.";
+
+        roundInterval = setInterval(function () {
+          currentMult = Math.round((currentMult + 0.05) * 100) / 100;
+          liveMultEl.textContent = currentMult.toFixed(2) + "x";
+
+          var stakerNums = [1, 2];
+          for (var i = 0; i < stakerNums.length; i++) {
+            var num = stakerNums[i];
+            var b = bets[num];
+            var autoEl = document.getElementById("auto-" + num);
+            var autoVal = autoEl ? parseFloat(autoEl.value) : 0;
+            if (b && b.active && !b.cashedOut && autoVal >= 1.1 && currentMult >= autoVal) {
+              cashoutStaker(num);
+            }
+          }
+
+          if (currentMult >= targetCrash) {
+            clearInterval(roundInterval);
+            roundInterval = null;
+            roundActive = false;
+
+            liveMultEl.textContent = "IMEONDOKA @ " + currentMult.toFixed(2) + "x";
+            liveMultEl.style.color = "#ef4444";
+            roundStatusEl.textContent = "RAUNDI IMEISHA";
+            roundStatusEl.style.color = "#ef4444";
+            roundSubtextEl.textContent = "Weka dau au gonga Anza Safari kwa raundi inayofuata";
+
+            for (var j = 0; j < stakerNums.length; j++) {
+              var sNum = stakerNums[j];
+              var sb = bets[sNum];
+              var cashBtn = document.getElementById("cash-btn-" + sNum);
+              var betBtn = document.getElementById("bet-btn-" + sNum);
+              var infoEl = document.getElementById("info-" + sNum);
+
+              if (cashBtn) cashBtn.disabled = true;
+              if (betBtn) betBtn.disabled = false;
+
+              if (sb && sb.active && !sb.cashedOut && infoEl) {
+                infoEl.textContent = "Umepoteza " + sb.stake + " kwenye Mdau " + sNum;
+                infoEl.style.color = "#ef4444";
+              }
+              if (sb) {
+                sb.active = false;
+                sb.cashedOut = false;
+              }
+            }
+
+            setTimeout(function () {
+              if (!roundActive && liveMultEl && roundStatusEl) {
+                liveMultEl.style.color = "#ffffff";
+                liveMultEl.textContent = "1.00x";
+                roundStatusEl.textContent = "TAYARI • ANZA";
+                roundStatusEl.style.color = "#4ade80";
+              }
+            }, 1800);
+          }
+        }, 120);
+      }
+
+      var flyBtn = document.getElementById("manual-fly-btn");
+      if (flyBtn) {
+        flyBtn.addEventListener("click", function () {
+          startFlightRound();
+        });
+      }
+
+      [1, 2].forEach(function (num) {
+        var betBtn = document.getElementById("bet-btn-" + num);
+        var cashBtn = document.getElementById("cash-btn-" + num);
+
+        if (betBtn) {
+          betBtn.addEventListener("click", function () {
+            var stakeEl = document.getElementById("stake-" + num);
+            var autoEl = document.getElementById("auto-" + num);
+            var infoEl = document.getElementById("info-" + num);
+            var stake = stakeEl ? parseFloat(stakeEl.value) : 0;
+            var auto = autoEl ? parseFloat(autoEl.value) : 2.0;
+            if (!auto || auto < 1.1) auto = 2.0;
+
+            if (!stake || stake < 10) {
+              if (infoEl) {
+                infoEl.textContent = "Dau la chini kabisa ni 10";
+                infoEl.style.color = "#f59e0b";
+              }
+              return;
+            }
+            if (stake > balance) {
+              if (infoEl) {
+                infoEl.textContent = "Salio halitoshi";
+                infoEl.style.color = "#ef4444";
+              }
+              return;
+            }
+
+            balance -= stake;
+            updateBalanceUI();
+            bets[num] = { active: true, stake: stake, auto: auto, cashedOut: false };
+            betBtn.disabled = true;
+            if (cashBtn) cashBtn.disabled = false;
+            if (infoEl) {
+              infoEl.textContent = "Dau lipo: " + stake + " (Kiotomatiki " + auto.toFixed(1) + "x)";
+              infoEl.style.color = "#f59e0b";
+            }
+            startFlightRound();
+          });
+        }
+
+        if (cashBtn) {
+          cashBtn.addEventListener("click", function () {
+            cashoutStaker(num);
+          });
+        }
+      });
+
+      var depBtn = document.getElementById("submit-deposit-btn");
+      if (depBtn) {
+        depBtn.addEventListener("click", function () {
+          var phoneEl = document.getElementById("deposit-phone");
+          var amtEl = document.getElementById("deposit-amount");
+          var msgEl = document.getElementById("deposit-msg");
+          var phone = (phoneEl && phoneEl.value ? phoneEl.value : "").trim() || "0700000000";
+          var amount = amtEl ? parseFloat(amtEl.value) : 0;
+
+          if (!msgEl) return;
+          if (!amount || amount < 10) {
+            msgEl.textContent = "Weka kiasi sahihi (angalau 10)";
+            msgEl.style.color = "#ef4444";
+            return;
+          }
+          balance += amount;
+          updateBalanceUI();
+          deposits.unshift({
+            phone: phone,
+            amount: amount,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          });
+          renderDeposits();
+          msgEl.textContent = "Umeweka " + amount + " (" + phone + ")";
+          msgEl.style.color = "#4ade80";
+          if (paymentLink) {
+            msgEl.innerHTML += ' • <a href="' + paymentLink + '" target="_blank" rel="noopener noreferrer" style="color:#f59e0b;">Fungua Kiungo cha Malipo</a>';
+          }
+        });
+      }
+
+      var wdBtn = document.getElementById("submit-withdraw-btn");
+      if (wdBtn) {
+        wdBtn.addEventListener("click", function () {
+          var phoneEl = document.getElementById("withdraw-phone");
+          var amtEl = document.getElementById("withdraw-amount");
+          var msgEl = document.getElementById("withdraw-msg");
+          var phone = (phoneEl && phoneEl.value ? phoneEl.value : "").trim();
+          var amount = amtEl ? parseFloat(amtEl.value) : 0;
+
+          if (!msgEl) return;
+          if (!phone || !amount || amount < 10) {
+            msgEl.textContent = "Weka namba ya simu na kiasi sahihi";
+            msgEl.style.color = "#ef4444";
+            return;
+          }
+          if (amount > balance) {
+            msgEl.textContent = "Salio halitoshi";
+            msgEl.style.color = "#ef4444";
+            return;
+          }
+          balance -= amount;
+          updateBalanceUI();
+          msgEl.textContent = "Ombi la kutoa " + amount + " limetumwa kwenda " + phone;
+          msgEl.style.color = "#f59e0b";
+        });
+      }
+
+      var regBtn = document.getElementById("register-btn");
+      if (regBtn) {
+        regBtn.addEventListener("click", function () {
+          var userEl = document.getElementById("auth-user");
+          var passEl = document.getElementById("auth-pass");
+          var msg = document.getElementById("auth-msg");
+          var badge = document.getElementById("user-session-badge");
+          var u = (userEl && userEl.value ? userEl.value : "").trim();
+          var p = (passEl && passEl.value ? passEl.value : "").trim();
+
+          if (!msg) return;
+          if (!u || !p) {
+            msg.textContent = "Weka jina/simu na nenosiri";
+            msg.style.color = "#ef4444";
+            return;
+    }
     
