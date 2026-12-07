@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tajibet | Tovuti Rasmi</title>
+  <title>Tajibet | Aviator</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
       margin: 0;
-      background: #f8fafc;
-      color: #1e293b;
+      background: #0b1120;
+      color: #f8fafc;
     }
     header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
       padding: 1rem;
+      position: sticky;
+      top: 0;
     }
     .nav-wrap {
       max-width: 1000px;
@@ -22,79 +24,136 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
     .logo {
-      font-weight: 700;
-      color: #0f4c81;
+      font-weight: 800;
+      color: #ef4444;
       text-decoration: none;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
     }
     nav a {
-      margin-left: 1rem;
+      margin-left: 0.9rem;
       text-decoration: none;
-      color: #1e293b;
-      font-weight: 500;
+      color: #e5e7eb;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover {
+      color: #f59e0b;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <a href="#home" class="logo">Tajibet</a>
+      <a href="#home" class="logo">TAJIBET • AVIATOR</a>
       <nav>
         <a href="#home">Nyumbani</a>
-        <a href="#services">Huduma</a>
+        <a href="#features">Mwongozo</a>
         <a href="#contact">Wasiliana</a>
       </nav>
     </div>
   </header>
     <main style="max-width: 1000px; margin: auto; padding: 1.5rem 1rem;">
-    <section id="home" style="background: #0f4c81; color: #ffffff; padding: 2rem; border-radius: 10px; margin-bottom: 1.5rem;">
-      <h1 style="margin: 0 0 0.5rem 0; font-size: 1.8rem;">Karibu Tajibet</h1>
-      <p style="margin: 0 0 1rem 0;">Tovuti inayozingatia mpangilio safi, kasi, na muonekano mzuri kwenye simu na kompyuta.</p>
+    <section id="home" style="background: linear-gradient(135deg, #111827, #1e293b); border: 1px solid #334155; color: #f8fafc; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+      <h1 style="margin: 0 0 0.5rem 0; font-size: 1.8rem; color: #f8fafc;">Tajibet Aviator</h1>
+      <p style="margin: 0 0 1.25rem 0; color: #cbd5e1;">Jifunze mpangilio, muundo unaobadilika (responsive), na misingi ya uzoefu wa mchezo wa Aviator kwa muundo mwepesi na wa haraka.</p>
+
+      <div style="background: #0b1120; border: 1px solid #374151; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem;">
+        <div style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.35rem;">DEMO MULTIPLIER (MFANO WA MUONEKANO)</div>
+        <div id="multiplier-display" style="font-size: 2.2rem; font-weight: 800; color: #ef4444; margin-bottom: 0.75rem;">1.00x</div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button id="start-demo-btn" type="button" style="background: #ef4444; color: #ffffff; border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 700; cursor: pointer;">Anza Demo</button>
+          <button id="stop-demo-btn" type="button" style="background: #f59e0b; color: #0f172a; border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 700; cursor: pointer;">Simamisha</button>
+        </div>
+      </div>
+
       <a href="#contact" style="display: inline-block; background: #f59e0b; color: #0f172a; padding: 0.65rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 700;">Wasiliana Nasi</a>
     </section>
 
-    <section id="services" style="margin-bottom: 1.5rem;">
-      <h2 style="color: #0f4c81; margin-bottom: 0.75rem;">Huduma na Taratibu</h2>
+    <section id="features" style="margin-bottom: 1.5rem;">
+      <h2 style="color: #f59e0b; margin-bottom: 0.75rem;">Vipengele na Taratibu Muhimu</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
-          <h3 style="margin: 0 0 0.4rem 0;">Responsive Layout</h3>
-          <p style="margin: 0;">Inajipanga vizuri kwenye skrini ndogo za simu na skrini kubwa.</p>
+        <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0; color: #f8fafc;">Responsive Layout</h3>
+          <p style="margin: 0; color: #cbd5e1;">Inajipanga vizuri kwenye skrini ndogo za simu na skrini kubwa bila kuvuruga mpangilio.</p>
         </div>
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
-          <h3 style="margin: 0 0 0.4rem 0;">Muundo Mwepesi</h3>
-          <p style="margin: 0;">Hupakia haraka bila kuhitaji mafaili mengi mazito.</p>
+        <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0; color: #f8fafc;">Muundo Mwepesi</h3>
+          <p style="margin: 0; color: #cbd5e1;">Hupakia haraka kwenye mtandao wowote bila kuhitaji mafaili mengi mazito.</p>
+        </div>
+        <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0; color: #f8fafc;">Uthibitishaji wa Fomu</h3>
+          <p style="margin: 0; color: #cbd5e1;">Hukagua taarifa za mtumiaji vizuri kabla ya kuonyesha mrejesho wa ujumbe.</p>
         </div>
       </div>
     </section>
     </main>
-      <section id="contact" style="max-width: 1000px; margin: 0 auto 2rem auto; padding: 0 1rem;">
-    <h2 style="color: #0f4c81; margin-bottom: 0.75rem;">Wasiliana Nasi</h2>
-    <form id="contact-form" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; display: grid; gap: 0.85rem; max-width: 560px;">
+      <main style="max-width: 1000px; margin: auto; padding: 1.5rem 1rem;">
+    <section id="home" style="background: linear-gradient(135deg, #111827, #1e293b); border: 1px solid #334155; color: #f8fafc; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+      <h1 style="margin: 0 0 0.5rem 0; font-size: 1.8rem; color: #f8fafc;">Tajibet Aviator</h1>
+      <p style="margin: 0 0 1.25rem 0; color: #cbd5e1;">Jifunze mpangilio, muundo unaobadilika (responsive), na misingi ya uzoefu wa mchezo wa Aviator kwa muundo mwepesi na wa haraka.</p>
+
+      <div style="background: #0b1120; border: 1px solid #374151; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem;">
+        <div style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.35rem;">DEMO MULTIPLIER (MFANO WA MUONEKANO)</div>
+        <div id="multiplier-display" style="font-size: 2.2rem; font-weight: 800; color: #ef4444; margin-bottom: 0.75rem;">1.00x</div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button id="start-demo-btn" type="button" style="background: #ef4444; color: #ffffff; border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 700; cursor: pointer;">Anza Demo</button>
+          <button id="stop-demo-btn" type="button" style="background: #f59e0b; color: #0f172a; border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 700; cursor: pointer;">Simamisha</button>
+        </div>
+      </div>
+
+      <a href="#contact" style="display: inline-block; background: #f59e0b; color: #0f172a; padding: 0.65rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 700;">Wasiliana Nasi</a>
+    </section>
+
+    <section id="features" style="margin-bottom: 1.5rem;">
+      <h2 style="color: #f59e0b; margin-bottom: 0.75rem;">Vipengele na Taratibu Muhimu</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0; color: #f8fafc;">Responsive Layout</h3>
+          <p style="margin: 0; color: #cbd5e1;">Inajipanga vizuri kwenye skrini ndogo za simu na skrini kubwa bila kuvuruga mpangilio.</p>
+        </div>
+        <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0; color: #f8fafc;">Muundo Mwepesi</h3>
+          <p style="margin: 0; color: #cbd5e1;">Hupakia haraka kwenye mtandao wowote bila kuhitaji mafaili mengi mazito.</p>
+        </div>
+        <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0; color: #f8fafc;">Uthibitishaji wa Fomu</h3>
+          <p style="margin: 0; color: #cbd5e1;">Hukagua taarifa za mtumiaji vizuri kabla ya kuonyesha mrejesho wa ujumbe.</p>
+        </div>
+      </div>
+    </section>
+      </main>
+        <section id="contact" style="max-width: 1000px; margin: 0 auto 2rem auto; padding: 0 1rem;">
+    <h2 style="color: #f59e0b; margin-bottom: 0.75rem;">Wasiliana Nasi</h2>
+    <form id="contact-form" style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1.25rem; display: grid; gap: 0.85rem; max-width: 560px;">
       <div>
-        <label for="name" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Jina</label>
-        <input id="name" name="name" type="text" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+        <label for="name" style="display: block; font-weight: 600; margin-bottom: 0.25rem; color: #f8fafc;">Jina</label>
+        <input id="name" name="name" type="text" required style="width: 100%; padding: 0.6rem; border: 1px solid #374151; border-radius: 6px; box-sizing: border-box; background: #0b1120; color: #f8fafc;" />
       </div>
       <div>
-        <label for="email" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Barua Pepe</label>
-        <input id="email" name="email" type="email" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+        <label for="email" style="display: block; font-weight: 600; margin-bottom: 0.25rem; color: #f8fafc;">Barua Pepe</label>
+        <input id="email" name="email" type="email" required style="width: 100%; padding: 0.6rem; border: 1px solid #374151; border-radius: 6px; box-sizing: border-box; background: #0b1120; color: #f8fafc;" />
       </div>
       <div>
-        <label for="message" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Ujumbe</label>
-        <textarea id="message" name="message" rows="4" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+        <label for="message" style="display: block; font-weight: 600; margin-bottom: 0.25rem; color: #f8fafc;">Ujumbe</label>
+        <textarea id="message" name="message" rows="4" required style="width: 100%; padding: 0.6rem; border: 1px solid #374151; border-radius: 6px; box-sizing: border-box; background: #0b1120; color: #f8fafc;"></textarea>
       </div>
-      <button type="submit" style="background: #0f4c81; color: #ffffff; border: none; padding: 0.7rem 1.2rem; border-radius: 6px; font-weight: 700; cursor: pointer;">Tuma</button>
-      <p id="status" style="margin: 0; font-weight: 600; color: #0f4c81;"></p>
+      <button type="submit" style="background: #ef4444; color: #ffffff; border: none; padding: 0.7rem 1.2rem; border-radius: 6px; font-weight: 700; cursor: pointer;">Tuma</button>
+      <p id="status" style="margin: 0; font-weight: 600; color: #f59e0b;"></p>
     </form>
   </section>
 
-  <footer style="background: #ffffff; border-top: 1px solid #e2e8f0; padding: 1.25rem 1rem; text-align: center; color: #475569;">
-    <p style="margin: 0;">&copy; <span id="yr">2026</span> Tajibet. Haki zote zimehifadhiwa.</p>
+  <footer style="background: #111827; border-top: 1px solid #1f2937; padding: 1.25rem 1rem; text-align: center; color: #9ca3af;">
+    <p style="margin: 0;">&copy; <span id="yr">2026</span> Tajibet Aviator. Haki zote zimehifadhiwa.</p>
   </footer>
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
+
     const f = document.getElementById("contact-form");
     const s = document.getElementById("status");
     f.addEventListener("submit", function (e) {
@@ -102,6 +161,37 @@
       s.textContent = "Asante! Ujumbe wako umepokelewa.";
       f.reset();
     });
+
+    const displayEl = document.getElementById("multiplier-display");
+    const startBtn = document.getElementById("start-demo-btn");
+    const stopBtn = document.getElementById("stop-demo-btn");
+    let timer = null;
+    let current = 1.0;
+
+    if (displayEl && startBtn && stopBtn) {
+      startBtn.addEventListener("click", function () {
+        if (timer) return;
+        current = 1.0;
+        displayEl.textContent = current.toFixed(2) + "x";
+        timer = setInterval(function () {
+          current += 0.05;
+          displayEl.textContent = current.toFixed(2) + "x";
+          if (current >= 5.0) {
+            clearInterval(timer);
+            timer = null;
+            displayEl.textContent = "Crashed @ " + current.toFixed(2) + "x";
+          }
+        }, 120);
+      });
+
+      stopBtn.addEventListener("click", function () {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          displayEl.textContent = "Imesimama @ " + current.toFixed(2) + "x";
+        }
+      });
+    }
   </script>
 </body>
 </html>
