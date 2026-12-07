@@ -110,6 +110,10 @@
       padding: 8px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 800;
       display: flex; justify-content: space-between; align-items: center;
     }
+    .gateway-box {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; margin-top: 8px; font-size: 0.78rem; color: #d1d5db;
+    }
     hr.divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
   </style>
 </head>
@@ -183,7 +187,7 @@
     </div>
   </div>
 
-  <!-- Sanduku Tofauti la Kuweka Pesa (Namba ya Simu & Kiasi) -->
+  <!-- Sanduku Tofauti la Kuweka Pesa -->
   <div id="depositModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -199,7 +203,8 @@
         <option value="Kiungo cha Malipo (Payment Link)">Kiungo cha Malipo (Payment Link)</option>
       </select>
       <label>Kiasi cha Kuweka</label>
-      <input id="depositAmount" type="number" min="1" step="1" value="1000" />
+      <input id="depositAmount" type="number" min="1" step="1" placeholder="Weka kiasi cha pesa" />
+      <div id="depositGatewayInfo" class="gateway-box" style="display:none;"></div>
       <div class="row">
         <button class="green" style="flex:1" onclick="processTransaction('deposit')">Thibitisha Kuweka Pesa</button>
       </div>
@@ -207,7 +212,7 @@
     </div>
   </div>
 
-  <!-- Sanduku Tofauti la Kutoa Pesa (Namba ya Simu & Kiasi) -->
+  <!-- Sanduku Tofauti la Kutoa Pesa -->
   <div id="withdrawModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -223,7 +228,7 @@
         <option value="Kiungo cha Malipo (Payment Link)">Kiungo cha Malipo (Payment Link)</option>
       </select>
       <label>Kiasi cha Kutoa</label>
-      <input id="withdrawAmount" type="number" min="1" step="1" value="500" />
+      <input id="withdrawAmount" type="number" min="1" step="1" placeholder="Weka kiasi cha kutoa" />
       <div class="row">
         <button class="amber" style="flex:1" onclick="processTransaction('withdraw')">Thibitisha Kutoa Pesa</button>
       </div>
@@ -289,7 +294,7 @@
       <div id="adminDepositsList" class="tx-list"></div>
     </div>
         </div>
-          <script>
+    <script>
     const SECRET_PASSCODE = "979254";
 
     function generateCrashMultiplier() {
@@ -338,6 +343,65 @@
       ).join("");
     }
 
+    function refreshGatewayInfo() {
+      const box = document.getElementById("depositGatewayInfo");
+      if (!box) return;
+      if (state.gatewayUrl) {
+        box.style.display = "block";
+        box.innerHTML = `Kiungo cha Malipo Kimeunganishwa: <strong>${state.gatewayUrl}</strong>`;
+      } else {
+        box.style.display = "none";
+        box.innerHTML = "";
+      }
+    }
+
+    function recordConnectedDeposit({ customer, phone, amount, source, creditBalance = true }) {
+      const cleanAmount = parseFloat(amount);
+      if (isNaN(cleanAmount) || cleanAmount <= 0) return false;
+      const cleanPhone = (phone || customer || "Namba Haijawekwa").toString().trim();
+      const cleanCustomer = (customer || cleanPhone || "Mteja").toString().trim();
+      const nowTime = new Date().toLocaleTimeString();
+
+      if (creditBalance) {
+        state.balance += cleanAmount;
+      }
+      state.deposits.unshift({
+        customer: cleanCustomer,
+        phone: cleanPhone,
+        source: source || (state.gatewayUrl ? `Malipo (${state.gatewayUrl})` : "Mfumo wa Malipo"),
+        amount: cleanAmount,
+        time: nowTime
+      });
+      renderBalance();
+      renderDepositsList();
+      return true;
+    }
+
+    // Inaruhusu kiungo cha malipo kilichounganishwa (iframe/popup) kutuma amana ya mteja moja kwa moja
+    window.simbabetRecordPayment = function(payload) {
+      if (!payload) return false;
+      return recordConnectedDeposit({
+        customer: payload.customer || payload.name || payload.phone,
+        phone: payload.phone || payload.msisdn || payload.customer,
+        amount: payload.amount,
+        source: payload.source || (state.gatewayUrl ? `Malipo (${state.gatewayUrl})` : "Malipo ya Mteja"),
+        creditBalance: payload.creditBalance !== false
+      });
+    };
+
+    window.addEventListener("message", (event) => {
+      const data = event && event.data;
+      if (data && data.type === "SIMBABET_PAYMENT_SUCCESS") {
+        recordConnectedDeposit({
+          customer: data.customer || data.phone,
+          phone: data.phone || data.customer,
+          amount: data.amount,
+          source: data.source || (state.gatewayUrl ? `Malipo (${state.gatewayUrl})` : "Malipo ya Mteja"),
+          creditBalance: data.creditBalance !== false
+        });
+      }
+    });
+
     let tajibetTaps = [];
     document.getElementById("tajibetTrigger").addEventListener("click", () => {
       const now = Date.now();
@@ -367,7 +431,10 @@
       openModal("adminModal");
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function openModal(id) {
+      if (id === "depositModal") refreshGatewayInfo();
+      document.getElementById(id).classList.add("open");
+    }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function updateAuthUI() {
@@ -448,13 +515,12 @@
     function processTransaction(type) {
       const isDeposit = type === "deposit";
       const phoneEl = document.getElementById(isDeposit ? "depositPhone" : "withdrawPhone");
-      const phone = phoneEl.value.trim() || state.user || "Hakuna Namba";
+      const amountEl = document.getElementById(isDeposit ? "depositAmount" : "withdrawAmount");
+      const phone = phoneEl.value.trim();
       const method = document.getElementById(isDeposit ? "depositMethod" : "withdrawMethod").value;
-      const amount = parseFloat(document.getElementById(isDeposit ? "depositAmount" : "withdrawAmount").value);
+      const amount = parseFloat(amountEl.value);
 
-      if (!phoneEl.value.trim() && !state.user) {
-        return alert("Tafadhali weka namba ya simu.");
-      }
+      if (!phone) return alert("Tafadhali weka namba ya simu.");
       if (isNaN(amount) || amount <= 0) return alert("Weka kiasi sahihi.");
       if (!isDeposit && amount > state.balance) return alert("Salio halitoshi kutoa kiasi hiki.");
 
@@ -462,36 +528,29 @@
       const customer = state.user || phone;
 
       if (isDeposit) {
-        state.balance += amount;
-        const linkLabel = state.gatewayUrl ? `Malipo (${state.gatewayUrl})` : method;
-        state.deposits.unshift({
+        const sourceLabel = state.gatewayUrl ? `${method} (${state.gatewayUrl})` : method;
+        recordConnectedDeposit({
           customer,
           phone,
-          source: linkLabel,
           amount,
-          time: nowTime
+          source: sourceLabel,
+          creditBalance: true
         });
-        renderDepositsList();
         alert(`Umeweka ${amount.toFixed(2)} ${state.currency} kupitia namba ${phone}.`);
       } else {
         state.balance -= amount;
-        state.withdrawals.unshift({
-          customer,
-          phone,
-          method,
-          amount,
-          time: nowTime
-        });
+        state.withdrawals.unshift({ customer, phone, method, amount, time: nowTime });
         renderWithdrawalsList();
+        renderBalance();
         alert(`Umetoa ${amount.toFixed(2)} ${state.currency} kwenda namba ${phone}.`);
       }
-      renderBalance();
     }
 
     function savePaymentSettings() {
       state.currency = document.getElementById("cfgCurrency").value.trim() || "TZS";
       state.gatewayUrl = document.getElementById("cfgGatewayUrl").value.trim();
       state.gatewayKey = document.getElementById("cfgGatewayKey").value.trim();
+      refreshGatewayInfo();
       renderBalance();
       renderStakers();
       renderDepositsList();
@@ -505,21 +564,18 @@
       const note = document.getElementById("bonusNoteInput").value.trim() || "Bonasi ya Admin";
       if (isNaN(amount) || amount <= 0) return alert("Weka kiasi cha bonasi.");
 
-      state.balance += amount;
-      state.deposits.unshift({
+      recordConnectedDeposit({
         customer,
         phone: customer,
-        source: `BONASI (${note})`,
         amount,
-        time: new Date().toLocaleTimeString()
+        source: `BONASI (${note})`,
+        creditBalance: true
       });
-      renderBalance();
-      renderDepositsList();
       document.getElementById("bonusAmountInput").value = "";
       document.getElementById("bonusNoteInput").value = "";
       alert(`Bonasi ya ${amount.toFixed(2)} ${state.currency} imetumwa kwa ${customer}.`);
     }
-                function renderBalance() {
+          function renderBalance() {
       document.getElementById("balanceDisplay").textContent = state.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById("currencyDisplay").textContent = state.currency;
     }
@@ -609,17 +665,17 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      // Ndege inabaki katikati ya ubao ikicheza juu na chini bila kwenda moja kwa moja hadi mwisho
-      const midX = w * 0.5 + Math.sin(elapsedSec * 1.4) * (w * 0.06);
-      const bobY = h * 0.52 + Math.sin(elapsedSec * 3.1) * 26 + Math.cos(elapsedSec * 1.9) * 14;
-      const tiltAngle = Math.cos(elapsedSec * 3.1) * 0.24;
+      // Ndege inabaki eneo la katikati ikicheza juu na chini bila kwenda moja kwa moja hadi mwisho
+      const midX = w * 0.5 + Math.sin(elapsedSec * 1.45) * (w * 0.055);
+      const bobY = h * 0.52 + Math.sin(elapsedSec * 3.2) * 26 + Math.cos(elapsedSec * 1.85) * 14;
+      const tiltAngle = Math.cos(elapsedSec * 3.2) * 0.25;
 
-      const planeX = flewAway ? Math.min(w - 28, midX + 35) : midX;
-      const planeY = flewAway ? 26 : bobY;
+      const planeX = flewAway ? Math.min(w * 0.68, midX + 26) : midX;
+      const planeY = flewAway ? 24 : bobY;
 
       ctx.save();
       ctx.translate(planeX, planeY);
-      ctx.rotate(flewAway ? -0.55 : tiltAngle);
+      ctx.rotate(flewAway ? -0.58 : tiltAngle);
       ctx.fillStyle = flewAway ? "#f87171" : "#fb7185";
       ctx.beginPath();
       ctx.moveTo(15, 0);
@@ -703,6 +759,7 @@
     renderDepositsList();
     renderWithdrawalsList();
     renderNextThreeMultipliers();
+    refreshGatewayInfo();
     drawUnpredictableStage(0, false);
   </script>
 </body>
