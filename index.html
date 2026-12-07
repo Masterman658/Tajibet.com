@@ -43,7 +43,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
     .wallet-pill {
@@ -106,16 +106,17 @@
     </div>
   </header>
     <main class="app-wrap">
-    <section class="panel" style="background: radial-gradient(circle at top, #1e1b4b, #090d16 70%); border-color: #27272a;">
+    <section class="panel" style="background: radial-gradient(circle at top, #270914, #090d16 70%); border-color: #27272a;">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
-        <span style="font-size: 0.8rem; color: #9ca3af; font-weight: 700;">AVIATOR LIVE</span>
-        <span id="round-status" style="font-size: 0.82rem; color: #f59e0b; font-weight: 700;">READY FOR ROUND</span>
+        <span style="font-size: 0.8rem; color: #f87171; font-weight: 800; letter-spacing: 0.5px;">AVIATOR LIVE</span>
+        <span id="round-status" style="font-size: 0.82rem; color: #4ade80; font-weight: 700;">ACTIVE • READY</span>
       </div>
 
-      <div style="text-align: center; padding: 2.2rem 1rem; border: 1px dashed #3f3f46; border-radius: 12px; background: rgba(9, 13, 22, 0.65);">
-        <div id="plane-badge" style="font-size: 1.5rem; margin-bottom: 0.25rem;">✈️</div>
+      <div style="text-align: center; padding: 2.1rem 1rem; border: 1px solid #27272a; border-radius: 12px; background: rgba(9, 13, 22, 0.72);">
+        <div id="plane-badge" style="font-size: 1.6rem; margin-bottom: 0.25rem;">✈️</div>
         <div id="live-multiplier" style="font-size: 3rem; font-weight: 900; color: #ffffff; letter-spacing: 1px;">1.00x</div>
-        <div id="round-subtext" style="font-size: 0.85rem; color: #9ca3af; margin-top: 0.35rem;">Place bets on Staker 1 or Staker 2</div>
+        <div id="round-subtext" style="font-size: 0.85rem; color: #9ca3af; margin-top: 0.35rem;">Place bets or tap Start Flight</div>
+        <button type="button" id="manual-fly-btn" class="btn-sm btn-red" style="margin-top: 0.85rem; padding: 0.55rem 1.15rem;">Start Flight</button>
       </div>
     </section>
 
@@ -124,11 +125,11 @@
       <div class="panel" style="display: grid; gap: 0.75rem;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong style="color: #f8fafc;">STAKER 1</strong>
-          <span style="font-size: 0.75rem; color: #9ca3af;">Manual / Cashout</span>
+          <span style="font-size: 0.75rem; color: #9ca3af;">Bet / Auto Cashout</span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
           <div>
-            <label for="stake-1" style="display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.2rem;">Stake (KES)</label>
+            <label for="stake-1" style="display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.2rem;">Stake</label>
             <input id="stake-1" type="number" value="100" min="10" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff; font-weight: 700;" />
           </div>
           <div>
@@ -147,11 +148,11 @@
       <div class="panel" style="display: grid; gap: 0.75rem;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong style="color: #f8fafc;">STAKER 2</strong>
-          <span style="font-size: 0.75rem; color: #9ca3af;">Manual / Cashout</span>
+          <span style="font-size: 0.75rem; color: #9ca3af;">Bet / Auto Cashout</span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
           <div>
-            <label for="stake-2" style="display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.2rem;">Stake (KES)</label>
+            <label for="stake-2" style="display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.2rem;">Stake</label>
             <input id="stake-2" type="number" value="200" min="10" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff; font-weight: 700;" />
           </div>
           <div>
@@ -166,12 +167,13 @@
         <div id="info-2" style="font-size: 0.8rem; color: #9ca3af;">No active bet on Staker 2</div>
       </div>
     </section>
-        <!-- DEPOSIT & WITHDRAWAL -->
+
+    <!-- DEPOSIT & WITHDRAWAL -->
     <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
       <div id="deposit-box" class="panel" style="display: grid; gap: 0.6rem;">
         <h3 style="color: #4ade80; font-size: 1rem;">Deposit</h3>
         <input id="deposit-phone" type="text" placeholder="Phone (e.g. 0712345678)" style="padding: 0.55rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
-        <input id="deposit-amount" type="number" placeholder="Amount (KES)" min="10" style="padding: 0.55rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
+        <input id="deposit-amount" type="number" placeholder="Amount" min="10" style="padding: 0.55rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
         <button type="button" id="submit-deposit-btn" class="btn-sm btn-green" style="padding: 0.65rem;">Confirm Deposit</button>
         <div id="deposit-msg" style="font-size: 0.8rem; color: #9ca3af;"></div>
       </div>
@@ -179,13 +181,13 @@
       <div id="withdraw-box" class="panel" style="display: grid; gap: 0.6rem;">
         <h3 style="color: #f59e0b; font-size: 1rem;">Withdraw</h3>
         <input id="withdraw-phone" type="text" placeholder="Phone (e.g. 0712345678)" style="padding: 0.55rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
-        <input id="withdraw-amount" type="number" placeholder="Amount (KES)" min="10" style="padding: 0.55rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
+        <input id="withdraw-amount" type="number" placeholder="Amount" min="10" style="padding: 0.55rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
         <button type="button" id="submit-withdraw-btn" class="btn-sm btn-amber" style="padding: 0.65rem;">Request Withdrawal</button>
         <div id="withdraw-msg" style="font-size: 0.8rem; color: #9ca3af;"></div>
       </div>
     </section>
 
-    <!-- LOGIN / REGISTER -->
+    <!-- REGISTER & LOG IN -->
     <section id="auth-box" class="panel" style="display: grid; gap: 0.65rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
         <h3 style="color: #f8fafc; font-size: 1rem;">Account (Register / Log In)</h3>
@@ -201,12 +203,25 @@
       </div>
       <div id="auth-msg" style="font-size: 0.8rem; color: #9ca3af;"></div>
     </section>
+        <!-- PASSCODE PROMPT AFTER 3 TAPS ON TAJIBET -->
+    <section id="passcode-gate" class="panel" style="display: none; border-color: #f59e0b; background: #141118; gap: 0.65rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="color: #f59e0b; font-size: 1rem;">ADMIN PASSCODE REQUIRED</h3>
+        <button type="button" id="cancel-passcode-btn" class="btn-sm">Cancel</button>
+      </div>
+      <p style="font-size: 0.8rem; color: #cbd5e1;">Enter passcode to unlock Tajibet Settings (default: <code>2026</code>).</p>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <input id="admin-passcode-input" type="password" placeholder="Enter Passcode" style="flex: 1; min-width: 150px; padding: 0.55rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
+        <button type="button" id="unlock-admin-btn" class="btn-sm btn-amber" style="padding: 0.55rem 1rem;">Unlock</button>
+      </div>
+      <div id="passcode-error" style="font-size: 0.8rem; color: #ef4444;"></div>
+    </section>
 
-    <!-- SECRET 3-TAP SETTINGS / ADMIN PANEL -->
+    <!-- SECRET SETTINGS / ADMIN PANEL (UNLOCKED ONLY VIA PASSCODE) -->
     <section id="admin-settings-panel" class="panel" style="display: none; border-color: #ef4444; background: #13111c; gap: 0.9rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
         <h3 style="color: #ef4444; font-size: 1.05rem;">TAJIBET SETTINGS (ADMIN)</h3>
-        <button type="button" id="close-admin-btn" class="btn-sm">Close</button>
+        <button type="button" id="close-admin-btn" class="btn-sm">Lock & Close</button>
       </div>
 
       <!-- 1. Next Round Predictor Multiplier -->
@@ -234,7 +249,7 @@
         <label style="font-size: 0.82rem; color: #cbd5e1; font-weight: 700;">Give Bonus to Customer</label>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
           <input id="bonus-customer" type="text" placeholder="Customer phone / ID" style="flex: 1; min-width: 140px; padding: 0.5rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
-          <input id="bonus-amount" type="number" placeholder="Bonus KES" min="1" style="width: 120px; padding: 0.5rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
+          <input id="bonus-amount" type="number" placeholder="Bonus Amount" min="1" style="width: 130px; padding: 0.5rem; border-radius: 6px; border: 1px solid #374151; background: #0b1120; color: #ffffff;" />
           <button type="button" id="give-bonus-btn" class="btn-sm btn-green">Send Bonus</button>
         </div>
         <div id="bonus-log" style="font-size: 0.8rem; color: #4ade80;"></div>
@@ -252,6 +267,7 @@
 
   <script>
     (function () {
+      const ADMIN_PASSCODE = "2026";
       let balance = 1000;
       let nextCrashMultiplier = 2.45;
       let roundInterval = null;
@@ -272,17 +288,19 @@
       const roundSubtextEl = document.getElementById("round-subtext");
 
       function updateBalanceUI() {
-        balancePill.textContent = "KES " + balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (!balancePill) return;
+        balancePill.textContent = balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       function renderDeposits() {
         const listEl = document.getElementById("deposits-list");
+        if (!listEl) return;
         if (!deposits.length) {
           listEl.innerHTML = '<li style="color: #9ca3af;">No deposits recorded yet.</li>';
           return;
         }
         listEl.innerHTML = deposits
-          .map((d) => `<li style="background:#0b1120; padding:0.45rem 0.65rem; border-radius:6px; border:1px solid #1f2937;">${d.phone} — <strong>KES ${d.amount}</strong> (${d.time})</li>`)
+          .map((d) => `<li style="background:#0b1120; padding:0.45rem 0.65rem; border-radius:6px; border:1px solid #1f2937;">${d.phone} — <strong>${d.amount}</strong> (${d.time})</li>`)
           .join("");
       }
 
@@ -290,24 +308,32 @@
         const b = bets[num];
         const cashBtn = document.getElementById("cash-btn-" + num);
         const infoEl = document.getElementById("info-" + num);
-        if (!b.active || b.cashedOut || !roundActive) return;
+        if (!b || !b.active || b.cashedOut || !roundActive) return;
         b.cashedOut = true;
         b.active = false;
         const win = +(b.stake * currentMult).toFixed(2);
         balance += win;
         updateBalanceUI();
-        cashBtn.disabled = true;
-        infoEl.textContent = `Cashed out Staker ${num} @ ${currentMult.toFixed(2)}x (+KES ${win})`;
-        infoEl.style.color = "#4ade80";
+        if (cashBtn) cashBtn.disabled = true;
+        if (infoEl) {
+          infoEl.textContent = `Cashed out Staker ${num} @ ${currentMult.toFixed(2)}x (+${win})`;
+          infoEl.style.color = "#4ade80";
+        }
       }
 
       function startRoundIfNeeded() {
-        if (roundInterval) return;
+        if (roundInterval || roundActive) return;
+        if (!liveMultEl || !roundStatusEl || !roundSubtextEl) return;
+
         roundActive = true;
         currentMult = 1.0;
-        roundStatusEl.textContent = "FLYING";
+        const targetCrash = Math.max(1.2, Number(nextCrashMultiplier) || 2.45);
+
+        liveMultEl.style.color = "#ffffff";
+        liveMultEl.textContent = "1.00x";
+        roundStatusEl.textContent = "ACTIVE • FLYING";
         roundStatusEl.style.color = "#4ade80";
-        roundSubtextEl.textContent = "Cash out before the plane flies away!";
+        roundSubtextEl.textContent = "Plane is flying! Cash out before it flies away.";
 
         roundInterval = setInterval(() => {
           currentMult = +(currentMult + 0.05).toFixed(2);
@@ -315,13 +341,14 @@
 
           [1, 2].forEach((num) => {
             const b = bets[num];
-            const autoVal = parseFloat(document.getElementById("auto-" + num).value) || 0;
-            if (b.active && !b.cashedOut && autoVal >= 1.1 && currentMult >= autoVal) {
+            const autoEl = document.getElementById("auto-" + num);
+            const autoVal = autoEl ? (parseFloat(autoEl.value) || 0) : 0;
+            if (b && b.active && !b.cashedOut && autoVal >= 1.1 && currentMult >= autoVal) {
               cashoutStaker(num);
             }
           });
 
-          if (currentMult >= nextCrashMultiplier) {
+          if (currentMult >= targetCrash) {
             clearInterval(roundInterval);
             roundInterval = null;
             roundActive = false;
@@ -329,70 +356,92 @@
             liveMultEl.style.color = "#ef4444";
             roundStatusEl.textContent = "ROUND ENDED";
             roundStatusEl.style.color = "#ef4444";
-            roundSubtextEl.textContent = "Place bets for next round";
+            roundSubtextEl.textContent = "Place bets or tap Start Flight for next round";
 
             [1, 2].forEach((num) => {
               const b = bets[num];
               const cashBtn = document.getElementById("cash-btn-" + num);
               const betBtn = document.getElementById("bet-btn-" + num);
               const infoEl = document.getElementById("info-" + num);
-              cashBtn.disabled = true;
-              betBtn.disabled = false;
-              if (b.active && !b.cashedOut) {
-                infoEl.textContent = `Lost KES ${b.stake} on Staker ${num}`;
+              if (cashBtn) cashBtn.disabled = true;
+              if (betBtn) betBtn.disabled = false;
+              if (b && b.active && !b.cashedOut && infoEl) {
+                infoEl.textContent = `Lost ${b.stake} on Staker ${num}`;
                 infoEl.style.color = "#ef4444";
               }
-              b.active = false;
-              b.cashedOut = false;
+              if (b) {
+                b.active = false;
+                b.cashedOut = false;
+              }
             });
 
             setTimeout(() => {
-              liveMultEl.style.color = "#ffffff";
-              liveMultEl.textContent = "1.00x";
-              roundStatusEl.textContent = "READY FOR ROUND";
-              roundStatusEl.style.color = "#f59e0b";
+              if (!roundActive) {
+                liveMultEl.style.color = "#ffffff";
+                liveMultEl.textContent = "1.00x";
+                roundStatusEl.textContent = "ACTIVE • READY";
+                roundStatusEl.style.color = "#4ade80";
+              }
             }, 1800);
           }
         }, 120);
       }
 
-      [1, 2].forEach((num) => {
-        document.getElementById("bet-btn-" + num).addEventListener("click", function () {
-          const stake = parseFloat(document.getElementById("stake-" + num).value);
-          const auto = parseFloat(document.getElementById("auto-" + num).value) || 2.0;
-          const infoEl = document.getElementById("info-" + num);
-          if (!stake || stake < 10) {
-            infoEl.textContent = "Minimum stake is KES 10";
-            infoEl.style.color = "#f59e0b";
-            return;
-          }
-          if (stake > balance) {
-            infoEl.textContent = "Insufficient balance";
-            infoEl.style.color = "#ef4444";
-            return;
-          }
-          balance -= stake;
-          updateBalanceUI();
-          bets[num] = { active: true, stake, auto, cashedOut: false };
-          this.disabled = true;
-          document.getElementById("cash-btn-" + num).disabled = false;
-          infoEl.textContent = `Active: KES ${stake} (Auto ${auto.toFixed(1)}x)`;
-          infoEl.style.color = "#f59e0b";
-          startRoundIfNeeded();
-        });
+      document.getElementById("manual-fly-btn")?.addEventListener("click", startRoundIfNeeded);
 
-        document.getElementById("cash-btn-" + num).addEventListener("click", function () {
-          cashoutStaker(num);
-        });
+      [1, 2].forEach((num) => {
+        const betBtn = document.getElementById("bet-btn-" + num);
+        const cashBtn = document.getElementById("cash-btn-" + num);
+        if (betBtn) {
+          betBtn.addEventListener("click", function () {
+            const stakeEl = document.getElementById("stake-" + num);
+            const autoEl = document.getElementById("auto-" + num);
+            const infoEl = document.getElementById("info-" + num);
+            const stake = stakeEl ? parseFloat(stakeEl.value) : 0;
+            const auto = autoEl ? (parseFloat(autoEl.value) || 2.0) : 2.0;
+
+            if (!stake || stake < 10) {
+              if (infoEl) {
+                infoEl.textContent = "Minimum stake is 10";
+                infoEl.style.color = "#f59e0b";
+              }
+              return;
+            }
+            if (stake > balance) {
+              if (infoEl) {
+                infoEl.textContent = "Insufficient balance";
+                infoEl.style.color = "#ef4444";
+              }
+              return;
+            }
+
+            balance -= stake;
+            updateBalanceUI();
+            bets[num] = { active: true, stake, auto, cashedOut: false };
+            this.disabled = true;
+            if (cashBtn) cashBtn.disabled = false;
+            if (infoEl) {
+              infoEl.textContent = `Active: ${stake} (Auto ${auto.toFixed(1)}x)`;
+              infoEl.style.color = "#f59e0b";
+            }
+            startRoundIfNeeded();
+          });
+        }
+
+        if (cashBtn) {
+          cashBtn.addEventListener("click", function () {
+            cashoutStaker(num);
+          });
+        }
       });
 
-      // Deposit & Withdraw
-      document.getElementById("submit-deposit-btn").addEventListener("click", function () {
-        const phone = document.getElementById("deposit-phone").value.trim() || "0700000000";
-        const amount = parseFloat(document.getElementById("deposit-amount").value);
+      document.getElementById("submit-deposit-btn")?.addEventListener("click", function () {
+        const phone = (document.getElementById("deposit-phone")?.value || "").trim() || "0700000000";
+        const amount = parseFloat(document.getElementById("deposit-amount")?.value);
         const msgEl = document.getElementById("deposit-msg");
+        if (!msgEl) return;
         if (!amount || amount < 10) {
-          msgEl.textContent = "Enter valid amount (min KES 10)";
+          msgEl.textContent = "Enter valid amount (min 10)";
           msgEl.style.color = "#ef4444";
           return;
         }
@@ -404,17 +453,18 @@
           time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
         });
         renderDeposits();
-        msgEl.textContent = `Deposited KES ${amount} (${phone})`;
+        msgEl.textContent = `Deposited ${amount} (${phone})`;
         msgEl.style.color = "#4ade80";
         if (paymentLink) {
           msgEl.innerHTML += ` • <a href="${paymentLink}" target="_blank" rel="noopener noreferrer" style="color:#f59e0b;">Open Payment Link</a>`;
         }
       });
 
-      document.getElementById("submit-withdraw-btn").addEventListener("click", function () {
-        const phone = document.getElementById("withdraw-phone").value.trim();
-        const amount = parseFloat(document.getElementById("withdraw-amount").value);
+      document.getElementById("submit-withdraw-btn")?.addEventListener("click", function () {
+        const phone = (document.getElementById("withdraw-phone")?.value || "").trim();
+        const amount = parseFloat(document.getElementById("withdraw-amount")?.value);
         const msgEl = document.getElementById("withdraw-msg");
+        if (!msgEl) return;
         if (!phone || !amount || amount < 10) {
           msgEl.textContent = "Enter phone and valid amount";
           msgEl.style.color = "#ef4444";
@@ -427,36 +477,39 @@
         }
         balance -= amount;
         updateBalanceUI();
-        msgEl.textContent = `Withdrawal of KES ${amount} sent to ${phone}`;
+        msgEl.textContent = `Withdrawal of ${amount} sent to ${phone}`;
         msgEl.style.color = "#f59e0b";
       });
 
-      // Register & Login
-      document.getElementById("register-btn").addEventListener("click", function () {
-        const u = document.getElementById("auth-user").value.trim();
-        const p = document.getElementById("auth-pass").value.trim();
+      document.getElementById("register-btn")?.addEventListener("click", function () {
+        const u = (document.getElementById("auth-user")?.value || "").trim();
+        const p = (document.getElementById("auth-pass")?.value || "").trim();
         const msg = document.getElementById("auth-msg");
+        const badge = document.getElementById("user-session-badge");
+        if (!msg) return;
         if (!u || !p) {
           msg.textContent = "Enter username/phone and password";
           msg.style.color = "#ef4444";
           return;
         }
         registeredUser = { u, p };
-        document.getElementById("user-session-badge").textContent = "Registered: " + u;
+        if (badge) badge.textContent = "Registered: " + u;
         msg.textContent = "Account registered successfully.";
         msg.style.color = "#4ade80";
       });
 
-      document.getElementById("login-btn").addEventListener("click", function () {
-        const u = document.getElementById("auth-user").value.trim();
-        const p = document.getElementById("auth-pass").value.trim();
+      document.getElementById("login-btn")?.addEventListener("click", function () {
+        const u = (document.getElementById("auth-user")?.value || "").trim();
+        const p = (document.getElementById("auth-pass")?.value || "").trim();
         const msg = document.getElementById("auth-msg");
+        const badge = document.getElementById("user-session-badge");
+        if (!msg) return;
         if (registeredUser && registeredUser.u === u && registeredUser.p === p) {
-          document.getElementById("user-session-badge").textContent = "Logged in: " + u;
+          if (badge) badge.textContent = "Logged in: " + u;
           msg.textContent = "Welcome back, " + u + "!";
           msg.style.color = "#4ade80";
         } else if (u && p) {
-          document.getElementById("user-session-badge").textContent = "User: " + u;
+          if (badge) badge.textContent = "User: " + u;
           msg.textContent = "Logged in as " + u;
           msg.style.color = "#f59e0b";
         } else {
@@ -465,60 +518,96 @@
         }
       });
 
-      // Secret 3-Tap on TAJIBET brand
+      // 3 taps on TAJIBET -> Passcode Gate -> Admin Settings Panel
       let tapCount = 0;
       let tapTimer = null;
+      const passcodeGate = document.getElementById("passcode-gate");
       const adminPanel = document.getElementById("admin-settings-panel");
+      const brandEl = document.getElementById("secret-brand");
 
-      document.getElementById("secret-brand").addEventListener("click", function () {
-        tapCount += 1;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => {
-          tapCount = 0;
-        }, 700);
-        if (tapCount >= 3) {
-          tapCount = 0;
-          adminPanel.style.display = adminPanel.style.display === "none" ? "grid" : "none";
-          adminPanel.scrollIntoView({ behavior: "smooth" });
+      if (brandEl && passcodeGate) {
+        brandEl.addEventListener("click", function () {
+          tapCount += 1;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => {
+            tapCount = 0;
+          }, 800);
+
+          if (tapCount >= 3) {
+            tapCount = 0;
+            if (adminPanel && adminPanel.style.display !== "none") {
+              adminPanel.style.display = "none";
+              return;
+            }
+            passcodeGate.style.display = "grid";
+            const passInput = document.getElementById("admin-passcode-input");
+            const errEl = document.getElementById("passcode-error");
+            if (errEl) errEl.textContent = "";
+            if (passInput) {
+              passInput.value = "";
+              passInput.focus();
+            }
+            passcodeGate.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+
+      document.getElementById("cancel-passcode-btn")?.addEventListener("click", function () {
+        if (passcodeGate) passcodeGate.style.display = "none";
+      });
+
+      document.getElementById("unlock-admin-btn")?.addEventListener("click", function () {
+        const entered = (document.getElementById("admin-passcode-input")?.value || "").trim();
+        const errEl = document.getElementById("passcode-error");
+        if (entered === ADMIN_PASSCODE) {
+          if (passcodeGate) passcodeGate.style.display = "none";
+          if (adminPanel) {
+            adminPanel.style.display = "grid";
+            adminPanel.scrollIntoView({ behavior: "smooth" });
+          }
+        } else if (errEl) {
+          errEl.textContent = "Wrong passcode. Try again.";
         }
       });
 
-      document.getElementById("close-admin-btn").addEventListener("click", function () {
-        adminPanel.style.display = "none";
+      document.getElementById("close-admin-btn")?.addEventListener("click", function () {
+        if (adminPanel) adminPanel.style.display = "none";
       });
 
-      document.getElementById("set-predictor-btn").addEventListener("click", function () {
-        const val = parseFloat(document.getElementById("predictor-input").value);
+      document.getElementById("set-predictor-btn")?.addEventListener("click", function () {
+        const val = parseFloat(document.getElementById("predictor-input")?.value);
+        const statusEl = document.getElementById("predictor-status");
         if (val && val >= 1.1) {
           nextCrashMultiplier = +val.toFixed(2);
-          document.getElementById("predictor-status").textContent = "Next target: " + nextCrashMultiplier.toFixed(2) + "x";
+          if (statusEl) statusEl.textContent = "Next target: " + nextCrashMultiplier.toFixed(2) + "x";
         }
       });
 
-      document.getElementById("save-paylink-btn").addEventListener("click", function () {
-        const link = document.getElementById("payment-link-input").value.trim();
+      document.getElementById("save-paylink-btn")?.addEventListener("click", function () {
+        const link = (document.getElementById("payment-link-input")?.value || "").trim();
+        const disp = document.getElementById("paylink-display");
         paymentLink = link;
-        document.getElementById("paylink-display").textContent = link ? "Active link: " + link : "No payment link set";
+        if (disp) disp.textContent = link ? "Active link: " + link : "No payment link set";
       });
 
-      document.getElementById("give-bonus-btn").addEventListener("click", function () {
-        const cust = document.getElementById("bonus-customer").value.trim() || "Customer";
-        const amt = parseFloat(document.getElementById("bonus-amount").value);
+      document.getElementById("give-bonus-btn")?.addEventListener("click", function () {
+        const cust = (document.getElementById("bonus-customer")?.value || "").trim() || "Customer";
+        const amt = parseFloat(document.getElementById("bonus-amount")?.value);
+        const logEl = document.getElementById("bonus-log");
         if (!amt || amt <= 0) return;
         balance += amt;
         updateBalanceUI();
-        document.getElementById("bonus-log").textContent = `Bonus KES ${amt} sent to ${cust}`;
+        if (logEl) logEl.textContent = `Bonus ${amt} sent to ${cust}`;
       });
 
-      // Quick scroll buttons in topbar
-      document.getElementById("open-deposit-btn").addEventListener("click", () => {
-        document.getElementById("deposit-box").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("open-deposit-btn")?.addEventListener("click", () => {
+        document.getElementById("deposit-box")?.scrollIntoView({ behavior: "smooth" });
       });
-      document.getElementById("open-withdraw-btn").addEventListener("click", () => {
-        document.getElementById("withdraw-box").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("open-withdraw-btn")?.addEventListener("click", () => {
+        document.getElementById("withdraw-box")?.scrollIntoView({ behavior: "smooth" });
       });
-      document.getElementById("open-auth-btn").addEventListener("click", () => {
-        document.getElementById("auth-box").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("open-auth-btn")?.addEventListener("click", () => {
+        document.getElementById("auth-box")?.scrollIntoView({ behavior: "smooth" });
       });
 
       updateBalanceUI();
