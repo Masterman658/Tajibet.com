@@ -1,1 +1,107 @@
-<p>Jaribio 1</p>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tajibet | Tovuti Rasmi</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem;
+    }
+    .nav-wrap {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 700;
+      color: #0f4c81;
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="logo">Tajibet</a>
+      <nav>
+        <a href="#home">Nyumbani</a>
+        <a href="#services">Huduma</a>
+        <a href="#contact">Wasiliana</a>
+      </nav>
+    </div>
+  </header>
+    <main style="max-width: 1000px; margin: auto; padding: 1.5rem 1rem;">
+    <section id="home" style="background: #0f4c81; color: #ffffff; padding: 2rem; border-radius: 10px; margin-bottom: 1.5rem;">
+      <h1 style="margin: 0 0 0.5rem 0; font-size: 1.8rem;">Karibu Tajibet</h1>
+      <p style="margin: 0 0 1rem 0;">Tovuti inayozingatia mpangilio safi, kasi, na muonekano mzuri kwenye simu na kompyuta.</p>
+      <a href="#contact" style="display: inline-block; background: #f59e0b; color: #0f172a; padding: 0.65rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 700;">Wasiliana Nasi</a>
+    </section>
+
+    <section id="services" style="margin-bottom: 1.5rem;">
+      <h2 style="color: #0f4c81; margin-bottom: 0.75rem;">Huduma na Taratibu</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0;">Responsive Layout</h3>
+          <p style="margin: 0;">Inajipanga vizuri kwenye skrini ndogo za simu na skrini kubwa.</p>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+          <h3 style="margin: 0 0 0.4rem 0;">Muundo Mwepesi</h3>
+          <p style="margin: 0;">Hupakia haraka bila kuhitaji mafaili mengi mazito.</p>
+        </div>
+      </div>
+    </section>
+    </main>
+      <section id="contact" style="max-width: 1000px; margin: 0 auto 2rem auto; padding: 0 1rem;">
+    <h2 style="color: #0f4c81; margin-bottom: 0.75rem;">Wasiliana Nasi</h2>
+    <form id="contact-form" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; display: grid; gap: 0.85rem; max-width: 560px;">
+      <div>
+        <label for="name" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Jina</label>
+        <input id="name" name="name" type="text" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+      </div>
+      <div>
+        <label for="email" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Barua Pepe</label>
+        <input id="email" name="email" type="email" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+      </div>
+      <div>
+        <label for="message" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Ujumbe</label>
+        <textarea id="message" name="message" rows="4" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+      </div>
+      <button type="submit" style="background: #0f4c81; color: #ffffff; border: none; padding: 0.7rem 1.2rem; border-radius: 6px; font-weight: 700; cursor: pointer;">Tuma</button>
+      <p id="status" style="margin: 0; font-weight: 600; color: #0f4c81;"></p>
+    </form>
+  </section>
+
+  <footer style="background: #ffffff; border-top: 1px solid #e2e8f0; padding: 1.25rem 1rem; text-align: center; color: #475569;">
+    <p style="margin: 0;">&copy; <span id="yr">2026</span> Tajibet. Haki zote zimehifadhiwa.</p>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const f = document.getElementById("contact-form");
+    const s = document.getElementById("status");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      s.textContent = "Asante! Ujumbe wako umepokelewa.";
+      f.reset();
+    });
+  </script>
+</body>
+</html>
