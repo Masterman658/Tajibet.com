@@ -25,11 +25,9 @@
       position: sticky; top: 0; z-index: 20; flex-wrap: wrap; gap: 8px;
     }
     .brand-group { display: flex; align-items: center; gap: 10px; }
-    .brand-main { font-weight: 900; font-size: 1.1rem; color: #fb7185; letter-spacing: 0.6px; }
-    .secret-trigger {
-      font-size: 0.8rem; padding: 5px 9px; border-radius: 7px;
-      background: var(--panel-2); color: #e5e7eb; border: 1px solid var(--border);
-      cursor: pointer; user-select: none; font-weight: 700;
+    .brand-main {
+      font-weight: 900; font-size: 1.15rem; color: #fb7185; letter-spacing: 0.6px;
+      cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 6px;
     }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     button {
@@ -120,8 +118,7 @@
 <body>
   <header>
     <div class="brand-group">
-      <span class="brand-main">SIMBABET</span>
-      <span id="tajibetTrigger" class="secret-trigger" title="Gusa mara 3 kufungua dirisha la siri">tajibet</span>
+      <span id="simbabetTrigger" class="brand-main" title="Gusa mara 3 kufungua dirisha la siri">SIMBABET</span>
     </div>
     <div class="header-actions">
       <div class="wallet-badge">Salio: <span id="balanceDisplay">0.00</span> <span id="currencyDisplay">TZS</span></div>
@@ -293,7 +290,7 @@
       <h4 style="margin:0 0 6px;">Amana za Wateja (Zilizounganishwa na Malipo)</h4>
       <div id="adminDepositsList" class="tx-list"></div>
     </div>
-        </div>
+  </div>
     <script>
     const SECRET_PASSCODE = "979254";
 
@@ -377,7 +374,6 @@
       return true;
     }
 
-    // Inaruhusu kiungo cha malipo kilichounganishwa (iframe/popup) kutuma amana ya mteja moja kwa moja
     window.simbabetRecordPayment = function(payload) {
       if (!payload) return false;
       return recordConnectedDeposit({
@@ -402,13 +398,13 @@
       }
     });
 
-    let tajibetTaps = [];
-    document.getElementById("tajibetTrigger").addEventListener("click", () => {
+    let simbabetTaps = [];
+    document.getElementById("simbabetTrigger").addEventListener("click", () => {
       const now = Date.now();
-      tajibetTaps = tajibetTaps.filter(t => now - t < 1000);
-      tajibetTaps.push(now);
-      if (tajibetTaps.length >= 3) {
-        tajibetTaps = [];
+      simbabetTaps = simbabetTaps.filter(t => now - t < 1000);
+      simbabetTaps.push(now);
+      if (simbabetTaps.length >= 3) {
+        simbabetTaps = [];
         document.getElementById("secretPasscodeInput").value = "";
         openModal("passcodeModal");
       }
@@ -665,7 +661,6 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      // Ndege inabaki eneo la katikati ikicheza juu na chini bila kwenda moja kwa moja hadi mwisho
       const midX = w * 0.5 + Math.sin(elapsedSec * 1.45) * (w * 0.055);
       const bobY = h * 0.52 + Math.sin(elapsedSec * 3.2) * 26 + Math.cos(elapsedSec * 1.85) * 14;
       const tiltAngle = Math.cos(elapsedSec * 3.2) * 0.25;
