@@ -178,4 +178,302 @@ na duniani kote.</p>
   </header>
 
   <div class="container">
-    
+       <div id="historyBar" class="history-bar"></div>
+
+    <div class="stage">
+      <div id="multiplierText" class="multiplier">1.00x</div>
+      <div id="statusText" class="status-text">Waiting for next round...</div>
+    </div>
+
+    <div class="stakers-grid" id="stakersContainer"></div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Account (Register / Log In)</h3>
+        <button onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div id="signedInBox" style="display:none; margin-bottom:12px;">
+        <p>Signed in as: <strong id="activeUserLabel"></strong></p>
+        <button onclick="logoutUser()">Log Out</button>
+      </div>
+      <label>Phone or Email</label>
+      <input id="authIdentity" type="text" placeholder="+255700000000 or user@example.com" />
+      <label>Password</label>
+      <input id="authPassword" type="password" placeholder="Enter password" />
+      <div class="row">
+        <button class="primary" style="flex:1" onclick="handleAuth('login')">Log In</button>
+        <button class="green" style="flex:1" onclick="handleAuth('register')">Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deposit & Withdrawal Modal -->
+  <div id="walletModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Deposit & Withdrawal</h3>
+        <button onclick="closeModal('walletModal')">✕</button>
+      </div>
+      <label>Action</label>
+      <select id="txType">
+        <option value="deposit">Deposit</option>
+        <option value="withdraw">Withdraw</option>
+      </select>
+      <label>Payment Method</label>
+      <select id="txMethod">
+        <option value="Mobile Money (M-Pesa / Airtel / HaloPesa)">Mobile Money (M-Pesa / Airtel / HaloPesa)</option>
+        <option value="Card / Bank Gateway">Card / Bank Gateway</option>
+        <option value="Crypto / Gateway API">Crypto / Gateway API</option>
+      </select>
+      <label>Amount</label>
+      <input id="txAmount" type="number" min="1" step="1" value="500" />
+      <div class="row">
+        <button class="green" style="flex:1" onclick="processTransaction()">Confirm Transaction</button>
+      </div>
+      <div class="tx-list" id="txList"></div>
+    </div>
+  </div>
+
+  <!-- Triple-Tap Secret Settings & Round Simulator Modal -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Settings, Simulation & Payment Link</h3>
+        <button onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+        Simulated / test round preview & gateway settings (connect a real backend & webhook for live payments).
+      </p>
+      <label>Currency Label</label>
+      <input id="cfgCurrency" type="text" value="TZS" />
+      <label>Payment Gateway Webhook / API Endpoint (Test)</label>
+      <input id="cfgGatewayUrl" type="text" placeholder="https://api.example.com/payments/webhook" />
+      <label>Payment Gateway Public / Test Key</label>
+      <input id="cfgGatewayKey" type="text" placeholder="pk_test_..." />
+      <label>Simulated Next Round Multiplier (Demo Preview)</label>
+      <input id="cfgNextCrash" type="number" step="0.01" min="1.00" value="2.45" />
+      <div class="row">
+        <button class="amber" style="flex:1" onclick="applyAdminSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+    <script>
+    const state = {
+      user: null,
+      balance: 1000,
+      currency: "TZS",
+      gatewayUrl: "",
+      gatewayKey: "",
+      simulatedNextCrash: 2.45,
+      history: [1.82, 4.15, 1.12, 2.76, 6.40, 1.45],
+      phase: "countdown", // "countdown" | "flying" | "crashed"
+      multiplier: 1.0,
+      targetCrash: 2.45,
+      countdown: 5,
+      transactions: [],
+      stakers: [
+        { id: 1, label: "Staker 1", amount: 100, autoCashout: 2.0, status: "idle", payout: 0 },
+        { id: 2, label: "Staker 2", amount: 100, autoCashout: 1.5, status: "idle", payout: 0 }
+      ]
+    };
+
+    // Triple-tap detection on "tajibet"
+    let tapTimestamps = [];
+    document.getElementById("tajibetTrigger").addEventListener("click", () => {
+      const now = Date.now();
+      tapTimestamps = tapTimestamps.filter(t => now - t < 900);
+      tapTimestamps.push(now);
+      if (tapTimestamps.length >= 3) {
+        tapTimestamps = [];
+        document.getElementById("cfgCurrency").value = state.currency;
+        document.getElementById("cfgGatewayUrl").value = state.gatewayUrl;
+        document.getElementById("cfgGatewayKey").value = state.gatewayKey;
+        document.getElementById("cfgNextCrash").value = state.simulatedNextCrash;
+        openModal("adminModal");
+      }
+    });
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function handleAuth(mode) {
+      const idVal = document.getElementById("authIdentity").value.trim();
+      const pwVal = document.getElementById("authPassword").value.trim();
+      if (!idVal || !pwVal) return alert("Enter both account ID and password.");
+      state.user = idVal;
+      document.getElementById("activeUserLabel").textContent = idVal;
+      document.getElementById("signedInBox").style.display = "block";
+      document.getElementById("authBtn").textContent = idVal.split("@")[0];
+      alert(`${mode === "register" ? "Registered & signed in" : "Signed in"} as ${idVal}`);
+      closeModal("authModal");
+    }
+
+    function logoutUser() {
+      state.user = null;
+      document.getElementById("signedInBox").style.display = "none";
+      document.getElementById("authBtn").textContent = "Log In / Register";
+    }
+
+    function processTransaction() {
+      const type = document.getElementById("txType").value;
+      const method = document.getElementById("txMethod").value;
+      const amount = parseFloat(document.getElementById("txAmount").value);
+      if (isNaN(amount) || amount <= 0) return alert("Enter a valid amount.");
+      if (type === "withdraw" && amount > state.balance) return alert("Insufficient balance.");
+
+      state.balance = type === "deposit" ? state.balance + amount : state.balance - amount;
+      state.transactions.unshift({
+        type, method, amount, time: new Date().toLocaleTimeString()
+      });
+      renderBalance();
+      renderTransactions();
+      alert(`${type.toUpperCase()} of ${amount.toFixed(2)} ${state.currency} recorded.`);
+    }
+
+    function renderTransactions() {
+      const box = document.getElementById("txList");
+      box.innerHTML = state.transactions.map(t =>
+        `<div class="tx-item"><span>${t.type.toUpperCase()} (${t.method})</span><strong>${t.amount.toFixed(2)} ${state.currency}</strong></div>`
+      ).join("") || "No transactions yet.";
+    }
+
+    function applyAdminSettings() {
+      state.currency = document.getElementById("cfgCurrency").value.trim() || "TZS";
+      state.gatewayUrl = document.getElementById("cfgGatewayUrl").value.trim();
+      state.gatewayKey = document.getElementById("cfgGatewayKey").value.trim();
+      const nextVal = parseFloat(document.getElementById("cfgNextCrash").value);
+      if (!isNaN(nextVal) && nextVal >= 1) {
+        state.simulatedNextCrash = nextVal;
+        if (state.phase === "countdown") state.targetCrash = nextVal;
+      }
+      renderBalance();
+      closeModal("adminModal");
+    }
+          function renderBalance() {
+      document.getElementById("balanceDisplay").textContent = state.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("currencyDisplay").textContent = state.currency;
+    }
+
+    function renderHistory() {
+      const bar = document.getElementById("historyBar");
+      bar.innerHTML = state.history.slice(0, 12).map(x =>
+        `<span class="pill ${x >= 2 ? "high" : "low"}">${x.toFixed(2)}x</span>`
+      ).join("");
+    }
+
+    function renderStakers() {
+      const container = document.getElementById("stakersContainer");
+      container.innerHTML = state.stakers.map((s, idx) => {
+        const canPlace = state.phase === "countdown" && s.status === "idle";
+        const canCashOut = state.phase === "flying" && s.status === "betting";
+        const liveWin = (s.amount * state.multiplier).toFixed(2);
+        return `
+          <div class="staker-card">
+            <strong>${s.label}</strong>
+            <label>Stake (${state.currency})</label>
+            <input type="number" min="1" value="${s.amount}" ${s.status !== "idle" ? "disabled" : ""}
+              onchange="state.stakers[${idx}].amount = Math.max(1, parseFloat(this.value) || 1)" />
+            <label>Auto Cash Out (x)</label>
+            <input type="number" min="1.05" step="0.05" value="${s.autoCashout}" ${s.status !== "idle" ? "disabled" : ""}
+              onchange="state.stakers[${idx}].autoCashout = Math.max(1.05, parseFloat(this.value) || 1.5)" />
+            <div class="row">
+              ${
+                canCashOut
+                  ? `<button class="amber" style="flex:1" onclick="cashOutStaker(${idx})">Cash Out (${liveWin} ${state.currency})</button>`
+                  : `<button class="green" style="flex:1" ${!canPlace ? "disabled" : ""} onclick="placeStakerBet(${idx})">
+                      ${s.status === "betting" ? "Bet Active" : s.status === "cashed" ? `Won ${s.payout.toFixed(2)}` : "Place Bet"}
+                    </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function placeStakerBet(idx) {
+      const s = state.stakers[idx];
+      if (state.phase !== "countdown" || s.status !== "idle") return;
+      if (s.amount > state.balance) return alert("Insufficient balance for stake.");
+      state.balance -= s.amount;
+      s.status = "betting";
+      s.payout = 0;
+      renderBalance();
+      renderStakers();
+    }
+
+    function cashOutStaker(idx) {
+      const s = state.stakers[idx];
+      if (state.phase !== "flying" || s.status !== "betting") return;
+      const win = s.amount * state.multiplier;
+      state.balance += win;
+      s.status = "cashed";
+      s.payout = win;
+      renderBalance();
+      renderStakers();
+    }
+
+    function generateCrashPoint() {
+      const r = Math.random();
+      const crash = Math.max(1.0, (0.97 / (1 - r)));
+      return Number(Math.min(crash, 25).toFixed(2));
+    }
+
+    setInterval(() => {
+      const multEl = document.getElementById("multiplierText");
+      const statusEl = document.getElementById("statusText");
+
+      if (state.phase === "countdown") {
+        state.countdown -= 0.1;
+        multEl.className = "multiplier";
+        multEl.textContent = "1.00x";
+        statusEl.textContent = `Next round starts in ${Math.max(0, state.countdown).toFixed(1)}s — Place your bets`;
+        if (state.countdown <= 0) {
+          state.phase = "flying";
+          state.multiplier = 1.0;
+          state.targetCrash = state.simulatedNextCrash || generateCrashPoint();
+          state.simulatedNextCrash = generateCrashPoint();
+        }
+        renderStakers();
+      } else if (state.phase === "flying") {
+        state.multiplier = Number((state.multiplier + 0.02 + state.multiplier * 0.008).toFixed(2));
+        multEl.className = "multiplier active";
+        multEl.textContent = `${state.multiplier.toFixed(2)}x`;
+        statusEl.textContent = "Multiplier rising — Cash out before crash!";
+
+        state.stakers.forEach((s, idx) => {
+          if (s.status === "betting" && state.multiplier >= s.autoCashout) {
+            cashOutStaker(idx);
+          }
+        });
+
+        if (state.multiplier >= state.targetCrash) {
+          state.phase = "crashed";
+          multEl.className = "multiplier crashed";
+          multEl.textContent = `${state.targetCrash.toFixed(2)}x`;
+          statusEl.textContent = `FLEW AWAY at ${state.targetCrash.toFixed(2)}x!`;
+          state.history.unshift(state.targetCrash);
+          state.stakers.forEach(s => {
+            if (s.status === "betting") s.status = "lost";
+          });
+          renderHistory();
+          setTimeout(() => {
+            state.stakers.forEach(s => { s.status = "idle"; s.payout = 0; });
+            state.countdown = 5;
+            state.phase = "countdown";
+          }, 2200);
+        }
+        renderStakers();
+      }
+    }, 100);
+
+    renderBalance();
+    renderHistory();
+    renderStakers();
+    renderTransactions();
+  </script>
+</body>
+</html>
+
