@@ -1,0 +1,76 @@
+index.html! 🚀
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tajibet Tanzania</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f4f6f5;
+}
+header {
+  background: #087b42;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+nav {
+  background: #064d2c;
+  padding: 15px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+}
+main {
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>TAJIBET TANZANIA</h1>
+<p>Habari za Michezo na Matokeo</p>
+</header>
+
+<nav>
+<a href="#">Nyumbani</a>
+<a href="#">Michezo</a>
+<a href="#">Mechi</a>
+<a href="#">Matokeo</a>
+<a href="#">Kuhusu Sisi</a>
+</nav>
+
+<main>
+<div class="card">
+<h2>Karibu Tajibet Tanzania</h2>
+<p>Jukwaa lako la kupata habari za michezo
+na matokeo ya mechi mbalimbali.</p>
+</div>
+
+<div class="card">
+<h2>Habari za Michezo</h2>
+<p>Pata taarifa mpya za soka Tanzania
+na duniani kote.</p>
+</div>
+
+<div class="card">
+<h2>Matokeo ya Mechi</h2>
+<p>Fuatilia matokeo na ratiba za michezo.</p>
+</div>
+</main>
+
+</body>
+</html>
