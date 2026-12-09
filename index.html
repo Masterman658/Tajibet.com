@@ -59,6 +59,19 @@
       border-color: var(--accent);
     }
 
+    /* Rangi maalum ili "Weka na Toa Pesa" ionekane wazi juu */
+    .tab-btn.wallet-highlight {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: #06131c;
+      border-color: #34d399;
+      font-weight: 900;
+    }
+    .tab-btn.wallet-highlight.active {
+      background: linear-gradient(135deg, #10b981, #f59e0b);
+      color: #051118;
+      border-color: #ffffff;
+    }
+
     .user-bar { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
     .wallet-pill {
       background: rgba(16, 185, 129, 0.15);
@@ -147,6 +160,7 @@
       padding: 10px 12px;
       margin-top: 10px;
       font-size: 0.9rem;
+      gap: 8px;
     }
 
     .pred-box {
@@ -202,7 +216,7 @@
     <div class="nav-tabs">
       <button class="tab-btn active" data-tab="aviator">Aviator</button>
       <button class="tab-btn" data-tab="auth">Jisajili / Ingia</button>
-      <button class="tab-btn" data-tab="wallet">Weka na Toa Pesa</button>
+      <button class="tab-btn wallet-highlight" data-tab="wallet">💰 Weka na Toa Pesa</button>
     </div>
 
     <div class="user-bar">
@@ -231,26 +245,27 @@
 
         <div class="card">
           <h3>Wadau 2 Kwenye Raundi</h3>
-          <p class="muted">Wadau wawili wanaoshiriki raundi ya sasa.</p>
+          <p class="muted">Wadau wawili wanaocheza kila raundi ya ndege.</p>
 
           <div class="staker-row" id="staker-1-box">
             <span>Mdau 1: <strong>Baraka</strong></span>
-            <span id="staker-1-info">Dau: TZS 1,000 | Hali: Anaendelea</span>
+            <span id="staker-1-info">Dau: TZS 1,000 | Anaendelea</span>
           </div>
 
           <div class="staker-row" id="staker-2-box">
             <span>Mdau 2: <strong>Neema</strong></span>
-            <span id="staker-2-info">Dau: TZS 1,500 | Hali: Anaendelea</span>
+            <span id="staker-2-info">Dau: TZS 1,500 | Anaendelea</span>
           </div>
 
           <div class="status-box">
+            <strong>Matokeo ya Mwisho:</strong> <span id="last-crash-display">--</span><br />
             <strong>Vigezo vya Sasa:</strong><br />
             Kima cha chini cha kuweka: <span id="view-min-dep">TZS 1,000</span><br />
             Kima cha chini cha kutoa: <span id="view-min-with">TZS 2,000</span><br />
             Kima cha chini cha dau: <span id="view-min-stake">TZS 500</span>
           </div>
 
-          <button class="btn btn-primary" onclick="switchTab('wallet')">Weka / Toa Pesa</button>
+          <button class="btn btn-warning" onclick="switchTab('wallet')">💰 Weka / Toa Pesa</button>
         </div>
       </div>
     </section>
@@ -348,13 +363,13 @@
 
     <!-- 4. SETTINGS PANEL (GUSA SIMBABET MARA 3 + PASSCODE 979254) -->
     <section id="page-settings" class="page">
-      <!-- PREDATOR HAI INAYOBADILIKA BAADA YA KILA MATOKEO -->
+      <!-- PREDATOR INAYOFUATANA NA MATOKEO YA AVIATOR -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2>🎯 Predator Hai — Raundi 3 Zinazofuata</h2>
-          <span class="badge badge-ok" id="pred-live-tag">INAJIBADILISHA KILA RAUNDI</span>
+          <h2>🎯 Predator — Raundi 3 Zinazofuata</h2>
+          <span class="badge badge-ok" id="pred-sync-tag">INAFUATANA NA AVIATOR</span>
         </div>
-        <p class="muted" id="pred-update-note">Inabadilika kiotomatiki kila raundi ya ndege inapomaliza.</p>
+        <p class="muted" id="pred-sync-detail">Inasubiri matokeo ya raundi ya Aviator ili kujisukuma na kubadilika.</p>
         <div class="grid-3" style="margin-top: 14px;">
           <div class="pred-box">
             <div class="muted">Raundi 1</div>
@@ -467,14 +482,14 @@
   </div>
     <script>
     const ADMIN_PASSCODE = "979254";
-    const STORAGE_KEY = "simbabet_tz_state_v2";
+    const STORAGE_KEY = "simbabet_tz_state_v3";
 
-    function generate3Multipliers() {
-      return [
-        (1.25 + Math.random() * 3.8).toFixed(2) + "x",
-        (1.25 + Math.random() * 3.8).toFixed(2) + "x",
-        (1.25 + Math.random() * 3.8).toFixed(2) + "x"
-      ];
+    function deriveNext3FromOutcome(crashValue, roundNumber) {
+      const base = Math.max(1.15, Number(crashValue) || 1.5);
+      const r1 = Number((1.15 + ((base * 0.43 + roundNumber * 0.19) % 2.9)).toFixed(2));
+      const r2 = Number((1.20 + ((r1 * 0.67 + base * 0.31) % 3.4)).toFixed(2));
+      const r3 = Number((1.18 + ((r2 * 0.58 + roundNumber * 0.27) % 3.1)).toFixed(2));
+      return [`${r1.toFixed(2)}x`, `${r2.toFixed(2)}x`, `${r3.toFixed(2)}x`];
     }
 
     const defaultState = {
@@ -487,7 +502,9 @@
       minDeposit: 1000,
       minWithdrawal: 2000,
       minStake: 500,
-      next3Rounds: generate3Multipliers()
+      roundCount: 0,
+      lastCrashPoint: null,
+      next3Rounds: ["1.85x", "2.40x", "1.62x"]
     };
 
     function loadState() {
@@ -526,6 +543,8 @@
         minDeposit: state.minDeposit,
         minWithdrawal: state.minWithdrawal,
         minStake: state.minStake,
+        roundCount: state.roundCount,
+        lastCrashPoint: state.lastCrashPoint,
         next3Rounds: state.next3Rounds
       }));
     }
@@ -622,6 +641,10 @@
         : "Mgeni";
       document.getElementById("balance-display").textContent = fmtTZS(walletUser.balance);
 
+      document.getElementById("last-crash-display").textContent = state.lastCrashPoint
+        ? `${Number(state.lastCrashPoint).toFixed(2)}x (Raundi #${state.roundCount})`
+        : "Bado haijatoka";
+
       document.getElementById("view-min-dep").textContent = fmtTZS(state.minDeposit);
       document.getElementById("view-min-with").textContent = fmtTZS(state.minWithdrawal);
       document.getElementById("view-min-stake").textContent = fmtTZS(state.minStake);
@@ -637,6 +660,9 @@
       document.getElementById("pred-r1").textContent = state.next3Rounds[0];
       document.getElementById("pred-r2").textContent = state.next3Rounds[1];
       document.getElementById("pred-r3").textContent = state.next3Rounds[2];
+      document.getElementById("pred-sync-detail").textContent = state.lastCrashPoint
+        ? `Imefuata matokeo ya Raundi #${state.roundCount} (${Number(state.lastCrashPoint).toFixed(2)}x).`
+        : "Inasubiri matokeo ya raundi ya Aviator ili kujisukuma na kubadilika.";
 
       const selectEl = document.getElementById("bonus-user-select");
       const currentSelected = selectEl.value;
@@ -740,12 +766,16 @@
       document.getElementById("reset-new-pass").value = "";
       document.getElementById("auth-msg").textContent = `Nenosiri la akaunti ${user.phone} limebadilishwa kikamilifu.`;
     });
-          // Mzunguko wa Ndege + Wadau 2 + Predator Inayojibadilisha Baada ya Kila Matokeo
+          // Mzunguko wa Ndege + Wadau 2 + Predator Inayofuatana na Matokeo ya Aviator
     function startAviatorRound() {
       if (runtime.roundRunning) return;
       runtime.roundRunning = true;
       runtime.multiplier = 1.0;
-      runtime.crashPoint = Number((1.25 + Math.random() * 4.2).toFixed(2));
+
+      // Tumia makadirio ya raundi inayofuata kutoka kwenye Predator ili viendane
+      const predictedFirst = parseFloat(state.next3Rounds[0]) || (1.25 + Math.random() * 4.0);
+      const jitter = (Math.random() - 0.35) * 0.9;
+      runtime.crashPoint = Number(Math.max(1.18, predictedFirst + jitter).toFixed(2));
 
       const names = ["Baraka", "Neema", "Kelvin", "Amina", "Hassan", "Grace"];
       const n1 = names[Math.floor(Math.random() * names.length)];
@@ -756,13 +786,13 @@
         {
           name: n1,
           stake: (Math.floor(Math.random() * 8) + 1) * 500,
-          cashoutAt: Number((1.2 + Math.random() * 2.2).toFixed(2)),
+          cashoutAt: Number((1.2 + Math.random() * 2.0).toFixed(2)),
           cashedOut: false
         },
         {
           name: n2,
           stake: (Math.floor(Math.random() * 8) + 1) * 500,
-          cashoutAt: Number((1.3 + Math.random() * 2.6).toFixed(2)),
+          cashoutAt: Number((1.3 + Math.random() * 2.4).toFixed(2)),
           cashedOut: false
         }
       ];
@@ -793,17 +823,20 @@
         if (runtime.multiplier >= runtime.crashPoint) {
           clearInterval(runtime.timer);
           runtime.roundRunning = false;
+          const finalCrash = runtime.multiplier;
           multEl.classList.add("crashed");
-          statusEl.textContent = `Ndege ameondoka kwa ${runtime.multiplier.toFixed(2)}x`;
+          statusEl.textContent = `Ndege ameondoka kwa ${finalCrash.toFixed(2)}x`;
 
           if (runtime.betActive) {
             runtime.betActive = false;
-            document.getElementById("aviator-feed").textContent = `Umepoteza dau la ${fmtTZS(runtime.currentBet)} kwa ${runtime.multiplier.toFixed(2)}x.`;
+            document.getElementById("aviator-feed").textContent = `Umepoteza dau la ${fmtTZS(runtime.currentBet)} kwa ${finalCrash.toFixed(2)}x.`;
             runtime.currentBet = 0;
           }
 
-          // Predator inabadilika yenyewe mara tu matokeo yanapotoka
-          state.next3Rounds = generate3Multipliers();
+          // Sasisha matokeo na ufuatishe Predator na matokeo hayo
+          state.roundCount += 1;
+          state.lastCrashPoint = finalCrash;
+          state.next3Rounds = deriveNext3FromOutcome(finalCrash, state.roundCount);
           saveState();
           refreshAll();
 
@@ -815,7 +848,6 @@
     document.getElementById("action-bet-btn").addEventListener("click", () => {
       const user = getWalletTargetUser();
 
-      // Kama tayari ameweka dau, kitufe kinafanya kazi ya TOA (Cash Out)
       if (runtime.betActive) {
         if (!runtime.roundRunning) return;
         const win = runtime.currentBet * runtime.multiplier;
@@ -828,7 +860,6 @@
         return;
       }
 
-      // Kama ndege tayari inaruka katikati ya raundi, mwambie asubiri raundi inayofuata
       if (runtime.roundRunning) {
         document.getElementById("aviator-feed").textContent = "Subiri raundi inayofuata";
         return;
