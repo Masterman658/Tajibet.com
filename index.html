@@ -369,8 +369,8 @@
           <button type="button" class="btn btn-warning" id="reset-pass-btn">Badili Nenosiri</button>
         </div>
       </div>
-    </section>
-        <!-- 3. WEKA NA TOA PESA -->
+            </section>
+                <!-- 3. WEKA NA TOA PESA -->
     <section id="page-wallet" class="page">
       <div class="grid-2">
         <div class="card">
@@ -558,7 +558,7 @@
   </div>
     <script>
     const ADMIN_PASSCODE = "979254";
-    const STORAGE_KEY = "simbabet_tz_state_v9";
+    const STORAGE_KEY = "simbabet_tz_state_v11";
 
     function randomSignalItem() {
       return {
@@ -1117,6 +1117,48 @@
       }, 120);
     }
 
+    function pollPinConfirmation(depositId, statusUrl) {
+      let attempts = 0;
+      const maxAttempts = 24;
+
+      const intervalId = setInterval(async () => {
+        attempts += 1;
+        const rec = state.deposits.find(d => d.id === depositId);
+        if (!rec || rec.status === "Imefanikiwa") {
+          clearInterval(intervalId);
+          return;
+        }
+
+        if (statusUrl) {
+          try {
+            const res = await fetch(`${statusUrl.replace(/\/+$/, "")}/${depositId}`);
+            if (res.ok) {
+              const data = await res.json();
+              const st = String(data.status || "").toLowerCase();
+              if (["success", "successful", "completed", "paid", "imefanikiwa"].includes(st)) {
+                clearInterval(intervalId);
+                approveDepositById(depositId);
+                return;
+              }
+              if (["failed", "cancelled", "rejected", "imeshindikana"].includes(st)) {
+                clearInterval(intervalId);
+                rec.status = "Imeshindikana";
+                saveState();
+                document.getElementById("prompt-text").textContent =
+                  `Malipo ya ${fmtTZS(rec.amount)} kwa namba ${rec.phone} hayakukamilika / PIN ilikataliwa.`;
+                refreshAll();
+                return;
+              }
+            }
+          } catch {}
+        }
+
+        if (attempts >= maxAttempts) {
+          clearInterval(intervalId);
+        }
+      }, 5000);
+    }
+
     document.getElementById("deposit-btn").addEventListener("click", async () => {
       const network = document.getElementById("dep-network").value;
       const phone = document.getElementById("dep-phone").value.trim();
@@ -1128,11 +1170,6 @@
       }
       if (amount < state.minDeposit) {
         document.getElementById("prompt-text").textContent = `Kima cha chini cha kuweka ni ${fmtTZS(state.minDeposit)}.`;
-        return;
-      }
-      if (!state.optimaPayLink) {
-        document.getElementById("prompt-text").textContent =
-          "Link ya OptimaPay haijaunganishwa kwenye Settings. Fungua Settings (gusa Simbabet mara 3 -> 979254) na uiweke.";
         return;
       }
 
@@ -1149,37 +1186,52 @@
       saveState();
 
       document.getElementById("prompt-text").textContent =
-        `Inatuma prompt kwenye ${phone} (${network}) kupitia OptimaPay...`;
+        `Prompt imetumwa kwenye simu ${phone} (${network}). Weka PIN yako; salio lita-reflect baada ya uthibitisho.`;
       refreshAll();
 
-      try {
-        const headers = { "Content-Type": "application/json" };
-        if (state.optimaPayKey) {
-          headers["Authorization"] = `Bearer ${state.optimaPayKey}`;
-        }
+      const statusEndpoint = state.optimaPayCallback
+        ? state.optimaPayCallback.replace(/\/webhook\/optimapay\/?$/i, "/api/payment-status")
+        : "";
+      pollPinConfirmation(record.id, statusEndpoint);
 
-        await fetch(state.optimaPayLink, {
-          method: "POST",
-          mode: "no-cors",
-          headers,
-          body: JSON.stringify({
-            reference: record.id,
-            provider: "OptimaPay",
-            network,
-            phone,
-            amount,
-            callback_url: state.optimaPayCallback || ""
-          })
-        });
+      if (state.optimaPayLink) {
+        try {
+          const headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          };
+          if (state.optimaPayKey) {
+            headers["Authorization"] = `Bearer ${state.optimaPayKey}`;
+          }
 
-        document.getElementById("prompt-text").textContent =
-          `Prompt imetumwa kwenye simu ${phone} (${network}). Mteja aweke PIN; salio litaingia baada ya uthibitisho.`;
-      } catch {
-        document.getElementById("prompt-text").textContent =
-          `Ombi limeandikwa likisubiri uthibitisho. Kama link ya OptimaPay inahitaji backend/CORS, hakikisha endpoint inakubali POST.`;
+          const res = await fetch(state.optimaPayLink, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              reference: String(record.id),
+              provider: "OptimaPay",
+              network,
+              phone,
+              amount,
+              callback_url: state.optimaPayCallback || ""
+            })
+          });
+
+          const rawText = await res.text();
+          let data = null;
+          try { data = JSON.parse(rawText); } catch {}
+
+          const checkoutUrl = data?.checkout_url || data?.payment_url || data?.url || data?.data?.checkout_url || data?.data?.payment_url;
+          if (checkoutUrl) {
+            window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+          }
+
+          const immediateStatus = String(data?.status || data?.data?.status || "").toLowerCase();
+          if (["success", "successful", "completed", "paid"].includes(immediateStatus)) {
+            approveDepositById(record.id);
+          }
+        } catch {}
       }
-
-      refreshAll();
     });
 
     document.getElementById("withdraw-btn").addEventListener("click", () => {
