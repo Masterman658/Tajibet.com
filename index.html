@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SIMBABET | Aviator & OptimaPay Global</title>
+  <title>SIMBABET | Aviator Predictor & Prompt</title>
   <style>
     :root {
       --bg-main: #0b0d14;
@@ -34,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* Header */
     header {
       background: #10131d;
       border-bottom: 1px solid var(--border);
@@ -55,14 +54,9 @@
       color: var(--accent-red);
       cursor: pointer;
       user-select: none;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    .brand span {
-      color: #fff;
-    }
+    .brand span { color: #fff; }
 
     .header-actions {
       display: flex;
@@ -89,12 +83,7 @@
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
       color: #fff;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
     }
 
     .btn-green { background: var(--accent-green); }
@@ -103,7 +92,6 @@
     .btn-purple { background: var(--accent-purple); }
     .btn-dark { background: var(--bg-input); border: 1px solid var(--border); }
 
-    /* History Bar */
     .history-bar {
       display: flex;
       align-items: center;
@@ -129,7 +117,6 @@
     .mult-mid { color: #c084fc; }
     .mult-high { color: #f43f5e; }
 
-    /* Main Container */
     main {
       width: 100%;
       max-width: 760px;
@@ -138,16 +125,54 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Aviator Stage */
+    /* Active Predictor Banner */
+    .predictor-bar {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.16), rgba(229, 25, 55, 0.14));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pred-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .pred-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .pred-exact {
+      background: #1e1b4b;
+      border: 1px solid #8b5cf6;
+      color: #c4b5fd;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
     .stage-wrapper {
       position: relative;
       background: radial-gradient(circle at 20% 80%, #24132d 0%, #0d1019 65%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      height: 240px;
+      height: 230px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -169,24 +194,21 @@
     }
 
     .multiplier-display {
-      font-size: 3.1rem;
+      font-size: 3rem;
       font-weight: 900;
-      letter-spacing: -1px;
       text-shadow: 0 4px 20px rgba(0,0,0,0.75);
     }
 
     .status-label {
       margin-top: 4px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    .flew-away {
-      color: var(--accent-red) !important;
-    }
+    .flew-away { color: var(--accent-red) !important; }
 
     .progress-bar-wrap {
       width: 180px;
@@ -205,7 +227,6 @@
       transition: width 0.1s linear;
     }
 
-    /* Bet Panels */
     .bet-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -225,7 +246,8 @@
       flex-direction: column;
       gap: 10px;
     }
-        .bet-card-top {
+
+    .bet-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -257,11 +279,7 @@
       align-items: stretch;
     }
 
-    .amount-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .amount-box { display: flex; flex-direction: column; gap: 6px; }
 
     .amount-input-group {
       display: flex;
@@ -322,219 +340,16 @@
       padding: 10px;
       color: #fff;
       background: var(--accent-green);
-      box-shadow: 0 4px 14px rgba(40, 167, 69, 0.25);
     }
 
-    .action-btn small {
-      font-size: 0.78rem;
-      font-weight: 700;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    .action-btn.cancel { background: var(--accent-red); box-shadow: 0 4px 14px rgba(229, 25, 55, 0.25); }
-    .action-btn.cashout { background: var(--accent-orange); color: #111; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 12, 0.88);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #141826;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .modal-header h3 {
-      font-size: 1.05rem;
-    }
-
-    .close-x {
-      background: var(--bg-input);
-      border: none;
-      color: #fff;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 800;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .field input, .field select {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .info-box {
-      background: rgba(139, 92, 246, 0.12);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.8rem;
-      color: #ddd6fe;
-      line-height: 1.45;
-    }
-
-    /* 60-Second STK Push Countdown Circle */
-    .stk-box {
-      text-align: center;
-      padding: 10px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .countdown-ring {
-      position: relative;
-      width: 124px;
-      height: 124px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .countdown-ring svg {
-      transform: rotate(-90deg);
-      width: 124px;
-      height: 124px;
-    }
-
-    .countdown-ring circle {
-      fill: none;
-      stroke-width: 8;
-    }
-
-    .ring-bg { stroke: #252b40; }
-    .ring-fg {
-      stroke: var(--accent-purple);
-      stroke-linecap: round;
-      stroke-dasharray: 326.72;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 1s linear;
-    }
-
-    .countdown-number {
-      position: absolute;
-      font-size: 2.1rem;
-      font-weight: 900;
-      color: #a78bfa;
-    }
-
-    .pin-alert {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      width: 100%;
-    }
-
-    /* Admin specific */
-    .admin-section {
-      background: #101420;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .admin-section h4 {
-      font-size: 0.88rem;
-      color: #f59e0b;
-    }
-
-    .tx-list {
-      max-height: 150px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.78rem;
-    }
-
-    .tx-item {
-      background: var(--bg-input);
-      padding: 8px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      border: 1px solid #475569;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      z-index: 200;
-      display: none;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    }
+    .action-btn small { font-size: 0.78rem; font-weight: 700; margin-top: 2px; }
+    .action-btn.cancel { background: var(--accent-red); }
+    .action-btn.cashout { background: var(--accent-orange); color: #111; }
   </style>
 </head>
 <body>
-
-  <!-- HEADER -->
   <header>
-    <div class="brand" id="secretTrigger" title="SIMBABET">SIMBA<span>BET</span></div>
+    <div class="brand" id="secretTrigger">SIMBA<span>BET</span></div>
     <div class="header-actions">
       <div class="balance-pill" id="balanceDisplay">KES 0.00</div>
       <button class="btn btn-green" onclick="openModal('depositModal')">Weka Pesa</button>
@@ -543,11 +358,19 @@
     </div>
   </header>
 
-  <!-- HISTORY BAR -->
   <div class="history-bar" id="historyBar"></div>
 
-  <!-- MAIN AVIATOR STAGE -->
   <main>
+    <!-- ACTIVE PREDICTOR BAR -->
+    <div class="predictor-bar">
+      <div class="pred-left">
+        <span class="pred-dot"></span>
+        <span>PREDICTOR ACTIVE:</span>
+        <span id="predictorQueueText" style="color:#cbd5e1;font-size:0.78rem;"></span>
+      </div>
+      <div class="pred-exact" id="predictorExactValue">Exact: --</div>
+    </div>
+
     <div class="stage-wrapper">
       <canvas id="aviatorCanvas"></canvas>
       <div class="stage-overlay">
@@ -559,9 +382,7 @@
       </div>
     </div>
 
-    <!-- BET PANELS -->
     <div class="bet-grid">
-      <!-- PANEL 1 -->
       <div class="bet-card">
         <div class="bet-card-top">
           <span>Mweka Dau 1</span>
@@ -592,7 +413,6 @@
         </div>
       </div>
 
-      <!-- PANEL 2 -->
       <div class="bet-card">
         <div class="bet-card-top">
           <span>Mweka Dau 2</span>
@@ -624,7 +444,154 @@
       </div>
     </div>
   </main>
-                <!-- DEPOSIT MODAL -->
+    <style>
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #141826;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .close-x {
+      background: var(--bg-input);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .field input, .field select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .info-box {
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.8rem;
+      color: #ddd6fe;
+      line-height: 1.45;
+    }
+    .stk-box {
+      text-align: center;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .countdown-ring {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .countdown-ring svg { transform: rotate(-90deg); width: 124px; height: 124px; }
+    .countdown-ring circle { fill: none; stroke-width: 8; }
+    .ring-bg { stroke: #252b40; }
+    .ring-fg {
+      stroke: var(--accent-purple);
+      stroke-linecap: round;
+      stroke-dasharray: 326.72;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+    .countdown-number {
+      position: absolute;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #a78bfa;
+    }
+    .pin-alert {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      width: 100%;
+    }
+    .admin-section {
+      background: #101420;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .admin-section h4 { font-size: 0.88rem; color: #f59e0b; }
+    .tx-list {
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+    .tx-item {
+      background: var(--bg-input);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+    }
+  </style>
+
   <div class="modal-backdrop" id="depositModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -648,7 +615,7 @@
     </div>
   </div>
 
-  <!-- 60-SECOND STK PUSH COUNTDOWN MODAL (PROMPT PEKE YAKE) -->
+  <!-- 60s STK MODAL (NO "Nimelipa (Thibitisha)" BUTTON) -->
   <div class="modal-backdrop" id="stkModal">
     <div class="modal-card">
       <div class="stk-box">
@@ -665,19 +632,15 @@
         </div>
         <p style="font-size:0.88rem;color:#e2e8f0;line-height:1.45;">
           Ingiza <strong>PIN</strong> yako kwenye simu na ubonyeze <strong>OK</strong>.<br/>
-          <span style="color:var(--text-muted);font-size:0.8rem;" id="stkSubStatus">Inasubiri uthibitisho wa PIN...</span>
+          <span style="color:var(--text-muted);font-size:0.8rem;" id="stkSubStatus">Inasubiri PIN yako kwenye simu...</span>
         </p>
-        <button class="btn btn-green" style="width:100%;padding:11px;" onclick="confirmDepositPrompt()">
-          Nimelipa (Thibitisha)
-        </button>
-        <button class="btn btn-dark" style="width:100%;padding:9px;" onclick="cancelStkModal()">
+        <button class="btn btn-dark" style="width:100%;padding:10px;" onclick="cancelStkModal()">
           Funga
         </button>
       </div>
     </div>
   </div>
 
-  <!-- WITHDRAW MODAL -->
   <div class="modal-backdrop" id="withdrawModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -696,7 +659,6 @@
     </div>
   </div>
 
-  <!-- AUTH MODAL -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -721,7 +683,6 @@
     </div>
   </div>
 
-  <!-- ADMIN PASSCODE MODAL -->
   <div class="modal-backdrop" id="passcodeModal">
     <div class="modal-card" style="max-width:340px;">
       <div class="modal-header">
@@ -736,7 +697,6 @@
     </div>
   </div>
 
-  <!-- SECRET ADMIN PANEL MODAL -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card" style="max-width:500px;">
       <div class="modal-header">
@@ -744,9 +704,8 @@
         <button class="close-x" onclick="closeModal('adminModal')">✕</button>
       </div>
 
-      <!-- 1. Next 3 Multipliers (Vertical) -->
       <div class="admin-section">
-        <h4>1. Vizidisho 3 Vifuatavyo (Aviator)</h4>
+        <h4>1. Vizidisho 3 Vifuatavyo (Predictor Exact)</h4>
         <div class="field">
           <label>Mzunguko Unaofuata (1)</label>
           <input type="number" id="nextMult1" step="0.01" min="1.00" placeholder="Mfano: 2.45" />
@@ -762,9 +721,8 @@
         <button class="btn btn-green" onclick="saveNextMultipliers()">Hifadhi Vizidisho</button>
       </div>
 
-      <!-- 2. Gateway & Currency Settings -->
       <div class="admin-section">
-        <h4>2. Mipangilio ya Sarafu na Malipo</h4>
+        <h4>2. Mipangilio ya Sarafu</h4>
         <div class="field">
           <label>Sarafu Chaguo-Msingi</label>
           <select id="adminCurrency">
@@ -772,14 +730,9 @@
             <option value="TZS">TZS (Tanzania Shilling)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Account ID / Reference Tag (Hiari)</label>
-          <input type="text" id="optimaAccountIdInput" placeholder="Mfano: SIMBABET-01" />
-        </div>
-        <button class="btn btn-purple" onclick="savePaymentSettings()">Hifadhi Mipangilio</button>
+        <button class="btn btn-purple" onclick="savePaymentSettings()">Hifadhi Sarafu</button>
       </div>
 
-      <!-- 3. Award Bonus -->
       <div class="admin-section">
         <h4>3. Toa Bonasi kwa Mteja</h4>
         <div class="field">
@@ -797,10 +750,9 @@
         <button class="btn btn-orange" onclick="awardBonus()">Tuma Bonasi</button>
       </div>
 
-      <!-- 4. Customer Deposit Log -->
       <div class="admin-section">
-        <h4>4. Orodha ya Amana za Wateja</h4>
-        <div class="tx-list" id="adminTxList">Hakuna amana zilizorekodiwa bado.</div>
+        <h4>4. Orodha ya Maombi ya Amana</h4>
+        <div class="tx-list" id="adminTxList">Hakuna maombi yaliyorekodiwa bado.</div>
       </div>
     </div>
   </div>
@@ -808,18 +760,19 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-        const STORAGE_KEY = 'simbabet_prompt_only_v1';
+                const STORAGE_KEY = 'simbabet_predictor_exact_v1';
     const ADMIN_PASS = '979254';
 
     let state = {
       currency: 'KES',
-      optimaAccountId: '',
       currentUser: null,
       users: {},
       history: [2.14, 1.08, 5.62, 1.45, 3.20, 1.92, 11.40, 1.22],
-      plannedMultipliers: [],
+      plannedMultipliers: [2.45, 3.10, 1.85],
       deposits: []
     };
+
+    let activeRoundCrash = null;
 
     function loadState() {
       try {
@@ -852,6 +805,22 @@
       updateUI();
     }
 
+    function peekExactMultiplier() {
+      if (state.plannedMultipliers.length > 0) {
+        return Number(state.plannedMultipliers[0]).toFixed(2) + 'x';
+      }
+      if (activeRoundCrash !== null) {
+        return Number(activeRoundCrash).toFixed(2) + 'x';
+      }
+      return '1.85x';
+    }
+
+    function updatePredictorUI() {
+      document.getElementById('predictorExactValue').textContent = `Exact: ${peekExactMultiplier()}`;
+      const queue = state.plannedMultipliers.map(v => `${Number(v).toFixed(2)}x`).join(' → ');
+      document.getElementById('predictorQueueText').textContent = queue ? `Next: ${queue}` : 'Live Exact Lock';
+    }
+
     function updateUI() {
       document.getElementById('balanceDisplay').textContent =
         `${state.currency} ${getBalance().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -873,17 +842,13 @@
         return `<span class="mult-chip ${cls}">${m.toFixed(2)}x</span>`;
       }).join('');
 
+      updatePredictorUI();
       updateBetButtonsUI();
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Secret trigger: 3 taps on SIMBABET within 1s
     let tapCount = 0;
     let tapTimer = null;
     document.getElementById('secretTrigger').addEventListener('click', () => {
@@ -913,7 +878,6 @@
       document.getElementById('nextMult2').value = state.plannedMultipliers[1] || '';
       document.getElementById('nextMult3').value = state.plannedMultipliers[2] || '';
       document.getElementById('adminCurrency').value = state.currency;
-      document.getElementById('optimaAccountIdInput').value = state.optimaAccountId || '';
       renderAdminDeposits();
     }
 
@@ -923,15 +887,15 @@
       const m3 = parseFloat(document.getElementById('nextMult3').value);
       state.plannedMultipliers = [m1, m2, m3].filter(v => !isNaN(v) && v >= 1.0);
       saveState();
-      showToast('Vizidisho vifuatavyo vimehifadhiwa!');
+      updatePredictorUI();
+      showToast('Vizidisho vya Predictor vimehifadhiwa!');
     }
 
     function savePaymentSettings() {
       state.currency = document.getElementById('adminCurrency').value;
-      state.optimaAccountId = document.getElementById('optimaAccountIdInput').value.trim();
       saveState();
       updateUI();
-      showToast('Mipangilio imehifadhiwa!');
+      showToast('Sarafu imehifadhiwa!');
     }
 
     function awardBonus() {
@@ -942,9 +906,7 @@
         showToast('Weka namba sahihi na kiasi cha bonasi.');
         return;
       }
-      if (!state.users[phone]) {
-        state.users[phone] = { password: '', balance: 0 };
-      }
+      if (!state.users[phone]) state.users[phone] = { password: '', balance: 0 };
       state.users[phone].balance += amt;
       state.deposits.unshift({
         phone,
@@ -961,7 +923,7 @@
     function renderAdminDeposits() {
       const list = document.getElementById('adminTxList');
       if (!state.deposits.length) {
-        list.textContent = 'Hakuna amana zilizorekodiwa bado.';
+        list.textContent = 'Hakuna maombi yaliyorekodiwa bado.';
         return;
       }
       list.innerHTML = state.deposits.map(d => `
@@ -975,7 +937,6 @@
       `).join('');
     }
 
-    // Auth
     function openAuthModal() {
       if (state.currentUser) {
         document.getElementById('loggedOutView').style.display = 'none';
@@ -999,11 +960,10 @@
       if (!state.users[phone]) {
         state.users[phone] = { password: pass, balance: 0 };
         showToast('Akaunti mpya imeundwa!');
+      } else if (state.users[phone].password && state.users[phone].password !== pass) {
+        showToast('Nenosiri si sahihi!');
+        return;
       } else {
-        if (state.users[phone].password && state.users[phone].password !== pass) {
-          showToast('Nenosiri si sahihi!');
-          return;
-        }
         showToast('Umeingia kikamilifu!');
       }
       state.currentUser = phone;
@@ -1020,8 +980,7 @@
       showToast('Umetoka kwenye akaunti.');
     }
 
-    // 60s prompt only (no link shown or opened)
-    let pendingDeposit = null;
+    // 60s STK Push Prompt only
     let stkTimerInterval = null;
     let stkSecondsLeft = 60;
 
@@ -1039,9 +998,15 @@
         return;
       }
 
-      pendingDeposit = { phone, amount };
-      closeModal('depositModal');
+      state.deposits.unshift({
+        phone,
+        amount,
+        method: 'STK Prompt (60s)',
+        time: new Date().toLocaleTimeString()
+      });
+      saveState();
 
+      closeModal('depositModal');
       document.getElementById('stkCustomerDetail').innerHTML =
         `Namba: <strong>${phone}</strong> • Kiasi: <strong>${state.currency} ${amount.toFixed(2)}</strong><br/>Weka <strong>PIN</strong> yako kwenye simu kuthibitisha.`;
       document.getElementById('stkSubStatus').textContent = 'Inasubiri PIN yako kwenye simu...';
@@ -1065,29 +1030,12 @@
         if (stkSecondsLeft < 0) {
           clearInterval(stkTimerInterval);
           text.textContent = '0';
-          document.getElementById('stkSubStatus').textContent = 'Muda wa sekunde 60 umeisha. Thibitisha kama umeweka PIN.';
+          document.getElementById('stkSubStatus').textContent = 'Muda wa sekunde 60 umekwisha. Angalia simu yako.';
           return;
         }
         text.textContent = stkSecondsLeft;
-        const offset = circumference - (stkSecondsLeft / 60) * circumference;
-        ring.style.strokeDashoffset = offset;
+        ring.style.strokeDashoffset = circumference - (stkSecondsLeft / 60) * circumference;
       }, 1000);
-    }
-
-    function confirmDepositPrompt() {
-      if (!pendingDeposit) return;
-      clearInterval(stkTimerInterval);
-      setBalance(getBalance() + pendingDeposit.amount);
-      state.deposits.unshift({
-        phone: pendingDeposit.phone,
-        amount: pendingDeposit.amount,
-        method: state.optimaAccountId ? `Prompt (${state.optimaAccountId})` : 'STK Prompt (60s)',
-        time: new Date().toLocaleTimeString()
-      });
-      saveState();
-      showToast(`Amana ya ${state.currency} ${pendingDeposit.amount.toFixed(2)} imeongezwa!`);
-      pendingDeposit = null;
-      closeModal('stkModal');
     }
 
     function cancelStkModal() {
@@ -1111,7 +1059,7 @@
       showToast(`Ombi la kutoa ${state.currency} ${amt.toFixed(2)} limepokelewa.`);
     }
 
-    // Aviator Game Engine
+    // Aviator Engine
     let gamePhase = 'WAITING';
     let currentMultiplier = 1.00;
     let targetCrash = 2.00;
@@ -1125,8 +1073,7 @@
 
     function adjustBet(slot, delta) {
       const inp = document.getElementById(`betInput${slot}`);
-      const val = Math.max(10, (parseFloat(inp.value) || 10) + delta);
-      inp.value = val;
+      inp.value = Math.max(10, (parseFloat(inp.value) || 10) + delta);
       updateBetButtonsUI();
     }
 
@@ -1144,7 +1091,6 @@
         showToast('Ingia kwenye akaunti kucheza.');
         return;
       }
-
       const b = bets[slot];
       const inputAmt = Math.max(10, parseFloat(document.getElementById(`betInput${slot}`).value) || 10);
 
@@ -1202,11 +1148,12 @@
       });
     }
 
-    function generateCrashPoint() {
+    function consumeExactCrashPoint() {
       if (state.plannedMultipliers.length > 0) {
-        const next = state.plannedMultipliers.shift();
+        const next = Number(state.plannedMultipliers.shift());
         saveState();
-        return Math.max(1.00, Number(next));
+        updatePredictorUI();
+        return Math.max(1.00, next);
       }
       const r = Math.random();
       if (r < 0.08) return 1.00;
@@ -1217,20 +1164,22 @@
       gamePhase = 'WAITING';
       currentMultiplier = 1.00;
       waitCountdown = 5.0;
-      const multEl = document.getElementById('multiplierDisplay');
-      const statusEl = document.getElementById('statusLabel');
-      const barWrap = document.getElementById('waitBarWrap');
+      activeRoundCrash = state.plannedMultipliers.length > 0 ? Number(state.plannedMultipliers[0]) : 1.85;
+      updatePredictorUI();
 
+      const multEl = document.getElementById('multiplierDisplay');
       multEl.classList.remove('flew-away');
       multEl.textContent = '1.00x';
-      statusEl.textContent = 'INATAYARISHA MZUNGUKO...';
-      barWrap.style.display = 'block';
+      document.getElementById('statusLabel').textContent = 'INATAYARISHA MZUNGUKO...';
+      document.getElementById('waitBarWrap').style.display = 'block';
       updateBetButtonsUI();
     }
 
     function startFlyingPhase() {
       gamePhase = 'FLYING';
-      targetCrash = generateCrashPoint();
+      targetCrash = consumeExactCrashPoint();
+      activeRoundCrash = targetCrash;
+      updatePredictorUI();
       flightStartTime = performance.now();
       document.getElementById('waitBarWrap').style.display = 'none';
       document.getElementById('statusLabel').textContent = 'INAPAA...';
@@ -1248,10 +1197,9 @@
     function triggerCrash() {
       gamePhase = 'CRASHED';
       const multEl = document.getElementById('multiplierDisplay');
-      const statusEl = document.getElementById('statusLabel');
       multEl.classList.add('flew-away');
       multEl.textContent = `${targetCrash.toFixed(2)}x`;
-      statusEl.textContent = 'NDEGE IMEONDOKA!';
+      document.getElementById('statusLabel').textContent = 'NDEGE IMEONDOKA!';
 
       [1, 2].forEach(slot => {
         bets[slot].active = false;
@@ -1286,9 +1234,7 @@
         waitCountdown -= dt;
         const pct = Math.max(0, (waitCountdown / 5.0) * 100);
         document.getElementById('waitBarFill').style.width = `${pct}%`;
-        if (waitCountdown <= 0) {
-          startFlyingPhase();
-        }
+        if (waitCountdown <= 0) startFlyingPhase();
       } else if (gamePhase === 'FLYING') {
         const elapsed = (now - flightStartTime) / 1000;
         currentMultiplier = Math.pow(Math.E, 0.13 * elapsed);
