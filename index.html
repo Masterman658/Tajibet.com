@@ -116,7 +116,7 @@
     .btn {
       margin-top: 14px;
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: none;
       border-radius: 8px;
       font-weight: 800;
@@ -134,6 +134,18 @@
       border-radius: 8px;
       background: var(--panel-2);
       border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .staker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
       font-size: 0.9rem;
     }
 
@@ -207,37 +219,43 @@
           <div class="aviator-stage">
             <div class="plane-status" id="round-status">Inajiandaa kwa raundi inayofuata...</div>
             <div class="multiplier" id="multiplier-text">1.00x</div>
-            <div class="muted">Weka dau lako na utoe kabla ndege haijaondoka</div>
+            <div class="muted">Weka dau lako na ubonyeze Toa kabla ndege haijaondoka</div>
           </div>
 
           <label for="bet-amount">Kiasi cha Dau (TZS)</label>
           <input type="number" id="bet-amount" value="500" min="1" />
 
-          <div class="grid-2" style="gap: 10px;">
-            <button class="btn btn-success" id="place-bet-btn">Weka Dau</button>
-            <button class="btn btn-warning" id="cashout-btn" disabled>Toa Faida (Cash Out)</button>
-          </div>
-          <div class="status-box" id="aviator-feed">Hakuna dau lililowekwa bado.</div>
+          <button class="btn btn-success" id="action-bet-btn">Weka Dau</button>
+          <div class="status-box" id="aviator-feed">Bonyeza "Weka Dau" kuanza.</div>
         </div>
 
         <div class="card">
-          <h3>Huduma za Haraka</h3>
-          <p class="muted">Weka pesa kwenye akaunti yako au toa ushindi wako kwa urahisi.</p>
-          <div class="grid-2" style="gap: 10px;">
-            <button class="btn btn-primary" onclick="switchTab('wallet')">Weka / Toa Pesa</button>
-            <button class="btn btn-secondary" onclick="switchTab('auth')">Akaunti Yangu</button>
+          <h3>Wadau 2 Kwenye Raundi</h3>
+          <p class="muted">Wadau wawili wanaoshiriki raundi ya sasa.</p>
+
+          <div class="staker-row" id="staker-1-box">
+            <span>Mdau 1: <strong>Baraka</strong></span>
+            <span id="staker-1-info">Dau: TZS 1,000 | Hali: Anaendelea</span>
           </div>
+
+          <div class="staker-row" id="staker-2-box">
+            <span>Mdau 2: <strong>Neema</strong></span>
+            <span id="staker-2-info">Dau: TZS 1,500 | Hali: Anaendelea</span>
+          </div>
+
           <div class="status-box">
             <strong>Vigezo vya Sasa:</strong><br />
             Kima cha chini cha kuweka: <span id="view-min-dep">TZS 1,000</span><br />
             Kima cha chini cha kutoa: <span id="view-min-with">TZS 2,000</span><br />
             Kima cha chini cha dau: <span id="view-min-stake">TZS 500</span>
           </div>
+
+          <button class="btn btn-primary" onclick="switchTab('wallet')">Weka / Toa Pesa</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. JISAJILI / INGIA -->
+    <!-- 2. JISAJILI / INGIA / UMESAHAU NENOSIRI -->
     <section id="page-auth" class="page">
       <div class="grid-2">
         <div class="card">
@@ -256,14 +274,25 @@
 
         <div class="card">
           <h3>Ingia Kwenye Akaunti</h3>
-          <label for="login-phone">Namba ya Simu au Jina</label>
-          <input type="text" id="login-phone" placeholder="Weka namba ya simu au jina" />
+          <label for="login-phone">Namba ya Simu</label>
+          <input type="tel" id="login-phone" placeholder="07XXXXXXXX / 06XXXXXXXX" />
 
           <label for="login-pass">Nenosiri</label>
           <input type="password" id="login-pass" placeholder="Weka nenosiri" />
 
           <button class="btn btn-success" id="login-btn">Ingia</button>
-          <div class="status-box" id="auth-msg">Ingia ili kudhibiti salio na miamala yako.</div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+          <h3>Umesahau Nenosiri?</h3>
+          <label for="reset-phone">Namba ya Simu ya Akaunti</label>
+          <input type="tel" id="reset-phone" placeholder="Weka namba yako ya simu" />
+
+          <label for="reset-new-pass">Nenosiri Jipya</label>
+          <input type="password" id="reset-new-pass" placeholder="Weka nenosiri jipya" />
+
+          <button class="btn btn-warning" id="reset-pass-btn">Badili Nenosiri</button>
+          <div class="status-box" id="auth-msg">Ingia au sajili akaunti yako ya Simbabet.com.</div>
         </div>
       </div>
     </section>
@@ -288,7 +317,7 @@
           <label for="dep-amount">Kiasi cha Kuweka (TZS)</label>
           <input type="number" id="dep-amount" placeholder="Weka kiasi" min="1" />
 
-          <button class="btn btn-success" id="deposit-btn">Tuma Prompt ya Kuweka Pesa</button>
+          <button class="btn btn-success" id="deposit-btn">Weka Pesa</button>
 
           <div class="status-box" id="prompt-box">
             <strong>Hali ya Malipo:</strong> <span id="prompt-text">Inasubiri ombi lako la kuweka pesa.</span>
@@ -311,21 +340,21 @@
           <label for="with-amount">Kiasi cha Kutoa (TZS)</label>
           <input type="number" id="with-amount" placeholder="Weka kiasi" min="1" />
 
-          <button class="btn btn-warning" id="withdraw-btn">Omba Kutoa Pesa</button>
+          <button class="btn btn-warning" id="withdraw-btn">Toa Pesa</button>
           <div class="status-box" id="withdraw-msg">Kima cha chini cha kutoa kinazingatiwa.</div>
         </div>
       </div>
     </section>
 
-    <!-- 4. SETTINGS PANEL (INAFUNGUKA KWA KUGUSA SIMBABET MARA 3 + PASSCODE 979254) -->
+    <!-- 4. SETTINGS PANEL (GUSA SIMBABET MARA 3 + PASSCODE 979254) -->
     <section id="page-settings" class="page">
-      <!-- PREDATOR JUU INAYOONESHA NEXT 3 ROUND MULTIPLIERS -->
+      <!-- PREDATOR HAI INAYOBADILIKA BAADA YA KILA MATOKEO -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2>🎯 Predator — Raundi 3 Zinazofuata</h2>
-          <button class="btn btn-warning" id="refresh-pred-btn" style="width:auto; margin-top:0;">Sasisha Raundi 3</button>
+          <h2>🎯 Predator Hai — Raundi 3 Zinazofuata</h2>
+          <span class="badge badge-ok" id="pred-live-tag">INAJIBADILISHA KILA RAUNDI</span>
         </div>
-        <p class="muted">Vizidisho (multipliers) vinavyotarajiwa kwa raundi 3 zijazo.</p>
+        <p class="muted" id="pred-update-note">Inabadilika kiotomatiki kila raundi ya ndege inapomaliza.</p>
         <div class="grid-3" style="margin-top: 14px;">
           <div class="pred-box">
             <div class="muted">Raundi 1</div>
@@ -345,14 +374,14 @@
       <div class="grid-2">
         <!-- OPTIMAPAY GLOBAL PAYMENT LINK -->
         <div class="card">
-          <h3>Unganisha Malipo (OptimaPay Global Payment)</h3>
+          <h3>Kiunganishi cha Malipo (OptimaPay Global Payment)</h3>
           <label for="optimapay-input">Link ya OptimaPay Global Payment</label>
           <input type="url" id="optimapay-input" placeholder="https://pay.optimapay.com/simbabet" />
-          <button class="btn btn-primary" id="save-optimapay-btn">Hifadhi Link ya OptimaPay</button>
-          <div class="status-box" id="optimapay-msg">Hakuna link ya OptimaPay iliyohifadhiwa bado.</div>
+          <button class="btn btn-primary" id="save-optimapay-btn">Unganisha na Hifadhi Link</button>
+          <div class="status-box" id="optimapay-msg">Hakuna link ya OptimaPay iliyounganishwa bado.</div>
         </div>
 
-        <!-- ACCOUNT SETTINGS: MIN DEPOSIT, MIN WITHDRAWAL, MIN STAKES -->
+        <!-- ACCOUNT SETTINGS -->
         <div class="card">
           <h3>Mipangilio ya Akaunti (Vima vya Chini)</h3>
           <label for="set-min-dep">Kima cha Chini cha Kuweka (Minimum Deposit - TZS)</label>
@@ -369,20 +398,24 @@
         </div>
       </div>
 
-      <!-- WATUMIAJI NA SALIO + KUTOA BONASI -->
+      <!-- WATUMIAJI, SALIO NA KUTOA BONASI KWA MTEJA MAALUM -->
       <div class="card">
-        <h3>Watumiaji, Salio na Kutoa Bonasi kwa Wateja</h3>
-        <div class="grid-2" style="gap: 12px;">
+        <h3>Watumiaji, Salio na Kutoa Bonasi kwa Mteja Maalum</h3>
+        <div class="grid-3" style="gap: 12px;">
           <div>
             <label for="bonus-user-select">Chagua Mtumiaji</label>
             <select id="bonus-user-select"></select>
+          </div>
+          <div>
+            <label for="bonus-custom-phone">Au Hariri/Weka Namba ya Mteja</label>
+            <input type="tel" id="bonus-custom-phone" placeholder="07XXXXXXXX / 06XXXXXXXX" />
           </div>
           <div>
             <label for="bonus-amount">Kiasi cha Bonasi (TZS)</label>
             <input type="number" id="bonus-amount" placeholder="Mfano: 5000" min="1" />
           </div>
         </div>
-        <button class="btn btn-warning" id="send-bonus-btn">Tuma Bonasi kwa Mteja</button>
+        <button class="btn btn-warning" id="send-bonus-btn">Tuma Bonasi</button>
         <div class="status-box" id="bonus-msg">Hakuna bonasi iliyotumwa bado.</div>
 
         <table>
@@ -391,7 +424,7 @@
               <th>Mtumiaji</th>
               <th>Simu</th>
               <th>Salio (TZS)</th>
-              <th>Bonasi Zilizotolewa</th>
+              <th>Bonasi (TZS)</th>
             </tr>
           </thead>
           <tbody id="users-table-body"></tbody>
@@ -422,7 +455,7 @@
   <div class="modal-backdrop" id="passcode-modal">
     <div class="modal-card">
       <h3>Ingiza Nenosiri la Settings</h3>
-      <p class="muted">Weka passcode ya siri ili kufungua paneli ya Simbabet.com.</p>
+      <p class="muted">Weka passcode ya siri kufungua mipangilio ya Simbabet.com.</p>
       <label for="passcode-input">Passcode</label>
       <input type="password" id="passcode-input" placeholder="Weka nenosiri" maxlength="10" />
       <div class="grid-2" style="gap: 10px;">
@@ -431,21 +464,45 @@
       </div>
       <div class="status-box" id="passcode-msg">Inasubiri nenosiri...</div>
     </div>
-            </div>
-            <script>
+  </div>
+    <script>
     const ADMIN_PASSCODE = "979254";
+    const STORAGE_KEY = "simbabet_tz_state_v2";
 
-    const state = {
-      currentUser: null,
+    function generate3Multipliers() {
+      return [
+        (1.25 + Math.random() * 3.8).toFixed(2) + "x",
+        (1.25 + Math.random() * 3.8).toFixed(2) + "x",
+        (1.25 + Math.random() * 3.8).toFixed(2) + "x"
+      ];
+    }
+
+    const defaultState = {
+      currentUserPhone: null,
       users: [
-        { name: "Mteja Mfano", phone: "0712000001", balance: 0, bonusTotal: 0 }
+        { name: "Juma Hassan", phone: "0712345678", password: "1234", balance: 0, bonusTotal: 0 }
       ],
       deposits: [],
       optimaPayLink: "",
       minDeposit: 1000,
       minWithdrawal: 2000,
       minStake: 500,
-      next3Rounds: ["1.85x", "2.40x", "1.62x"],
+      next3Rounds: generate3Multipliers()
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    const state = loadState();
+
+    const runtime = {
       roundRunning: false,
       multiplier: 1.0,
       crashPoint: 2.0,
@@ -453,16 +510,37 @@
       currentBet: 0,
       timer: null,
       tapCount: 0,
-      tapTimer: null
+      tapTimer: null,
+      stakers: [
+        { name: "Baraka", stake: 1000, cashoutAt: 1.65, cashedOut: false },
+        { name: "Neema", stake: 1500, cashoutAt: 2.25, cashedOut: false }
+      ]
     };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        currentUserPhone: state.currentUserPhone,
+        users: state.users,
+        deposits: state.deposits,
+        optimaPayLink: state.optimaPayLink,
+        minDeposit: state.minDeposit,
+        minWithdrawal: state.minWithdrawal,
+        minStake: state.minStake,
+        next3Rounds: state.next3Rounds
+      }));
+    }
 
     function fmtTZS(val) {
       return `TZS ${Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function getActiveUserObj() {
-      if (!state.currentUser) return state.users[0];
-      return state.users.find(u => u.phone === state.currentUser.phone) || state.users[0];
+    function getCurrentUser() {
+      if (!state.currentUserPhone) return null;
+      return state.users.find(u => u.phone === state.currentUserPhone) || null;
+    }
+
+    function getWalletTargetUser() {
+      return getCurrentUser() || state.users[0];
     }
 
     function switchTab(tabName) {
@@ -478,14 +556,14 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // Gusa Simbabet mara 3 kufungua modal ya passcode
+    // Gusa Simbabet mara 3 kufungua passcode
     document.getElementById("simbabet-brand").addEventListener("click", () => {
-      state.tapCount += 1;
-      clearTimeout(state.tapTimer);
-      state.tapTimer = setTimeout(() => { state.tapCount = 0; }, 700);
+      runtime.tapCount += 1;
+      clearTimeout(runtime.tapTimer);
+      runtime.tapTimer = setTimeout(() => { runtime.tapCount = 0; }, 700);
 
-      if (state.tapCount >= 3) {
-        state.tapCount = 0;
+      if (runtime.tapCount >= 3) {
+        runtime.tapCount = 0;
         document.getElementById("passcode-input").value = "";
         document.getElementById("passcode-msg").textContent = "Weka passcode kuingia Settings.";
         document.getElementById("passcode-modal").classList.add("open");
@@ -509,28 +587,67 @@
       }
     });
 
+    function renderStakers() {
+      const s1 = runtime.stakers[0];
+      const s2 = runtime.stakers[1];
+
+      const s1Status = s1.cashedOut
+        ? `Ametoa kwa ${s1.cashoutAt.toFixed(2)}x`
+        : (runtime.roundRunning ? "Anaendelea" : "Ameondoka na ndege");
+      const s2Status = s2.cashedOut
+        ? `Ametoa kwa ${s2.cashoutAt.toFixed(2)}x`
+        : (runtime.roundRunning ? "Anaendelea" : "Ameondoka na ndege");
+
+      document.getElementById("staker-1-info").textContent = `Dau: ${fmtTZS(s1.stake)} | ${s1Status}`;
+      document.getElementById("staker-2-info").textContent = `Dau: ${fmtTZS(s2.stake)} | ${s2Status}`;
+    }
+
+    function updateBetButtonLabel() {
+      const btn = document.getElementById("action-bet-btn");
+      if (runtime.betActive) {
+        btn.textContent = `Toa (${runtime.multiplier.toFixed(2)}x)`;
+        btn.className = "btn btn-warning";
+      } else {
+        btn.textContent = "Weka Dau";
+        btn.className = "btn btn-success";
+      }
+    }
+
     function refreshAll() {
-      const activeUser = getActiveUserObj();
-      document.getElementById("auth-status").textContent = state.currentUser
-        ? `${state.currentUser.name} (${state.currentUser.phone})`
+      const user = getCurrentUser();
+      const walletUser = getWalletTargetUser();
+
+      document.getElementById("auth-status").textContent = user
+        ? `${user.name} (${user.phone})`
         : "Mgeni";
-      document.getElementById("balance-display").textContent = fmtTZS(activeUser.balance);
+      document.getElementById("balance-display").textContent = fmtTZS(walletUser.balance);
 
       document.getElementById("view-min-dep").textContent = fmtTZS(state.minDeposit);
       document.getElementById("view-min-with").textContent = fmtTZS(state.minWithdrawal);
       document.getElementById("view-min-stake").textContent = fmtTZS(state.minStake);
+
+      document.getElementById("set-min-dep").value = state.minDeposit;
+      document.getElementById("set-min-with").value = state.minWithdrawal;
+      document.getElementById("set-min-stake").value = state.minStake;
+      document.getElementById("optimapay-input").value = state.optimaPayLink;
+      document.getElementById("optimapay-msg").textContent = state.optimaPayLink
+        ? `Link ya OptimaPay imeunganishwa: ${state.optimaPayLink}`
+        : "Hakuna link ya OptimaPay iliyounganishwa bado.";
 
       document.getElementById("pred-r1").textContent = state.next3Rounds[0];
       document.getElementById("pred-r2").textContent = state.next3Rounds[1];
       document.getElementById("pred-r3").textContent = state.next3Rounds[2];
 
       const selectEl = document.getElementById("bonus-user-select");
+      const currentSelected = selectEl.value;
       selectEl.innerHTML = state.users.map(u =>
         `<option value="${u.phone}">${u.name} (${u.phone}) — ${fmtTZS(u.balance)}</option>`
       ).join("");
+      if (currentSelected && state.users.some(u => u.phone === currentSelected)) {
+        selectEl.value = currentSelected;
+      }
 
-      const usersBody = document.getElementById("users-table-body");
-      usersBody.innerHTML = state.users.map(u => `
+      document.getElementById("users-table-body").innerHTML = state.users.map(u => `
         <tr>
           <td>${u.name}</td>
           <td>${u.phone}</td>
@@ -552,114 +669,190 @@
           </tr>
         `).join("");
       }
+
+      updateBetButtonLabel();
+      renderStakers();
     }
 
-    // Jisajili na Ingia
+    // Jisajili, Ingia na Umesahau Nenosiri
     document.getElementById("register-btn").addEventListener("click", () => {
       const name = document.getElementById("reg-name").value.trim();
       const phone = document.getElementById("reg-phone").value.trim();
-      if (!name || !phone) {
-        document.getElementById("auth-msg").textContent = "Tafadhali weka jina na namba ya simu.";
+      const password = document.getElementById("reg-pass").value.trim();
+
+      if (!name || !phone || !password) {
+        document.getElementById("auth-msg").textContent = "Jaza jina, namba ya simu na nenosiri.";
         return;
       }
+
       let user = state.users.find(u => u.phone === phone);
-      if (!user) {
-        user = { name, phone, balance: 0, bonusTotal: 0 };
-        state.users.push(user);
+      if (user) {
+        document.getElementById("auth-msg").textContent = "Namba hii tayari imesajiliwa. Tumia Ingia au Umesahau Nenosiri.";
+        return;
       }
-      state.currentUser = user;
-      document.getElementById("auth-msg").textContent = `Umesajiliwa na kuingia kama ${user.name} (${user.phone}).`;
+
+      user = { name, phone, password, balance: 0, bonusTotal: 0 };
+      state.users.push(user);
+      state.currentUserPhone = user.phone;
+      saveState();
+      document.getElementById("auth-msg").textContent = `Akaunti imeundwa! Umeingia kama ${user.name} (${user.phone}).`;
       refreshAll();
     });
 
     document.getElementById("login-btn").addEventListener("click", () => {
-      const id = document.getElementById("login-phone").value.trim();
-      if (!id) {
-        document.getElementById("auth-msg").textContent = "Weka namba ya simu au jina kuingia.";
+      const phone = document.getElementById("login-phone").value.trim();
+      const password = document.getElementById("login-pass").value.trim();
+
+      const user = state.users.find(u => u.phone === phone);
+      if (!user) {
+        document.getElementById("auth-msg").textContent = "Akaunti haikupatikana. Jisajili kwanza.";
         return;
       }
-      let user = state.users.find(u => u.phone === id || u.name.toLowerCase() === id.toLowerCase());
-      if (!user) {
-        user = { name: id, phone: id, balance: 0, bonusTotal: 0 };
-        state.users.push(user);
+      if (user.password !== password) {
+        document.getElementById("auth-msg").textContent = "Nenosiri si sahihi. Tumia Umesahau Nenosiri kubadili.";
+        return;
       }
-      state.currentUser = user;
-      document.getElementById("auth-msg").textContent = `Umeingia kama ${user.name}.`;
+
+      state.currentUserPhone = user.phone;
+      saveState();
+      document.getElementById("auth-msg").textContent = `Karibu tena, ${user.name}!`;
       refreshAll();
     });
 
-    // Mzunguko wa Aviator
+    document.getElementById("reset-pass-btn").addEventListener("click", () => {
+      const phone = document.getElementById("reset-phone").value.trim();
+      const newPass = document.getElementById("reset-new-pass").value.trim();
+
+      if (!phone || !newPass) {
+        document.getElementById("auth-msg").textContent = "Weka namba ya simu na nenosiri jipya.";
+        return;
+      }
+
+      const user = state.users.find(u => u.phone === phone);
+      if (!user) {
+        document.getElementById("auth-msg").textContent = "Hakuna akaunti yenye namba hiyo.";
+        return;
+      }
+
+      user.password = newPass;
+      saveState();
+      document.getElementById("reset-phone").value = "";
+      document.getElementById("reset-new-pass").value = "";
+      document.getElementById("auth-msg").textContent = `Nenosiri la akaunti ${user.phone} limebadilishwa kikamilifu.`;
+    });
+          // Mzunguko wa Ndege + Wadau 2 + Predator Inayojibadilisha Baada ya Kila Matokeo
     function startAviatorRound() {
-      if (state.roundRunning) return;
-      state.roundRunning = true;
-      state.multiplier = 1.0;
-      state.crashPoint = Number((1.2 + Math.random() * 4.2).toFixed(2));
+      if (runtime.roundRunning) return;
+      runtime.roundRunning = true;
+      runtime.multiplier = 1.0;
+      runtime.crashPoint = Number((1.25 + Math.random() * 4.2).toFixed(2));
+
+      const names = ["Baraka", "Neema", "Kelvin", "Amina", "Hassan", "Grace"];
+      const n1 = names[Math.floor(Math.random() * names.length)];
+      let n2 = names[Math.floor(Math.random() * names.length)];
+      if (n2 === n1) n2 = "Salome";
+
+      runtime.stakers = [
+        {
+          name: n1,
+          stake: (Math.floor(Math.random() * 8) + 1) * 500,
+          cashoutAt: Number((1.2 + Math.random() * 2.2).toFixed(2)),
+          cashedOut: false
+        },
+        {
+          name: n2,
+          stake: (Math.floor(Math.random() * 8) + 1) * 500,
+          cashoutAt: Number((1.3 + Math.random() * 2.6).toFixed(2)),
+          cashedOut: false
+        }
+      ];
+
+      document.getElementById("staker-1-box").firstElementChild.innerHTML = `Mdau 1: <strong>${runtime.stakers[0].name}</strong>`;
+      document.getElementById("staker-2-box").firstElementChild.innerHTML = `Mdau 2: <strong>${runtime.stakers[1].name}</strong>`;
 
       const multEl = document.getElementById("multiplier-text");
       const statusEl = document.getElementById("round-status");
       multEl.classList.remove("crashed");
-      statusEl.textContent = "Ndege angani — toa faida kabla hajaondoka!";
+      statusEl.textContent = "Ndege angani — bonyeza Toa kabla hajaondoka!";
+      updateBetButtonLabel();
+      renderStakers();
 
-      state.timer = setInterval(() => {
-        state.multiplier = Number((state.multiplier + 0.04).toFixed(2));
-        multEl.textContent = `${state.multiplier.toFixed(2)}x`;
+      runtime.timer = setInterval(() => {
+        runtime.multiplier = Number((runtime.multiplier + 0.04).toFixed(2));
+        multEl.textContent = `${runtime.multiplier.toFixed(2)}x`;
 
-        if (state.multiplier >= state.crashPoint) {
-          clearInterval(state.timer);
-          state.roundRunning = false;
+        runtime.stakers.forEach(s => {
+          if (!s.cashedOut && runtime.multiplier >= s.cashoutAt && runtime.multiplier < runtime.crashPoint) {
+            s.cashedOut = true;
+          }
+        });
+
+        updateBetButtonLabel();
+        renderStakers();
+
+        if (runtime.multiplier >= runtime.crashPoint) {
+          clearInterval(runtime.timer);
+          runtime.roundRunning = false;
           multEl.classList.add("crashed");
-          statusEl.textContent = `Ndege ameondoka kwa ${state.multiplier.toFixed(2)}x`;
-          document.getElementById("cashout-btn").disabled = true;
+          statusEl.textContent = `Ndege ameondoka kwa ${runtime.multiplier.toFixed(2)}x`;
 
-          if (state.betActive) {
-            state.betActive = false;
-            document.getElementById("aviator-feed").textContent = `Umepoteza dau la ${fmtTZS(state.currentBet)} kwa ${state.multiplier.toFixed(2)}x.`;
-            state.currentBet = 0;
+          if (runtime.betActive) {
+            runtime.betActive = false;
+            document.getElementById("aviator-feed").textContent = `Umepoteza dau la ${fmtTZS(runtime.currentBet)} kwa ${runtime.multiplier.toFixed(2)}x.`;
+            runtime.currentBet = 0;
           }
 
-          setTimeout(startAviatorRound, 2500);
+          // Predator inabadilika yenyewe mara tu matokeo yanapotoka
+          state.next3Rounds = generate3Multipliers();
+          saveState();
+          refreshAll();
+
+          setTimeout(startAviatorRound, 2800);
         }
       }, 120);
     }
 
-    document.getElementById("place-bet-btn").addEventListener("click", () => {
-      const amt = Number(document.getElementById("bet-amount").value);
-      const user = getActiveUserObj();
+    document.getElementById("action-bet-btn").addEventListener("click", () => {
+      const user = getWalletTargetUser();
 
+      // Kama tayari ameweka dau, kitufe kinafanya kazi ya TOA (Cash Out)
+      if (runtime.betActive) {
+        if (!runtime.roundRunning) return;
+        const win = runtime.currentBet * runtime.multiplier;
+        user.balance += win;
+        runtime.betActive = false;
+        saveState();
+        document.getElementById("aviator-feed").textContent = `Umetoa ${fmtTZS(win)} kwa ${runtime.multiplier.toFixed(2)}x!`;
+        runtime.currentBet = 0;
+        refreshAll();
+        return;
+      }
+
+      // Kama ndege tayari inaruka katikati ya raundi, mwambie asubiri raundi inayofuata
+      if (runtime.roundRunning) {
+        document.getElementById("aviator-feed").textContent = "Subiri raundi inayofuata";
+        return;
+      }
+
+      const amt = Number(document.getElementById("bet-amount").value);
       if (!amt || amt < state.minStake) {
         document.getElementById("aviator-feed").textContent = `Kima cha chini cha dau ni ${fmtTZS(state.minStake)}.`;
         return;
       }
       if (amt > user.balance) {
-        document.getElementById("aviator-feed").textContent = "Salio halitoshi. Tafadhali weka pesa kwanza.";
-        return;
-      }
-      if (state.betActive) {
-        document.getElementById("aviator-feed").textContent = "Tayari una dau kwenye raundi hii.";
+        document.getElementById("aviator-feed").textContent = "Salio halitoshi. Weka pesa kwanza.";
         return;
       }
 
       user.balance -= amt;
-      state.currentBet = amt;
-      state.betActive = true;
-      document.getElementById("cashout-btn").disabled = false;
-      document.getElementById("aviator-feed").textContent = `Dau la ${fmtTZS(amt)} limewekwa.`;
-      if (!state.roundRunning) startAviatorRound();
+      runtime.currentBet = amt;
+      runtime.betActive = true;
+      saveState();
+      document.getElementById("aviator-feed").textContent = `Dau la ${fmtTZS(amt)} limewekwa. Bonyeza Toa muda wowote.`;
       refreshAll();
     });
 
-    document.getElementById("cashout-btn").addEventListener("click", () => {
-      if (!state.betActive) return;
-      const user = getActiveUserObj();
-      const win = state.currentBet * state.multiplier;
-      user.balance += win;
-      state.betActive = false;
-      document.getElementById("cashout-btn").disabled = true;
-      document.getElementById("aviator-feed").textContent = `Umetoa faida kwa ${state.multiplier.toFixed(2)}x! Umepata ${fmtTZS(win)}.`;
-      state.currentBet = 0;
-      refreshAll();
-    });
-                  // Kuweka Pesa: Mtandao -> Namba -> Kiasi -> Prompt ya Moja kwa Moja
+    // Kuweka Pesa: Mtandao -> Namba -> Kiasi -> Prompt ya Moja kwa Moja -> PIN -> Salio Linaingia
     document.getElementById("deposit-btn").addEventListener("click", () => {
       const network = document.getElementById("dep-network").value;
       const phone = document.getElementById("dep-phone").value.trim();
@@ -676,19 +869,24 @@
 
       let targetUser = state.users.find(u => u.phone === phone);
       if (!targetUser) {
-        targetUser = getActiveUserObj();
+        targetUser = getWalletTargetUser();
       }
 
       const record = { phone, network, amount, status: "Inasubiri PIN" };
       state.deposits.push(record);
-      document.getElementById("prompt-text").textContent = `Prompt imetumwa moja kwa moja kwenye namba ${phone} (${network}). Weka PIN yako sasa...`;
+      saveState();
+
+      const viaOptima = state.optimaPayLink ? " kupitia OptimaPay" : "";
+      document.getElementById("prompt-text").textContent =
+        `Prompt imetumwa kwenye namba ${phone} (${network}${viaOptima}). Weka PIN yako sasa...`;
       refreshAll();
 
-      // Baada ya mteja kuweka PIN, salio linaingia na ujumbe wa kufanikiwa unaonekana
       setTimeout(() => {
         record.status = "Imefanikiwa";
         targetUser.balance += amount;
-        document.getElementById("prompt-text").textContent = `Deposit ya ${fmtTZS(amount)} imefanikiwa na kuingia kwenye akaunti yako!`;
+        saveState();
+        document.getElementById("prompt-text").textContent =
+          `Deposit ya ${fmtTZS(amount)} imefanikiwa na kuingia kwenye akaunti yako!`;
         refreshAll();
       }, 2500);
     });
@@ -698,7 +896,7 @@
       const network = document.getElementById("with-network").value;
       const phone = document.getElementById("with-phone").value.trim();
       const amount = Number(document.getElementById("with-amount").value);
-      const user = getActiveUserObj();
+      const user = getWalletTargetUser();
 
       if (!phone || !amount || amount <= 0) {
         document.getElementById("withdraw-msg").textContent = "Weka namba ya simu na kiasi sahihi.";
@@ -714,26 +912,18 @@
       }
 
       user.balance -= amount;
-      document.getElementById("withdraw-msg").textContent = `Ombi la kutoa ${fmtTZS(amount)} kwenda ${phone} (${network}) limekamilika.`;
+      saveState();
+      document.getElementById("withdraw-msg").textContent =
+        `Umetoa ${fmtTZS(amount)} kwenda ${phone} (${network}) kwa mafanikio.`;
       refreshAll();
     });
 
-    // Settings: Sasisha Predator Raundi 3
-    document.getElementById("refresh-pred-btn").addEventListener("click", () => {
-      state.next3Rounds = [
-        (1.25 + Math.random() * 3.5).toFixed(2) + "x",
-        (1.25 + Math.random() * 3.5).toFixed(2) + "x",
-        (1.25 + Math.random() * 3.5).toFixed(2) + "x"
-      ];
-      refreshAll();
-    });
-
-    // Settings: Hifadhi OptimaPay Global Payment Link
+    // Settings: Hifadhi OptimaPay Link
     document.getElementById("save-optimapay-btn").addEventListener("click", () => {
-      const url = document.getElementById("optimapay-input").value.trim();
-      state.optimaPayLink = url;
-      document.getElementById("optimapay-msg").textContent = url
-        ? `Link ya OptimaPay imehifadhiwa: ${url}`
+      state.optimaPayLink = document.getElementById("optimapay-input").value.trim();
+      saveState();
+      document.getElementById("optimapay-msg").textContent = state.optimaPayLink
+        ? `Link ya OptimaPay imeunganishwa: ${state.optimaPayLink}`
         : "Link ya OptimaPay imeondolewa.";
     });
 
@@ -746,26 +936,36 @@
       if (minDep > 0) state.minDeposit = minDep;
       if (minWith > 0) state.minWithdrawal = minWith;
       if (minStake > 0) state.minStake = minStake;
+      saveState();
 
       document.getElementById("account-settings-msg").textContent =
         `Imesasishwa: Min Deposit ${fmtTZS(state.minDeposit)}, Min Withdrawal ${fmtTZS(state.minWithdrawal)}, Min Stakes ${fmtTZS(state.minStake)}.`;
       refreshAll();
     });
 
-    // Settings: Tuma Bonasi kwa Mteja
+    // Settings: Tuma Bonasi kwa Mteja Maalum
     document.getElementById("send-bonus-btn").addEventListener("click", () => {
-      const phone = document.getElementById("bonus-user-select").value;
+      const selectedPhone = document.getElementById("bonus-user-select").value;
+      const customPhone = document.getElementById("bonus-custom-phone").value.trim();
+      const targetPhone = customPhone || selectedPhone;
       const amt = Number(document.getElementById("bonus-amount").value);
-      const target = state.users.find(u => u.phone === phone);
 
-      if (!target || !amt || amt <= 0) {
-        document.getElementById("bonus-msg").textContent = "Chagua mteja na weka kiasi sahihi cha bonasi.";
+      if (!targetPhone || !amt || amt <= 0) {
+        document.getElementById("bonus-msg").textContent = "Chagua au weka namba ya mteja na kiasi cha bonasi.";
         return;
+      }
+
+      let target = state.users.find(u => u.phone === targetPhone);
+      if (!target) {
+        target = { name: `Mteja (${targetPhone})`, phone: targetPhone, password: "1234", balance: 0, bonusTotal: 0 };
+        state.users.push(target);
       }
 
       target.balance += amt;
       target.bonusTotal += amt;
-      document.getElementById("bonus-msg").textContent = `Bonasi ya ${fmtTZS(amt)} imetumwa kwa ${target.name} (${target.phone}).`;
+      saveState();
+      document.getElementById("bonus-msg").textContent =
+        `Bonasi ya ${fmtTZS(amt)} imetumwa kwa ${target.name} (${target.phone}).`;
       refreshAll();
     });
 
