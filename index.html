@@ -163,6 +163,13 @@
       cursor: pointer;
       font-size: 0.95rem;
     }
+    .btn-sm {
+      margin-top: 0;
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-success { background: var(--green); color: #05261c; }
     .btn-warning { background: var(--accent-2); color: #1f1400; }
@@ -454,9 +461,16 @@
       <div class="grid-2">
         <div class="card">
           <h3>Kiunganishi cha Malipo (OptimaPay Global Payment)</h3>
-          <label for="optimapay-input">Link ya OptimaPay Global Payment</label>
-          <input type="url" id="optimapay-input" placeholder="https://pay.optimapay.com/simbabet" />
-          <button type="button" class="btn btn-primary" id="save-optimapay-btn">Unganisha na Hifadhi Link</button>
+          <label for="optimapay-input">Link ya OptimaPay (Prompt / Checkout Endpoint)</label>
+          <input type="url" id="optimapay-input" placeholder="https://api.optimapay.com/v1/prompt" />
+
+          <label for="optimapay-key-input">API Key / Bearer Token (Kama inahitajika)</label>
+          <input type="text" id="optimapay-key-input" placeholder="Weka API Key yako (hiari)" />
+
+          <label for="optimapay-callback-input">Callback / Webhook URL (Uthibitisho wa Malipo)</label>
+          <input type="url" id="optimapay-callback-input" placeholder="https://domain-yako.com/webhook/optimapay" />
+
+          <button type="button" class="btn btn-primary" id="save-optimapay-btn">Unganisha na Hifadhi Malipo</button>
           <div class="status-box" id="optimapay-msg">Hakuna link ya OptimaPay iliyounganishwa bado.</div>
         </div>
 
@@ -517,10 +531,11 @@
               <th>Mtandao</th>
               <th>Kiasi</th>
               <th>Hali</th>
+              <th>Hatua</th>
             </tr>
           </thead>
           <tbody id="deposits-table-body">
-            <tr><td colspan="4" class="muted">Hakuna deposit yoyote iliyorekodiwa bado.</td></tr>
+            <tr><td colspan="5" class="muted">Hakuna deposit yoyote iliyorekodiwa bado.</td></tr>
           </tbody>
         </table>
       </div>
@@ -543,7 +558,7 @@
   </div>
     <script>
     const ADMIN_PASSCODE = "979254";
-    const STORAGE_KEY = "simbabet_tz_state_v6";
+    const STORAGE_KEY = "simbabet_tz_state_v7";
 
     function randomSignalItem() {
       return {
@@ -559,6 +574,8 @@
       ],
       deposits: [],
       optimaPayLink: "",
+      optimaPayKey: "",
+      optimaPayCallback: "",
       minDeposit: 1000,
       minWithdrawal: 2000,
       minStake: 500,
@@ -615,6 +632,8 @@
         users: state.users,
         deposits: state.deposits,
         optimaPayLink: state.optimaPayLink,
+        optimaPayKey: state.optimaPayKey,
+        optimaPayCallback: state.optimaPayCallback,
         minDeposit: state.minDeposit,
         minWithdrawal: state.minWithdrawal,
         minStake: state.minStake,
@@ -729,6 +748,23 @@
       }
     }
 
+    function approveDepositById(depositId) {
+      const rec = state.deposits.find(d => d.id === depositId);
+      if (!rec || rec.status === "Imefanikiwa") return;
+
+      const user = state.users.find(u => u.phone === rec.targetPhone) || getWalletTargetUser();
+      rec.status = "Imefanikiwa";
+      user.balance += Number(rec.amount);
+      saveState();
+
+      document.getElementById("prompt-text").textContent =
+        `Deposit ya ${fmtTZS(rec.amount)} kwa namba ${rec.phone} (${rec.network}) imefanikiwa!`;
+      showTopToast(`Deposit ya ${fmtTZS(rec.amount)} imefanikiwa!`, false);
+      refreshAll();
+    }
+
+    window.approveDepositById = approveDepositById;
+
     function refreshAll() {
       const user = getCurrentUser();
       const walletUser = getWalletTargetUser();
@@ -748,9 +784,13 @@
       document.getElementById("set-min-dep").value = state.minDeposit;
       document.getElementById("set-min-with").value = state.minWithdrawal;
       document.getElementById("set-min-stake").value = state.minStake;
+
       document.getElementById("optimapay-input").value = state.optimaPayLink;
+      document.getElementById("optimapay-key-input").value = state.optimaPayKey;
+      document.getElementById("optimapay-callback-input").value = state.optimaPayCallback;
+
       document.getElementById("optimapay-msg").textContent = state.optimaPayLink
-        ? `Link ya OptimaPay imeunganishwa: ${state.optimaPayLink}`
+        ? `Imeunganishwa: ${state.optimaPayLink}`
         : "Hakuna link ya OptimaPay iliyounganishwa bado.";
 
       const s1 = state.upcomingSignals[0];
@@ -786,7 +826,7 @@
 
       const depBody = document.getElementById("deposits-table-body");
       if (state.deposits.length === 0) {
-        depBody.innerHTML = `<tr><td colspan="4" class="muted">Hakuna deposit yoyote iliyorekodiwa bado.</td></tr>`;
+        depBody.innerHTML = `<tr><td colspan="5" class="muted">Hakuna deposit yoyote iliyorekodiwa bado.</td></tr>`;
       } else {
         depBody.innerHTML = state.deposits.slice().reverse().map(d => `
           <tr>
@@ -794,6 +834,11 @@
             <td>${d.network}</td>
             <td>${fmtTZS(d.amount)}</td>
             <td><span class="badge ${d.status === "Imefanikiwa" ? "badge-ok" : "badge-wait"}">${d.status}</span></td>
+            <td>
+              ${d.status === "Imefanikiwa"
+                ? `<span class="muted">Imethibitishwa</span>`
+                : `<button type="button" class="btn btn-success btn-sm" onclick="approveDepositById(${d.id})">Thibitisha Malipo</button>`}
+            </td>
           </tr>
         `).join("");
       }
@@ -840,7 +885,6 @@
       showTopToast(text, isError);
     }
 
-    // Jisajili, Ingia na Umesahau Nenosiri
     document.getElementById("register-btn").addEventListener("click", (e) => {
       e.preventDefault();
       const name = document.getElementById("reg-name").value.trim();
@@ -1073,7 +1117,8 @@
       }, 120);
     }
 
-    document.getElementById("deposit-btn").addEventListener("click", () => {
+    // Kuweka Pesa: Anatuma ombi la prompt kupitia OptimaPay na kusubiri uthibitisho kabla salio halijaingia
+    document.getElementById("deposit-btn").addEventListener("click", async () => {
       const network = document.getElementById("dep-network").value;
       const phone = document.getElementById("dep-phone").value.trim();
       const amount = Number(document.getElementById("dep-amount").value);
@@ -1086,25 +1131,56 @@
         document.getElementById("prompt-text").textContent = `Kima cha chini cha kuweka ni ${fmtTZS(state.minDeposit)}.`;
         return;
       }
+      if (!state.optimaPayLink) {
+        document.getElementById("prompt-text").textContent =
+          "Link ya OptimaPay haijaunganishwa kwenye Settings. Fungua Settings (gusa Simbabet mara 3 -> 979254) na uiweke.";
+        return;
+      }
 
       const targetUser = state.users.find(u => u.phone === phone) || getWalletTargetUser();
-      const record = { phone, network, amount, status: "Inasubiri PIN" };
+      const record = {
+        id: Date.now(),
+        phone,
+        targetPhone: targetUser.phone,
+        network,
+        amount,
+        status: "Inasubiri PIN"
+      };
       state.deposits.push(record);
       saveState();
 
       document.getElementById("prompt-text").textContent =
-        `Prompt imetumwa kwenye namba ${phone} (${network}). Weka PIN yako sasa...`;
+        `Inatuma prompt kwenye ${phone} (${network}) kupitia OptimaPay...`;
       refreshAll();
 
-      setTimeout(() => {
-        record.status = "Imefanikiwa";
-        targetUser.balance += amount;
-        saveState();
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (state.optimaPayKey) {
+          headers["Authorization"] = `Bearer ${state.optimaPayKey}`;
+        }
+
+        await fetch(state.optimaPayLink, {
+          method: "POST",
+          mode: "no-cors",
+          headers,
+          body: JSON.stringify({
+            reference: record.id,
+            provider: "OptimaPay",
+            network,
+            phone,
+            amount,
+            callback_url: state.optimaPayCallback || ""
+          })
+        });
+
         document.getElementById("prompt-text").textContent =
-          `Deposit ya ${fmtTZS(amount)} imefanikiwa na kuingia kwenye akaunti yako!`;
-        showTopToast(`Deposit ya ${fmtTZS(amount)} imefanikiwa!`, false);
-        refreshAll();
-      }, 2500);
+          `Prompt imetumwa kwenye simu ${phone} (${network}). Mteja aweke PIN; salio litaingia baada ya uthibitisho.`;
+      } catch {
+        document.getElementById("prompt-text").textContent =
+          `Ombi limeandikwa likisubiri uthibitisho. Kama link ya OptimaPay inahitaji backend/CORS, hakikisha endpoint inakubali POST.`;
+      }
+
+      refreshAll();
     });
 
     document.getElementById("withdraw-btn").addEventListener("click", () => {
@@ -1136,9 +1212,11 @@
 
     document.getElementById("save-optimapay-btn").addEventListener("click", () => {
       state.optimaPayLink = document.getElementById("optimapay-input").value.trim();
+      state.optimaPayKey = document.getElementById("optimapay-key-input").value.trim();
+      state.optimaPayCallback = document.getElementById("optimapay-callback-input").value.trim();
       saveState();
       document.getElementById("optimapay-msg").textContent = state.optimaPayLink
-        ? `Link ya OptimaPay imeunganishwa: ${state.optimaPayLink}`
+        ? `Mipangilio ya OptimaPay imehifadhiwa: ${state.optimaPayLink}`
         : "Link ya OptimaPay imeondolewa.";
     });
 
