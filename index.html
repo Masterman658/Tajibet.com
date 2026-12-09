@@ -123,6 +123,25 @@
     }
     .bet-slot-title { font-weight: 800; font-size: 0.92rem; color: var(--accent-2); margin-bottom: 6px; }
 
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-btn {
+      width: 44px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .step-btn:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; margin-top: 8px; }
     input, select {
       width: 100%;
@@ -171,14 +190,24 @@
       gap: 8px;
     }
 
-    .pred-box {
+    /* Mpangilio wa wima wa Predator + Accuracy */
+    .pred-vertical-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .pred-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       background: var(--panel-2);
       border: 1px solid var(--accent-2);
       border-radius: 10px;
-      padding: 14px;
-      text-align: center;
+      padding: 12px 16px;
     }
-    .pred-val { font-size: 1.5rem; font-weight: 900; color: var(--accent-2); margin-top: 4px; }
+    .pred-val { font-size: 1.35rem; font-weight: 900; color: var(--accent-2); }
+    .pred-acc { font-size: 0.9rem; font-weight: 800; color: #6ee7b7; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
@@ -248,7 +277,11 @@
           <div class="bet-slot">
             <div class="bet-slot-title">⬆️ Dau la Juu</div>
             <label for="bet-top-amount">Kiasi cha Dau la Juu (TZS)</label>
-            <input type="number" id="bet-top-amount" value="500" min="1" />
+            <div class="stepper-row">
+              <button type="button" class="step-btn" id="minus-top-btn">-</button>
+              <input type="number" id="bet-top-amount" value="500" min="1" />
+              <button type="button" class="step-btn" id="plus-top-btn">+</button>
+            </div>
             <button class="btn btn-success" id="action-top-btn">Weka Dau</button>
           </div>
 
@@ -256,7 +289,11 @@
           <div class="bet-slot">
             <div class="bet-slot-title">⬇️ Dau la Chini</div>
             <label for="bet-bottom-amount">Kiasi cha Dau la Chini (TZS)</label>
-            <input type="number" id="bet-bottom-amount" value="500" min="1" />
+            <div class="stepper-row">
+              <button type="button" class="step-btn" id="minus-bottom-btn">-</button>
+              <input type="number" id="bet-bottom-amount" value="500" min="1" />
+              <button type="button" class="step-btn" id="plus-bottom-btn">+</button>
+            </div>
             <button class="btn btn-success" id="action-bottom-btn">Weka Dau</button>
           </div>
 
@@ -326,8 +363,8 @@
           <div class="status-box" id="auth-msg">Ingia au sajili akaunti yako ya Simbabet.com.</div>
         </div>
       </div>
-          </section>
-              <!-- 3. WEKA NA TOA PESA -->
+    </section>
+        <!-- 3. WEKA NA TOA PESA -->
     <section id="page-wallet" class="page">
       <div class="grid-2">
         <div class="card">
@@ -384,21 +421,33 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <h2>🎯 Predator — Vizidisho Sahihi (Raundi 3 Zinazofuata)</h2>
-          <span class="badge badge-ok" id="pred-sync-tag">EXACT SYNC</span>
+          <span class="badge badge-ok">EXACT SYNC</span>
         </div>
-        <p class="muted" id="pred-sync-detail">Vizidisho hivi ndivyo hutumika moja kwa moja kwenye raundi za Aviator.</p>
-        <div class="grid-3" style="margin-top: 14px;">
-          <div class="pred-box">
-            <div class="muted">Raundi 1</div>
-            <div class="pred-val" id="pred-r1">1.85x</div>
+        <p class="muted">Mpangilio wa wima ukionyesha kizidisho na Accuracy kwa kila raundi.</p>
+
+        <div class="pred-vertical-list">
+          <div class="pred-row-item">
+            <div>
+              <div class="muted">Raundi 1</div>
+              <div class="pred-val" id="pred-r1">1.85x</div>
+            </div>
+            <div class="pred-acc" id="pred-acc1">Accuracy: 94%</div>
           </div>
-          <div class="pred-box">
-            <div class="muted">Raundi 2</div>
-            <div class="pred-val" id="pred-r2">2.40x</div>
+
+          <div class="pred-row-item">
+            <div>
+              <div class="muted">Raundi 2</div>
+              <div class="pred-val" id="pred-r2">2.40x</div>
+            </div>
+            <div class="pred-acc" id="pred-acc2">Accuracy: 90%</div>
           </div>
-          <div class="pred-box">
-            <div class="muted">Raundi 3</div>
-            <div class="pred-val" id="pred-r3">1.62x</div>
+
+          <div class="pred-row-item">
+            <div>
+              <div class="muted">Raundi 3</div>
+              <div class="pred-val" id="pred-r3">1.62x</div>
+            </div>
+            <div class="pred-acc" id="pred-acc3">Accuracy: 88%</div>
           </div>
         </div>
       </div>
@@ -492,13 +541,16 @@
       </div>
       <div class="status-box" id="passcode-msg">Inasubiri nenosiri...</div>
     </div>
-    </div>
-      <script>
+  </div>
+    <script>
     const ADMIN_PASSCODE = "979254";
-    const STORAGE_KEY = "simbabet_tz_state_v4";
+    const STORAGE_KEY = "simbabet_tz_state_v5";
 
-    function randomExactMultiplier() {
-      return Number((1.20 + Math.random() * 4.30).toFixed(2));
+    function randomSignalItem() {
+      return {
+        mult: Number((1.20 + Math.random() * 4.30).toFixed(2)),
+        acc: Math.floor(85 + Math.random() * 13)
+      };
     }
 
     const defaultState = {
@@ -513,10 +565,10 @@
       minStake: 500,
       roundCount: 0,
       lastCrashPoint: null,
-      upcomingMultipliers: [
-        randomExactMultiplier(),
-        randomExactMultiplier(),
-        randomExactMultiplier()
+      upcomingSignals: [
+        randomSignalItem(),
+        randomSignalItem(),
+        randomSignalItem()
       ]
     };
 
@@ -526,11 +578,11 @@
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const merged = { ...structuredClone(defaultState), ...parsed };
-        if (!Array.isArray(merged.upcomingMultipliers) || merged.upcomingMultipliers.length < 3) {
-          merged.upcomingMultipliers = [
-            randomExactMultiplier(),
-            randomExactMultiplier(),
-            randomExactMultiplier()
+        if (!Array.isArray(merged.upcomingSignals) || merged.upcomingSignals.length < 3) {
+          merged.upcomingSignals = [
+            randomSignalItem(),
+            randomSignalItem(),
+            randomSignalItem()
           ];
         }
         return merged;
@@ -543,9 +595,11 @@
 
     const runtime = {
       roundRunning: false,
+      relaxing: false,
       multiplier: 1.0,
-      crashPoint: Number(state.upcomingMultipliers[0]),
+      crashPoint: Number(state.upcomingSignals[0].mult),
       timer: null,
+      relaxTimer: null,
       tapCount: 0,
       tapTimer: null,
       topBet: { active: false, amount: 0 },
@@ -567,7 +621,7 @@
         minStake: state.minStake,
         roundCount: state.roundCount,
         lastCrashPoint: state.lastCrashPoint,
-        upcomingMultipliers: state.upcomingMultipliers
+        upcomingSignals: state.upcomingSignals
       }));
     }
 
@@ -596,6 +650,20 @@
     document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
+
+    // Vitufe vya + na - kudhibiti kiasi cha dau
+    function adjustStakeInput(inputId, delta) {
+      const inp = document.getElementById(inputId);
+      const step = Math.max(100, state.minStake);
+      const current = Number(inp.value) || state.minStake;
+      const nextVal = Math.max(state.minStake, current + (delta * step));
+      inp.value = nextVal;
+    }
+
+    document.getElementById("minus-top-btn").addEventListener("click", () => adjustStakeInput("bet-top-amount", -1));
+    document.getElementById("plus-top-btn").addEventListener("click", () => adjustStakeInput("bet-top-amount", 1));
+    document.getElementById("minus-bottom-btn").addEventListener("click", () => adjustStakeInput("bet-bottom-amount", -1));
+    document.getElementById("plus-bottom-btn").addEventListener("click", () => adjustStakeInput("bet-bottom-amount", 1));
 
     // Gusa Simbabet mara 3 kufungua passcode
     document.getElementById("simbabet-brand").addEventListener("click", () => {
@@ -688,9 +756,18 @@
         ? `Link ya OptimaPay imeunganishwa: ${state.optimaPayLink}`
         : "Hakuna link ya OptimaPay iliyounganishwa bado.";
 
-      document.getElementById("pred-r1").textContent = `${Number(state.upcomingMultipliers[0]).toFixed(2)}x`;
-      document.getElementById("pred-r2").textContent = `${Number(state.upcomingMultipliers[1]).toFixed(2)}x`;
-      document.getElementById("pred-r3").textContent = `${Number(state.upcomingMultipliers[2]).toFixed(2)}x`;
+      const s1 = state.upcomingSignals[0];
+      const s2 = state.upcomingSignals[1];
+      const s3 = state.upcomingSignals[2];
+
+      document.getElementById("pred-r1").textContent = `${Number(s1.mult).toFixed(2)}x`;
+      document.getElementById("pred-acc1").textContent = `Accuracy: ${s1.acc}%`;
+
+      document.getElementById("pred-r2").textContent = `${Number(s2.mult).toFixed(2)}x`;
+      document.getElementById("pred-acc2").textContent = `Accuracy: ${s2.acc}%`;
+
+      document.getElementById("pred-r3").textContent = `${Number(s3.mult).toFixed(2)}x`;
+      document.getElementById("pred-acc3").textContent = `Accuracy: ${s3.acc}%`;
 
       const selectEl = document.getElementById("bonus-user-select");
       const currentSelected = selectEl.value;
@@ -727,7 +804,7 @@
       updateSlotButtons();
       renderStakers();
     }
-            // Jisajili, Ingia na Umesahau Nenosiri
+          // Jisajili, Ingia na Umesahau Nenosiri
     document.getElementById("register-btn").addEventListener("click", () => {
       const name = document.getElementById("reg-name").value.trim();
       const phone = document.getElementById("reg-phone").value.trim();
@@ -738,7 +815,7 @@
         return;
       }
       if (state.users.some(u => u.phone === phone)) {
-        document.getElementById("auth-msg").textContent = "Namba hii tayari imesajiliwa. Tumia Ingia au Umesahau Nenosiri.";
+        document.getElementById("auth-msg").textContent = "Namba hii tayari imesajiliwa. Tumia Ingia au Badili Nenosiri.";
         return;
       }
 
@@ -746,7 +823,8 @@
       state.users.push(user);
       state.currentUserPhone = user.phone;
       saveState();
-      document.getElementById("auth-msg").textContent = `Akaunti imeundwa! Umeingia kama ${user.name} (${user.phone}).`;
+      document.getElementById("auth-msg").textContent =
+        `Imesajiliwa kikamilifu! Karibu ${user.name} (${user.phone}).`;
       refreshAll();
     });
 
@@ -760,13 +838,14 @@
         return;
       }
       if (user.password !== password) {
-        document.getElementById("auth-msg").textContent = "Nenosiri si sahihi. Tumia Umesahau Nenosiri kubadili.";
+        document.getElementById("auth-msg").textContent = "Nenosiri si sahihi. Jaribu tena au badili nenosiri.";
         return;
       }
 
       state.currentUserPhone = user.phone;
       saveState();
-      document.getElementById("auth-msg").textContent = `Karibu tena, ${user.name}!`;
+      document.getElementById("auth-msg").textContent =
+        `Imeingia kikamilifu! Karibu ${user.name}.`;
       refreshAll();
     });
 
@@ -786,7 +865,8 @@
       saveState();
       document.getElementById("reset-phone").value = "";
       document.getElementById("reset-new-pass").value = "";
-      document.getElementById("auth-msg").textContent = `Nenosiri la akaunti ${user.phone} limebadilishwa kikamilifu.`;
+      document.getElementById("auth-msg").textContent =
+        `Nenosiri limebadilishwa kikamilifu kwa namba ${user.phone}.`;
     });
 
     function handleSlotAction(slotKey, inputId) {
@@ -833,13 +913,30 @@
     document.getElementById("action-top-btn").addEventListener("click", () => handleSlotAction("topBet", "bet-top-amount"));
     document.getElementById("action-bottom-btn").addEventListener("click", () => handleSlotAction("bottomBet", "bet-bottom-amount"));
 
+    function startRelaxCountdown(secondsLeft) {
+      clearInterval(runtime.relaxTimer);
+      runtime.relaxing = true;
+      let remaining = secondsLeft;
+      const statusEl = document.getElementById("round-status");
+      statusEl.textContent = `Inapumzika... Raundi mpya baada ya ${remaining}s`;
+
+      runtime.relaxTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          statusEl.textContent = `Inapumzika... Raundi mpya baada ya ${remaining}s`;
+        } else {
+          clearInterval(runtime.relaxTimer);
+          runtime.relaxing = false;
+          startAviatorRound();
+        }
+      }, 1000);
+    }
+
     function startAviatorRound() {
-      if (runtime.roundRunning) return;
+      if (runtime.roundRunning || runtime.relaxing) return;
       runtime.roundRunning = true;
       runtime.multiplier = 1.0;
-
-      // Kizidisho sahihi cha raundi hii kinatoka moja kwa moja kwenye Predator (Raundi 1)
-      runtime.crashPoint = Number(state.upcomingMultipliers[0]);
+      runtime.crashPoint = Number(state.upcomingSignals[0].mult);
 
       const names = ["Baraka", "Neema", "Kelvin", "Amina", "Hassan", "Grace"];
       const n1 = names[Math.floor(Math.random() * names.length)];
@@ -892,7 +989,6 @@
           runtime.roundRunning = false;
           const exactCrash = runtime.crashPoint;
           multEl.classList.add("crashed");
-          statusEl.textContent = `Ndege ameondoka kwa ${exactCrash.toFixed(2)}x`;
 
           let lostText = "";
           if (runtime.topBet.active) {
@@ -911,15 +1007,15 @@
 
           state.roundCount += 1;
           state.lastCrashPoint = exactCrash;
-          state.upcomingMultipliers = [
-            state.upcomingMultipliers[1],
-            state.upcomingMultipliers[2],
-            randomExactMultiplier()
+          state.upcomingSignals = [
+            state.upcomingSignals[1],
+            state.upcomingSignals[2],
+            randomSignalItem()
           ];
           saveState();
           refreshAll();
 
-          setTimeout(startAviatorRound, 2800);
+          startRelaxCountdown(10);
         }
       }, 120);
     }
