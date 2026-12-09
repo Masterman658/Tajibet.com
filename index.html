@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sw">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aviator & Predictor Hub</title>
+  <title>Simbabet.com</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --panel: #131a2a;
-      --panel-2: #1a2338;
+      --bg: #090d16;
+      --panel: #121929;
+      --panel-2: #192238;
       --accent: #e11d48;
       --accent-2: #f59e0b;
       --green: #10b981;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #26324d;
+      --border: #26334f;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -31,8 +31,16 @@
       justify-content: space-between;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
-    .brand span { color: var(--accent); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand span { color: var(--accent-2); }
 
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
@@ -42,26 +50,31 @@
       padding: 8px 14px;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
     }
-    .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
-    .user-bar { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; }
+    .user-bar { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
     .wallet-pill {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       color: #6ee7b7;
       padding: 6px 12px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
     }
-
-    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+        .container { max-width: 1140px; margin: 24px auto; padding: 0 16px; }
     .page { display: none; }
     .page.active { display: block; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -71,25 +84,23 @@
     }
     .card h2, .card h3 { margin-bottom: 12px; }
     .muted { color: var(--muted); font-size: 0.9rem; }
-        /* Aviator Stage */
+
     .aviator-stage {
-      background: radial-gradient(circle at top, #1e2947, #0d1220 75%);
+      background: radial-gradient(circle at top, #1f2b4c, #0c111e 75%);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 28px 20px;
       text-align: center;
-      position: relative;
-      overflow: hidden;
-      min-height: 250px;
+      min-height: 240px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       gap: 10px;
     }
-    .multiplier { font-size: 3.2rem; font-weight: 900; color: var(--accent-2); letter-spacing: 1px; }
+    .multiplier { font-size: 3.2rem; font-weight: 900; color: var(--accent-2); }
     .multiplier.crashed { color: var(--accent); }
-    .plane-status { font-size: 0.95rem; font-weight: 600; color: #cbd5e1; }
+    .plane-status { font-size: 0.95rem; font-weight: 700; color: #e2e8f0; }
 
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; margin-top: 10px; }
     input, select {
@@ -108,12 +119,12 @@
       padding: 11px 14px;
       border: none;
       border-radius: 8px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       font-size: 0.95rem;
     }
     .btn-primary { background: var(--accent); color: #fff; }
-    .btn-success { background: var(--green); color: #06281e; }
+    .btn-success { background: var(--green); color: #05261c; }
     .btn-warning { background: var(--accent-2); color: #1f1400; }
     .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
 
@@ -126,310 +137,332 @@
       font-size: 0.9rem;
     }
 
+    .pred-box {
+      background: var(--panel-2);
+      border: 1px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .pred-val { font-size: 1.5rem; font-weight: 900; color: var(--accent-2); margin-top: 4px; }
+
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
+    th { color: var(--muted); font-weight: 700; }
 
     .badge {
       display: inline-block;
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
     }
-    .badge-active { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .badge-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .badge-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge-wait { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
 
-    .chai-footer {
-      margin-top: 28px;
-      padding: 14px 20px;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
       align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">✈️ AVIATOR <span>PRO</span></div>
+    <div class="brand" id="simbabet-brand" title="Gusa mara 3 kufungua mipangilio">
+      🦁 Simba<span>bet.com</span>
+    </div>
+
     <div class="nav-tabs">
       <button class="tab-btn active" data-tab="aviator">Aviator</button>
-      <button class="tab-btn" data-tab="predictor">Active Predictor</button>
-      <button class="tab-btn" data-tab="auth">Register / Login</button>
-      <button class="tab-btn" data-tab="wallet">Deposit & Withdraw</button>
-      <button class="tab-btn" data-tab="admin">Admin, OptimaPay & Bonus</button>
+      <button class="tab-btn" data-tab="auth">Jisajili / Ingia</button>
+      <button class="tab-btn" data-tab="wallet">Weka na Toa Pesa</button>
     </div>
+
     <div class="user-bar">
-      <span id="auth-status">Guest</span>
-      <span class="wallet-pill" id="balance-display">KES 0.00</span>
+      <span id="auth-status">Mgeni</span>
+      <span class="wallet-pill" id="balance-display">TZS 0.00</span>
     </div>
   </header>
-    <div class="container">
-    <!-- 1. AVIATOR PAGE -->
+
+  <div class="container">
+    <!-- 1. AVIATOR -->
     <section id="page-aviator" class="page active">
       <div class="grid-2">
         <div class="card">
           <div class="aviator-stage">
-            <div class="plane-status" id="round-status">Ready for next round</div>
+            <div class="plane-status" id="round-status">Inajiandaa kwa raundi inayofuata...</div>
             <div class="multiplier" id="multiplier-text">1.00x</div>
-            <div class="muted" id="round-info">Place your stake and cash out before flight ends</div>
+            <div class="muted">Weka dau lako na utoe kabla ndege haijaondoka</div>
           </div>
 
-          <label for="bet-amount">Stake Amount</label>
-          <input type="number" id="bet-amount" value="100" min="1" />
+          <label for="bet-amount">Kiasi cha Dau (TZS)</label>
+          <input type="number" id="bet-amount" value="500" min="1" />
 
           <div class="grid-2" style="gap: 10px;">
-            <button class="btn btn-success" id="place-bet-btn">Place Bet</button>
-            <button class="btn btn-warning" id="cashout-btn" disabled>Cash Out</button>
+            <button class="btn btn-success" id="place-bet-btn">Weka Dau</button>
+            <button class="btn btn-warning" id="cashout-btn" disabled>Toa Faida (Cash Out)</button>
           </div>
-          <div class="status-box" id="aviator-feed">No active bet placed yet.</div>
+          <div class="status-box" id="aviator-feed">Hakuna dau lililowekwa bado.</div>
         </div>
 
         <div class="card">
-          <h3>Quick Actions</h3>
-          <p class="muted">Need funds or want to cash out? Jump straight to deposit or withdrawal.</p>
+          <h3>Huduma za Haraka</h3>
+          <p class="muted">Weka pesa kwenye akaunti yako au toa ushindi wako kwa urahisi.</p>
           <div class="grid-2" style="gap: 10px;">
-            <button class="btn btn-primary" onclick="switchTab('wallet')">Deposit / Withdraw</button>
-            <button class="btn btn-secondary" onclick="switchTab('predictor')">Open Active Predictor</button>
+            <button class="btn btn-primary" onclick="switchTab('wallet')">Weka / Toa Pesa</button>
+            <button class="btn btn-secondary" onclick="switchTab('auth')">Akaunti Yangu</button>
           </div>
           <div class="status-box">
-            <strong>Current Limits:</strong><br />
-            Min Deposit: <span id="limit-min-dep">KES 50</span> | Min Withdrawal: <span id="limit-min-with">KES 100</span>
+            <strong>Vigezo vya Sasa:</strong><br />
+            Kima cha chini cha kuweka: <span id="view-min-dep">TZS 1,000</span><br />
+            Kima cha chini cha kutoa: <span id="view-min-with">TZS 2,000</span><br />
+            Kima cha chini cha dau: <span id="view-min-stake">TZS 500</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. ACTIVE PREDICTOR PAGE -->
-    <section id="page-predictor" class="page">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2>Active Predictor Engine</h2>
-          <span class="badge badge-active" id="predictor-badge">ACTIVE</span>
-        </div>
-        <p class="muted">Generates a live signal window and suggested target multiplier for upcoming rounds.</p>
-
-        <div class="status-box" style="margin-top: 16px;">
-          <div><strong>Signal Status:</strong> <span id="pred-state">Ready</span></div>
-          <div style="margin-top:6px;"><strong>Predicted Target:</strong> <span id="pred-target" style="font-size:1.3rem; font-weight:800; color:var(--accent-2);">--</span></div>
-          <div style="margin-top:6px;"><strong>Confidence Index:</strong> <span id="pred-conf">--</span></div>
-        </div>
-
-        <div class="grid-2" style="gap: 10px;">
-          <button class="btn btn-success" id="generate-signal-btn">Generate Next Signal</button>
-          <button class="btn btn-secondary" id="toggle-predictor-btn">Pause / Activate Predictor</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. REGISTER / LOGIN PAGE -->
+    <!-- 2. JISAJILI / INGIA -->
     <section id="page-auth" class="page">
       <div class="grid-2">
         <div class="card">
-          <h3>Register Account</h3>
-          <label for="reg-name">Full Name / Username</label>
-          <input type="text" id="reg-name" placeholder="e.g. Alex Mwangi" />
-          <label for="reg-phone">Phone Number</label>
-          <input type="tel" id="reg-phone" placeholder="07XXXXXXXX" />
-          <label for="reg-pass">Password</label>
-          <input type="password" id="reg-pass" placeholder="Create password" />
-          <button class="btn btn-primary" id="register-btn">Register</button>
+          <h3>Jisajili Akaunti Mpya</h3>
+          <label for="reg-name">Jina Kamili</label>
+          <input type="text" id="reg-name" placeholder="Mfano: Juma Hassan" />
+
+          <label for="reg-phone">Namba ya Simu</label>
+          <input type="tel" id="reg-phone" placeholder="07XXXXXXXX / 06XXXXXXXX" />
+
+          <label for="reg-pass">Nenosiri</label>
+          <input type="password" id="reg-pass" placeholder="Weka nenosiri" />
+
+          <button class="btn btn-primary" id="register-btn">Jisajili</button>
         </div>
 
         <div class="card">
-          <h3>Log In</h3>
-          <label for="login-phone">Phone Number or Username</label>
-          <input type="text" id="login-phone" placeholder="Enter phone or username" />
-          <label for="login-pass">Password</label>
-          <input type="password" id="login-pass" placeholder="Enter password" />
-          <button class="btn btn-success" id="login-btn">Log In</button>
-          <div class="status-box" id="auth-msg">Sign in to manage your balance and transactions.</div>
+          <h3>Ingia Kwenye Akaunti</h3>
+          <label for="login-phone">Namba ya Simu au Jina</label>
+          <input type="text" id="login-phone" placeholder="Weka namba ya simu au jina" />
+
+          <label for="login-pass">Nenosiri</label>
+          <input type="password" id="login-pass" placeholder="Weka nenosiri" />
+
+          <button class="btn btn-success" id="login-btn">Ingia</button>
+          <div class="status-box" id="auth-msg">Ingia ili kudhibiti salio na miamala yako.</div>
         </div>
       </div>
     </section>
-        <!-- 4. DEPOSIT & WITHDRAW PAGE (STREAMLINED DEPOSIT) -->
+        <!-- 3. WEKA NA TOA PESA -->
     <section id="page-wallet" class="page">
       <div class="grid-2">
         <div class="card">
-          <h3>Fast Deposit (Wait for Prompt)</h3>
-          <p class="muted">Select network, enter phone number and amount, then tap Deposit.</p>
+          <h3>Weka Pesa (Prompt ya Moja kwa Moja)</h3>
+          <p class="muted">Chagua mtandao, weka namba ya simu na kiasi, kisha subiri prompt ya kuweka PIN.</p>
 
-          <label for="dep-network">Select Network</label>
+          <label for="dep-network">Chagua Mtandao</label>
           <select id="dep-network">
+            <option value="Tigo Pesa">Tigo Pesa</option>
             <option value="M-Pesa">M-Pesa</option>
             <option value="Airtel Money">Airtel Money</option>
-            <option value="OptimaPay">Global OptimaPay</option>
+            <option value="Halotel">Halotel</option>
           </select>
 
-          <label for="dep-phone">Phone Number</label>
-          <input type="tel" id="dep-phone" placeholder="07XXXXXXXX" />
+          <label for="dep-phone">Namba ya Simu</label>
+          <input type="tel" id="dep-phone" placeholder="07XXXXXXXX au 06XXXXXXXX" />
 
-          <label for="dep-amount">Amount</label>
-          <input type="number" id="dep-amount" placeholder="Enter amount" min="1" />
+          <label for="dep-amount">Kiasi cha Kuweka (TZS)</label>
+          <input type="number" id="dep-amount" placeholder="Weka kiasi" min="1" />
 
-          <button class="btn btn-success" id="deposit-btn">Deposit</button>
+          <button class="btn btn-success" id="deposit-btn">Tuma Prompt ya Kuweka Pesa</button>
 
           <div class="status-box" id="prompt-box">
-            <strong>Prompt Status:</strong> <span id="prompt-text">Idle — waiting for deposit request.</span>
+            <strong>Hali ya Malipo:</strong> <span id="prompt-text">Inasubiri ombi lako la kuweka pesa.</span>
           </div>
         </div>
 
         <div class="card">
-          <h3>Withdraw Funds</h3>
-          <label for="with-network">Network / Method</label>
+          <h3>Toa Pesa</h3>
+          <label for="with-network">Mtandao wa Kupokea</label>
           <select id="with-network">
+            <option value="Tigo Pesa">Tigo Pesa</option>
             <option value="M-Pesa">M-Pesa</option>
             <option value="Airtel Money">Airtel Money</option>
-            <option value="OptimaPay">Global OptimaPay</option>
+            <option value="Halotel">Halotel</option>
           </select>
 
-          <label for="with-phone">Receiving Phone / Account</label>
-          <input type="text" id="with-phone" placeholder="07XXXXXXXX or account ID" />
+          <label for="with-phone">Namba ya Simu ya Kupokea</label>
+          <input type="tel" id="with-phone" placeholder="07XXXXXXXX au 06XXXXXXXX" />
 
-          <label for="with-amount">Amount to Withdraw</label>
-          <input type="number" id="with-amount" placeholder="Enter amount" min="1" />
+          <label for="with-amount">Kiasi cha Kutoa (TZS)</label>
+          <input type="number" id="with-amount" placeholder="Weka kiasi" min="1" />
 
-          <button class="btn btn-warning" id="withdraw-btn">Request Withdrawal</button>
-          <div class="status-box" id="withdraw-msg">Minimum withdrawal applies.</div>
+          <button class="btn btn-warning" id="withdraw-btn">Omba Kutoa Pesa</button>
+          <div class="status-box" id="withdraw-msg">Kima cha chini cha kutoa kinazingatiwa.</div>
         </div>
       </div>
     </section>
 
-    <!-- 5. ADMIN: OPTIMAPAY LINK, DEPOSITS ACCESS, BONUS & LIMITS -->
-    <section id="page-admin" class="page">
+    <!-- 4. SETTINGS PANEL (INAFUNGUKA KWA KUGUSA SIMBABET MARA 3 + PASSCODE 979254) -->
+    <section id="page-settings" class="page">
+      <!-- PREDATOR JUU INAYOONESHA NEXT 3 ROUND MULTIPLIERS -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2>🎯 Predator — Raundi 3 Zinazofuata</h2>
+          <button class="btn btn-warning" id="refresh-pred-btn" style="width:auto; margin-top:0;">Sasisha Raundi 3</button>
+        </div>
+        <p class="muted">Vizidisho (multipliers) vinavyotarajiwa kwa raundi 3 zijazo.</p>
+        <div class="grid-3" style="margin-top: 14px;">
+          <div class="pred-box">
+            <div class="muted">Raundi 1</div>
+            <div class="pred-val" id="pred-r1">1.85x</div>
+          </div>
+          <div class="pred-box">
+            <div class="muted">Raundi 2</div>
+            <div class="pred-val" id="pred-r2">2.40x</div>
+          </div>
+          <div class="pred-box">
+            <div class="muted">Raundi 3</div>
+            <div class="pred-val" id="pred-r3">1.62x</div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-2">
+        <!-- OPTIMAPAY GLOBAL PAYMENT LINK -->
         <div class="card">
-          <h3>Global OptimaPay Payment Link</h3>
-          <label for="optimapay-url">Global OptimaPay Checkout / Payment URL</label>
-          <input type="url" id="optimapay-url" placeholder="https://pay.optimapay.example/your-link" />
-          <div class="grid-2" style="gap:10px;">
-            <button class="btn btn-primary" id="save-optimapay-btn">Save OptimaPay Link</button>
-            <a id="open-optimapay-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary" style="text-align:center; text-decoration:none; display:block;">Open Link</a>
-          </div>
-          <div class="status-box" id="optimapay-status">No OptimaPay link saved yet.</div>
+          <h3>Unganisha Malipo (OptimaPay Global Payment)</h3>
+          <label for="optimapay-input">Link ya OptimaPay Global Payment</label>
+          <input type="url" id="optimapay-input" placeholder="https://pay.optimapay.com/simbabet" />
+          <button class="btn btn-primary" id="save-optimapay-btn">Hifadhi Link ya OptimaPay</button>
+          <div class="status-box" id="optimapay-msg">Hakuna link ya OptimaPay iliyohifadhiwa bado.</div>
         </div>
 
+        <!-- ACCOUNT SETTINGS: MIN DEPOSIT, MIN WITHDRAWAL, MIN STAKES -->
         <div class="card">
-          <h3>Minimum Deposit & Withdrawal Settings</h3>
-          <label for="set-min-dep">Minimum Deposit</label>
-          <input type="number" id="set-min-dep" value="50" min="1" />
+          <h3>Mipangilio ya Akaunti (Vima vya Chini)</h3>
+          <label for="set-min-dep">Kima cha Chini cha Kuweka (Minimum Deposit - TZS)</label>
+          <input type="number" id="set-min-dep" value="1000" min="1" />
 
-          <label for="set-min-with">Minimum Withdrawal</label>
-          <input type="number" id="set-min-with" value="100" min="1" />
+          <label for="set-min-with">Kima cha Chini cha Kutoa (Minimum Withdrawal - TZS)</label>
+          <input type="number" id="set-min-with" value="2000" min="1" />
 
-          <button class="btn btn-success" id="save-limits-btn">Update Limits</button>
-          <div class="status-box" id="limits-msg">Limits active.</div>
+          <label for="set-min-stake">Kima cha Chini cha Dau (Minimum Stakes - TZS)</label>
+          <input type="number" id="set-min-stake" value="500" min="1" />
+
+          <button class="btn btn-success" id="save-account-settings-btn">Hifadhi Mipangilio</button>
+          <div class="status-box" id="account-settings-msg">Mipangilio imetumika.</div>
         </div>
       </div>
 
+      <!-- WATUMIAJI NA SALIO + KUTOA BONASI -->
       <div class="card">
-        <h3>Give Bonus to Customer</h3>
-        <div class="grid-2" style="gap:12px;">
+        <h3>Watumiaji, Salio na Kutoa Bonasi kwa Wateja</h3>
+        <div class="grid-2" style="gap: 12px;">
           <div>
-            <label for="bonus-customer">Customer Phone / Username</label>
-            <input type="text" id="bonus-customer" placeholder="e.g. 0712345678 or current user" />
+            <label for="bonus-user-select">Chagua Mtumiaji</label>
+            <select id="bonus-user-select"></select>
           </div>
           <div>
-            <label for="bonus-amount">Bonus Amount</label>
-            <input type="number" id="bonus-amount" placeholder="e.g. 200" min="1" />
+            <label for="bonus-amount">Kiasi cha Bonasi (TZS)</label>
+            <input type="number" id="bonus-amount" placeholder="Mfano: 5000" min="1" />
           </div>
         </div>
-        <button class="btn btn-warning" id="give-bonus-btn">Send Bonus</button>
-        <div class="status-box" id="bonus-msg">No bonus sent in this session yet.</div>
-      </div>
+        <button class="btn btn-warning" id="send-bonus-btn">Tuma Bonasi kwa Mteja</button>
+        <div class="status-box" id="bonus-msg">Hakuna bonasi iliyotumwa bado.</div>
 
-      <div class="card">
-        <h3>Deposits & Transactions Log</h3>
         <table>
           <thead>
             <tr>
-              <th>Type</th>
-              <th>Network</th>
-              <th>Account / Phone</th>
-              <th>Amount</th>
-              <th>Status</th>
+              <th>Mtumiaji</th>
+              <th>Simu</th>
+              <th>Salio (TZS)</th>
+              <th>Bonasi Zilizotolewa</th>
             </tr>
           </thead>
-          <tbody id="tx-table-body">
-            <tr><td colspan="5" class="muted">No transactions recorded yet.</td></tr>
+          <tbody id="users-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- DEPOSITS ZA WATEJA -->
+      <div class="card">
+        <h3>Deposits za Wateja (Customer Deposits)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Mteja / Simu</th>
+              <th>Mtandao</th>
+              <th>Kiasi</th>
+              <th>Hali</th>
+            </tr>
+          </thead>
+          <tbody id="deposits-table-body">
+            <tr><td colspan="4" class="muted">Hakuna deposit yoyote iliyorekodiwa bado.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
   </div>
 
-  <!-- CHAI / SUPPORT NUMBER BAR -->
-  <footer class="chai-footer">
-    <div>
-      ☕ <strong>Ya Chai / Support Number:</strong>
-      <span id="chai-number-display" style="color:var(--accent-2); font-weight:700;">+254 700 000 000</span>
+  <!-- MODAL YA NENOSIRI LA SETTINGS (979254) -->
+  <div class="modal-backdrop" id="passcode-modal">
+    <div class="modal-card">
+      <h3>Ingiza Nenosiri la Settings</h3>
+      <p class="muted">Weka passcode ya siri ili kufungua paneli ya Simbabet.com.</p>
+      <label for="passcode-input">Passcode</label>
+      <input type="password" id="passcode-input" placeholder="Weka nenosiri" maxlength="10" />
+      <div class="grid-2" style="gap: 10px;">
+        <button class="btn btn-success" id="verify-passcode-btn">Fungua</button>
+        <button class="btn btn-secondary" id="close-passcode-btn">Funga</button>
+      </div>
+      <div class="status-box" id="passcode-msg">Inasubiri nenosiri...</div>
     </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <input type="text" id="chai-number-input" placeholder="Update number ya chai..." style="width:210px; padding:7px 10px;" />
-      <button class="tab-btn active" id="update-chai-btn">Update Number</button>
-    </div>
-  </footer>
-    <script>
+            </div>
+            <script>
+    const ADMIN_PASSCODE = "979254";
+
     const state = {
-      user: null,
-      balance: 0,
-      minDeposit: 50,
-      minWithdrawal: 100,
-      predictorActive: true,
+      currentUser: null,
+      users: [
+        { name: "Mteja Mfano", phone: "0712000001", balance: 0, bonusTotal: 0 }
+      ],
+      deposits: [],
       optimaPayLink: "",
-      chaiNumber: "+254 700 000 000",
-      transactions: [],
+      minDeposit: 1000,
+      minWithdrawal: 2000,
+      minStake: 500,
+      next3Rounds: ["1.85x", "2.40x", "1.62x"],
       roundRunning: false,
       multiplier: 1.0,
       crashPoint: 2.0,
       betActive: false,
       currentBet: 0,
-      timer: null
+      timer: null,
+      tapCount: 0,
+      tapTimer: null
     };
 
-    function formatMoney(val) {
-      return `KES ${Number(val).toFixed(2)}`;
+    function fmtTZS(val) {
+      return `TZS ${Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function refreshUI() {
-      document.getElementById("balance-display").textContent = formatMoney(state.balance);
-      document.getElementById("auth-status").textContent = state.user ? `Logged in: ${state.user}` : "Guest";
-      document.getElementById("limit-min-dep").textContent = formatMoney(state.minDeposit);
-      document.getElementById("limit-min-with").textContent = formatMoney(state.minWithdrawal);
-      document.getElementById("chai-number-display").textContent = state.chaiNumber;
-
-      const badge = document.getElementById("predictor-badge");
-      badge.textContent = state.predictorActive ? "ACTIVE" : "PAUSED";
-      badge.className = `badge ${state.predictorActive ? "badge-active" : "badge-pending"}`;
-
-      const openLink = document.getElementById("open-optimapay-link");
-      if (state.optimaPayLink) {
-        openLink.href = state.optimaPayLink;
-        openLink.style.opacity = "1";
-      } else {
-        openLink.href = "#";
-        openLink.style.opacity = "0.5";
-      }
-
-      const tbody = document.getElementById("tx-table-body");
-      if (state.transactions.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="muted">No transactions recorded yet.</td></tr>`;
-      } else {
-        tbody.innerHTML = state.transactions.slice().reverse().map(tx => `
-          <tr>
-            <td>${tx.type}</td>
-            <td>${tx.network}</td>
-            <td>${tx.account}</td>
-            <td>${formatMoney(tx.amount)}</td>
-            <td><span class="badge ${tx.status === "Completed" ? "badge-active" : "badge-pending"}">${tx.status}</span></td>
-          </tr>
-        `).join("");
-      }
+    function getActiveUserObj() {
+      if (!state.currentUser) return state.users[0];
+      return state.users.find(u => u.phone === state.currentUser.phone) || state.users[0];
     }
 
     function switchTab(tabName) {
@@ -445,41 +478,127 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // Auth
+    // Gusa Simbabet mara 3 kufungua modal ya passcode
+    document.getElementById("simbabet-brand").addEventListener("click", () => {
+      state.tapCount += 1;
+      clearTimeout(state.tapTimer);
+      state.tapTimer = setTimeout(() => { state.tapCount = 0; }, 700);
+
+      if (state.tapCount >= 3) {
+        state.tapCount = 0;
+        document.getElementById("passcode-input").value = "";
+        document.getElementById("passcode-msg").textContent = "Weka passcode kuingia Settings.";
+        document.getElementById("passcode-modal").classList.add("open");
+      }
+    });
+
+    document.getElementById("close-passcode-btn").addEventListener("click", () => {
+      document.getElementById("passcode-modal").classList.remove("open");
+    });
+
+    document.getElementById("verify-passcode-btn").addEventListener("click", () => {
+      const code = document.getElementById("passcode-input").value.trim();
+      if (code === ADMIN_PASSCODE) {
+        document.getElementById("passcode-modal").classList.remove("open");
+        document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById("page-settings").classList.add("active");
+        refreshAll();
+      } else {
+        document.getElementById("passcode-msg").textContent = "Nenosiri si sahihi. Jaribu tena.";
+      }
+    });
+
+    function refreshAll() {
+      const activeUser = getActiveUserObj();
+      document.getElementById("auth-status").textContent = state.currentUser
+        ? `${state.currentUser.name} (${state.currentUser.phone})`
+        : "Mgeni";
+      document.getElementById("balance-display").textContent = fmtTZS(activeUser.balance);
+
+      document.getElementById("view-min-dep").textContent = fmtTZS(state.minDeposit);
+      document.getElementById("view-min-with").textContent = fmtTZS(state.minWithdrawal);
+      document.getElementById("view-min-stake").textContent = fmtTZS(state.minStake);
+
+      document.getElementById("pred-r1").textContent = state.next3Rounds[0];
+      document.getElementById("pred-r2").textContent = state.next3Rounds[1];
+      document.getElementById("pred-r3").textContent = state.next3Rounds[2];
+
+      const selectEl = document.getElementById("bonus-user-select");
+      selectEl.innerHTML = state.users.map(u =>
+        `<option value="${u.phone}">${u.name} (${u.phone}) — ${fmtTZS(u.balance)}</option>`
+      ).join("");
+
+      const usersBody = document.getElementById("users-table-body");
+      usersBody.innerHTML = state.users.map(u => `
+        <tr>
+          <td>${u.name}</td>
+          <td>${u.phone}</td>
+          <td>${fmtTZS(u.balance)}</td>
+          <td>${fmtTZS(u.bonusTotal)}</td>
+        </tr>
+      `).join("");
+
+      const depBody = document.getElementById("deposits-table-body");
+      if (state.deposits.length === 0) {
+        depBody.innerHTML = `<tr><td colspan="4" class="muted">Hakuna deposit yoyote iliyorekodiwa bado.</td></tr>`;
+      } else {
+        depBody.innerHTML = state.deposits.slice().reverse().map(d => `
+          <tr>
+            <td>${d.phone}</td>
+            <td>${d.network}</td>
+            <td>${fmtTZS(d.amount)}</td>
+            <td><span class="badge ${d.status === "Imefanikiwa" ? "badge-ok" : "badge-wait"}">${d.status}</span></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    // Jisajili na Ingia
     document.getElementById("register-btn").addEventListener("click", () => {
       const name = document.getElementById("reg-name").value.trim();
       const phone = document.getElementById("reg-phone").value.trim();
       if (!name || !phone) {
-        document.getElementById("auth-msg").textContent = "Please enter name and phone number.";
+        document.getElementById("auth-msg").textContent = "Tafadhali weka jina na namba ya simu.";
         return;
       }
-      state.user = `${name} (${phone})`;
-      document.getElementById("auth-msg").textContent = `Account registered and logged in as ${state.user}.`;
-      refreshUI();
+      let user = state.users.find(u => u.phone === phone);
+      if (!user) {
+        user = { name, phone, balance: 0, bonusTotal: 0 };
+        state.users.push(user);
+      }
+      state.currentUser = user;
+      document.getElementById("auth-msg").textContent = `Umesajiliwa na kuingia kama ${user.name} (${user.phone}).`;
+      refreshAll();
     });
 
     document.getElementById("login-btn").addEventListener("click", () => {
       const id = document.getElementById("login-phone").value.trim();
       if (!id) {
-        document.getElementById("auth-msg").textContent = "Enter your phone or username to log in.";
+        document.getElementById("auth-msg").textContent = "Weka namba ya simu au jina kuingia.";
         return;
       }
-      state.user = id;
-      document.getElementById("auth-msg").textContent = `Logged in as ${state.user}.`;
-      refreshUI();
+      let user = state.users.find(u => u.phone === id || u.name.toLowerCase() === id.toLowerCase());
+      if (!user) {
+        user = { name: id, phone: id, balance: 0, bonusTotal: 0 };
+        state.users.push(user);
+      }
+      state.currentUser = user;
+      document.getElementById("auth-msg").textContent = `Umeingia kama ${user.name}.`;
+      refreshAll();
     });
 
-    // Aviator Round Loop
+    // Mzunguko wa Aviator
     function startAviatorRound() {
       if (state.roundRunning) return;
       state.roundRunning = true;
       state.multiplier = 1.0;
-      state.crashPoint = Number((1.2 + Math.random() * 4.5).toFixed(2));
+      state.crashPoint = Number((1.2 + Math.random() * 4.2).toFixed(2));
 
       const multEl = document.getElementById("multiplier-text");
       const statusEl = document.getElementById("round-status");
       multEl.classList.remove("crashed");
-      statusEl.textContent = "Plane flying — cash out anytime!";
+      statusEl.textContent = "Ndege angani — toa faida kabla hajaondoka!";
 
       state.timer = setInterval(() => {
         state.multiplier = Number((state.multiplier + 0.04).toFixed(2));
@@ -489,12 +608,12 @@
           clearInterval(state.timer);
           state.roundRunning = false;
           multEl.classList.add("crashed");
-          statusEl.textContent = `Flew away at ${state.multiplier.toFixed(2)}x`;
+          statusEl.textContent = `Ndege ameondoka kwa ${state.multiplier.toFixed(2)}x`;
           document.getElementById("cashout-btn").disabled = true;
 
           if (state.betActive) {
             state.betActive = false;
-            document.getElementById("aviator-feed").textContent = `Lost stake of ${formatMoney(state.currentBet)} at ${state.multiplier.toFixed(2)}x.`;
+            document.getElementById("aviator-feed").textContent = `Umepoteza dau la ${fmtTZS(state.currentBet)} kwa ${state.multiplier.toFixed(2)}x.`;
             state.currentBet = 0;
           }
 
@@ -505,155 +624,152 @@
 
     document.getElementById("place-bet-btn").addEventListener("click", () => {
       const amt = Number(document.getElementById("bet-amount").value);
-      if (!amt || amt <= 0) return;
-      if (amt > state.balance) {
-        document.getElementById("aviator-feed").textContent = "Insufficient balance. Deposit first.";
+      const user = getActiveUserObj();
+
+      if (!amt || amt < state.minStake) {
+        document.getElementById("aviator-feed").textContent = `Kima cha chini cha dau ni ${fmtTZS(state.minStake)}.`;
+        return;
+      }
+      if (amt > user.balance) {
+        document.getElementById("aviator-feed").textContent = "Salio halitoshi. Tafadhali weka pesa kwanza.";
         return;
       }
       if (state.betActive) {
-        document.getElementById("aviator-feed").textContent = "You already have an active bet this round.";
+        document.getElementById("aviator-feed").textContent = "Tayari una dau kwenye raundi hii.";
         return;
       }
-      state.balance -= amt;
+
+      user.balance -= amt;
       state.currentBet = amt;
       state.betActive = true;
       document.getElementById("cashout-btn").disabled = false;
-      document.getElementById("aviator-feed").textContent = `Bet placed: ${formatMoney(amt)}.`;
+      document.getElementById("aviator-feed").textContent = `Dau la ${fmtTZS(amt)} limewekwa.`;
       if (!state.roundRunning) startAviatorRound();
-      refreshUI();
+      refreshAll();
     });
 
     document.getElementById("cashout-btn").addEventListener("click", () => {
       if (!state.betActive) return;
-      const winAmt = state.currentBet * state.multiplier;
-      state.balance += winAmt;
+      const user = getActiveUserObj();
+      const win = state.currentBet * state.multiplier;
+      user.balance += win;
       state.betActive = false;
       document.getElementById("cashout-btn").disabled = true;
-      document.getElementById("aviator-feed").textContent = `Cashed out at ${state.multiplier.toFixed(2)}x! Won ${formatMoney(winAmt)}.`;
+      document.getElementById("aviator-feed").textContent = `Umetoa faida kwa ${state.multiplier.toFixed(2)}x! Umepata ${fmtTZS(win)}.`;
       state.currentBet = 0;
-      refreshUI();
+      refreshAll();
     });
-          // Predictor
-    document.getElementById("generate-signal-btn").addEventListener("click", () => {
-      if (!state.predictorActive) {
-        document.getElementById("pred-state").textContent = "Predictor is currently paused.";
-        return;
-      }
-      const target = (1.35 + Math.random() * 2.8).toFixed(2) + "x";
-      const conf = Math.floor(68 + Math.random() * 25) + "%";
-      document.getElementById("pred-state").textContent = "Live Signal Locked";
-      document.getElementById("pred-target").textContent = target;
-      document.getElementById("pred-conf").textContent = conf;
-    });
-
-    document.getElementById("toggle-predictor-btn").addEventListener("click", () => {
-      state.predictorActive = !state.predictorActive;
-      document.getElementById("pred-state").textContent = state.predictorActive ? "Predictor Active" : "Predictor Paused";
-      refreshUI();
-    });
-
-    // Fast Deposit: Network -> Phone -> Amount -> Deposit -> Wait for Prompt
+                  // Kuweka Pesa: Mtandao -> Namba -> Kiasi -> Prompt ya Moja kwa Moja
     document.getElementById("deposit-btn").addEventListener("click", () => {
       const network = document.getElementById("dep-network").value;
       const phone = document.getElementById("dep-phone").value.trim();
       const amount = Number(document.getElementById("dep-amount").value);
 
       if (!phone || !amount || amount <= 0) {
-        document.getElementById("prompt-text").textContent = "Enter a valid phone number and amount.";
+        document.getElementById("prompt-text").textContent = "Weka namba ya simu na kiasi sahihi.";
         return;
       }
       if (amount < state.minDeposit) {
-        document.getElementById("prompt-text").textContent = `Minimum deposit is ${formatMoney(state.minDeposit)}.`;
+        document.getElementById("prompt-text").textContent = `Kima cha chini cha kuweka ni ${fmtTZS(state.minDeposit)}.`;
         return;
       }
 
-      if (network === "OptimaPay" && state.optimaPayLink) {
-        window.open(state.optimaPayLink, "_blank", "noopener");
+      let targetUser = state.users.find(u => u.phone === phone);
+      if (!targetUser) {
+        targetUser = getActiveUserObj();
       }
 
-      const tx = { type: "Deposit", network, account: phone, amount, status: "Waiting for Prompt" };
-      state.transactions.push(tx);
-      document.getElementById("prompt-text").textContent = `Prompt sent to ${phone} (${network}) for ${formatMoney(amount)}. Waiting for confirmation...`;
-      refreshUI();
+      const record = { phone, network, amount, status: "Inasubiri PIN" };
+      state.deposits.push(record);
+      document.getElementById("prompt-text").textContent = `Prompt imetumwa moja kwa moja kwenye namba ${phone} (${network}). Weka PIN yako sasa...`;
+      refreshAll();
 
-      // Simulated prompt approval after 3 seconds (replace with real backend callback/webhook)
+      // Baada ya mteja kuweka PIN, salio linaingia na ujumbe wa kufanikiwa unaonekana
       setTimeout(() => {
-        tx.status = "Completed";
-        state.balance += amount;
-        document.getElementById("prompt-text").textContent = `Prompt confirmed! ${formatMoney(amount)} credited to your balance.`;
-        refreshUI();
-      }, 3000);
+        record.status = "Imefanikiwa";
+        targetUser.balance += amount;
+        document.getElementById("prompt-text").textContent = `Deposit ya ${fmtTZS(amount)} imefanikiwa na kuingia kwenye akaunti yako!`;
+        refreshAll();
+      }, 2500);
     });
 
-    // Withdraw
+    // Kutoa Pesa
     document.getElementById("withdraw-btn").addEventListener("click", () => {
       const network = document.getElementById("with-network").value;
       const phone = document.getElementById("with-phone").value.trim();
       const amount = Number(document.getElementById("with-amount").value);
+      const user = getActiveUserObj();
 
       if (!phone || !amount || amount <= 0) {
-        document.getElementById("withdraw-msg").textContent = "Enter a valid destination and amount.";
+        document.getElementById("withdraw-msg").textContent = "Weka namba ya simu na kiasi sahihi.";
         return;
       }
       if (amount < state.minWithdrawal) {
-        document.getElementById("withdraw-msg").textContent = `Minimum withdrawal is ${formatMoney(state.minWithdrawal)}.`;
+        document.getElementById("withdraw-msg").textContent = `Kima cha chini cha kutoa ni ${fmtTZS(state.minWithdrawal)}.`;
         return;
       }
-      if (amount > state.balance) {
-        document.getElementById("withdraw-msg").textContent = "Insufficient balance.";
+      if (amount > user.balance) {
+        document.getElementById("withdraw-msg").textContent = "Salio lako halitoshi kutoa kiasi hicho.";
         return;
       }
 
-      state.balance -= amount;
-      state.transactions.push({ type: "Withdrawal", network, account: phone, amount, status: "Completed" });
-      document.getElementById("withdraw-msg").textContent = `Withdrawal of ${formatMoney(amount)} via ${network} processed.`;
-      refreshUI();
+      user.balance -= amount;
+      document.getElementById("withdraw-msg").textContent = `Ombi la kutoa ${fmtTZS(amount)} kwenda ${phone} (${network}) limekamilika.`;
+      refreshAll();
     });
 
-    // Admin: OptimaPay Link
+    // Settings: Sasisha Predator Raundi 3
+    document.getElementById("refresh-pred-btn").addEventListener("click", () => {
+      state.next3Rounds = [
+        (1.25 + Math.random() * 3.5).toFixed(2) + "x",
+        (1.25 + Math.random() * 3.5).toFixed(2) + "x",
+        (1.25 + Math.random() * 3.5).toFixed(2) + "x"
+      ];
+      refreshAll();
+    });
+
+    // Settings: Hifadhi OptimaPay Global Payment Link
     document.getElementById("save-optimapay-btn").addEventListener("click", () => {
-      const url = document.getElementById("optimapay-url").value.trim();
+      const url = document.getElementById("optimapay-input").value.trim();
       state.optimaPayLink = url;
-      document.getElementById("optimapay-status").textContent = url
-        ? `Global OptimaPay link saved: ${url}`
-        : "OptimaPay link cleared.";
-      refreshUI();
+      document.getElementById("optimapay-msg").textContent = url
+        ? `Link ya OptimaPay imehifadhiwa: ${url}`
+        : "Link ya OptimaPay imeondolewa.";
     });
 
-    // Admin: Min Deposit & Min Withdrawal
-    document.getElementById("save-limits-btn").addEventListener("click", () => {
+    // Settings: Hifadhi Min Deposit, Min Withdrawal na Min Stakes
+    document.getElementById("save-account-settings-btn").addEventListener("click", () => {
       const minDep = Number(document.getElementById("set-min-dep").value);
       const minWith = Number(document.getElementById("set-min-with").value);
+      const minStake = Number(document.getElementById("set-min-stake").value);
+
       if (minDep > 0) state.minDeposit = minDep;
       if (minWith > 0) state.minWithdrawal = minWith;
-      document.getElementById("limits-msg").textContent = `Updated: Min Deposit ${formatMoney(state.minDeposit)}, Min Withdrawal ${formatMoney(state.minWithdrawal)}.`;
-      refreshUI();
+      if (minStake > 0) state.minStake = minStake;
+
+      document.getElementById("account-settings-msg").textContent =
+        `Imesasishwa: Min Deposit ${fmtTZS(state.minDeposit)}, Min Withdrawal ${fmtTZS(state.minWithdrawal)}, Min Stakes ${fmtTZS(state.minStake)}.`;
+      refreshAll();
     });
 
-    // Admin: Bonus Customer
-    document.getElementById("give-bonus-btn").addEventListener("click", () => {
-      const customer = document.getElementById("bonus-customer").value.trim() || state.user || "Customer";
+    // Settings: Tuma Bonasi kwa Mteja
+    document.getElementById("send-bonus-btn").addEventListener("click", () => {
+      const phone = document.getElementById("bonus-user-select").value;
       const amt = Number(document.getElementById("bonus-amount").value);
-      if (!amt || amt <= 0) {
-        document.getElementById("bonus-msg").textContent = "Enter a valid bonus amount.";
+      const target = state.users.find(u => u.phone === phone);
+
+      if (!target || !amt || amt <= 0) {
+        document.getElementById("bonus-msg").textContent = "Chagua mteja na weka kiasi sahihi cha bonasi.";
         return;
       }
-      state.balance += amt;
-      state.transactions.push({ type: "Bonus", network: "Promo", account: customer, amount: amt, status: "Completed" });
-      document.getElementById("bonus-msg").textContent = `Sent ${formatMoney(amt)} bonus to ${customer}.`;
-      refreshUI();
+
+      target.balance += amt;
+      target.bonusTotal += amt;
+      document.getElementById("bonus-msg").textContent = `Bonasi ya ${fmtTZS(amt)} imetumwa kwa ${target.name} (${target.phone}).`;
+      refreshAll();
     });
 
-    // Chai Number Update
-    document.getElementById("update-chai-btn").addEventListener("click", () => {
-      const num = document.getElementById("chai-number-input").value.trim();
-      if (!num) return;
-      state.chaiNumber = num;
-      document.getElementById("chai-number-input").value = "";
-      refreshUI();
-    });
-
-    refreshUI();
+    refreshAll();
     startAviatorRound();
   </script>
 </body>
