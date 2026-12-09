@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SIMBABET | Aviator Predictor & Prompt</title>
+  <title>SIMBABET | Aviator & OptimaPay Global</title>
   <style>
     :root {
       --bg-main: #0b0d14;
@@ -128,12 +128,18 @@
       gap: 10px;
     }
 
-    /* Active Predictor Banner */
-    .predictor-bar {
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.16), rgba(229, 25, 55, 0.14));
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      border-radius: 12px;
-      padding: 9px 12px;
+    /* Predictor inside Admin Panel */
+    .panel-predictor-box {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.18), rgba(229, 25, 55, 0.14));
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pred-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -144,14 +150,14 @@
     .pred-left {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
     .pred-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #4ade80;
       box-shadow: 0 0 8px #4ade80;
@@ -161,10 +167,38 @@
       background: #1e1b4b;
       border: 1px solid #8b5cf6;
       color: #c4b5fd;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 2px 8px;
+      border-radius: 7px;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.82rem;
+    }
+
+    .pred-track {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: visible;
+      margin-top: 2px;
+    }
+
+    .pred-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #e51937);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .pred-plane-marker {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      font-size: 0.95rem;
+      line-height: 1;
+      transition: left 0.08s linear;
     }
 
     .stage-wrapper {
@@ -246,8 +280,7 @@
       flex-direction: column;
       gap: 10px;
     }
-
-    .bet-card-top {
+        .bet-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -345,106 +378,7 @@
     .action-btn small { font-size: 0.78rem; font-weight: 700; margin-top: 2px; }
     .action-btn.cancel { background: var(--accent-red); }
     .action-btn.cashout { background: var(--accent-orange); color: #111; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand" id="secretTrigger">SIMBA<span>BET</span></div>
-    <div class="header-actions">
-      <div class="balance-pill" id="balanceDisplay">KES 0.00</div>
-      <button class="btn btn-green" onclick="openModal('depositModal')">Weka Pesa</button>
-      <button class="btn btn-dark" onclick="openModal('withdrawModal')">Toa Pesa</button>
-      <button class="btn btn-red" id="authBtn" onclick="openAuthModal()">Ingia / Jisajili</button>
-    </div>
-  </header>
 
-  <div class="history-bar" id="historyBar"></div>
-
-  <main>
-    <!-- ACTIVE PREDICTOR BAR -->
-    <div class="predictor-bar">
-      <div class="pred-left">
-        <span class="pred-dot"></span>
-        <span>PREDICTOR ACTIVE:</span>
-        <span id="predictorQueueText" style="color:#cbd5e1;font-size:0.78rem;"></span>
-      </div>
-      <div class="pred-exact" id="predictorExactValue">Exact: --</div>
-    </div>
-
-    <div class="stage-wrapper">
-      <canvas id="aviatorCanvas"></canvas>
-      <div class="stage-overlay">
-        <div class="multiplier-display" id="multiplierDisplay">1.00x</div>
-        <div class="status-label" id="statusLabel">INATAYARISHA MZUNGUKO...</div>
-        <div class="progress-bar-wrap" id="waitBarWrap">
-          <div class="progress-bar-fill" id="waitBarFill"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="bet-grid">
-      <div class="bet-card">
-        <div class="bet-card-top">
-          <span>Mweka Dau 1</span>
-          <div class="auto-row">
-            <input type="checkbox" id="autoCheck1" />
-            <label for="autoCheck1">Auto</label>
-            <input type="number" id="autoVal1" value="2.00" step="0.10" min="1.10" />
-          </div>
-        </div>
-        <div class="bet-controls">
-          <div class="amount-box">
-            <div class="amount-input-group">
-              <button onclick="adjustBet(1, -10)">-</button>
-              <input type="number" id="betInput1" value="50" min="10" />
-              <button onclick="adjustBet(1, 10)">+</button>
-            </div>
-            <div class="quick-amounts">
-              <button onclick="setBet(1, 50)">50</button>
-              <button onclick="setBet(1, 100)">100</button>
-              <button onclick="setBet(1, 500)">500</button>
-              <button onclick="setBet(1, 1000)">1,000</button>
-            </div>
-          </div>
-          <button class="action-btn" id="betBtn1" onclick="handleBetAction(1)">
-            WEKA DAU
-            <small id="betBtnSub1">50.00</small>
-          </button>
-        </div>
-      </div>
-
-      <div class="bet-card">
-        <div class="bet-card-top">
-          <span>Mweka Dau 2</span>
-          <div class="auto-row">
-            <input type="checkbox" id="autoCheck2" />
-            <label for="autoCheck2">Auto</label>
-            <input type="number" id="autoVal2" value="3.00" step="0.10" min="1.10" />
-          </div>
-        </div>
-        <div class="bet-controls">
-          <div class="amount-box">
-            <div class="amount-input-group">
-              <button onclick="adjustBet(2, -10)">-</button>
-              <input type="number" id="betInput2" value="100" min="10" />
-              <button onclick="adjustBet(2, 10)">+</button>
-            </div>
-            <div class="quick-amounts">
-              <button onclick="setBet(2, 100)">100</button>
-              <button onclick="setBet(2, 200)">200</button>
-              <button onclick="setBet(2, 500)">500</button>
-              <button onclick="setBet(2, 2000)">2,000</button>
-            </div>
-          </div>
-          <button class="action-btn" id="betBtn2" onclick="handleBetAction(2)">
-            WEKA DAU
-            <small id="betBtnSub2">100.00</small>
-          </button>
-        </div>
-      </div>
-    </div>
-  </main>
-    <style>
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -591,23 +525,114 @@
       display: none;
     }
   </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="secretTrigger">SIMBA<span>BET</span></div>
+    <div class="header-actions">
+      <div class="balance-pill" id="balanceDisplay">KES 0.00</div>
+      <button class="btn btn-green" onclick="openModal('depositModal')">Weka Pesa</button>
+      <button class="btn btn-dark" onclick="openModal('withdrawModal')">Toa Pesa</button>
+      <button class="btn btn-red" id="authBtn" onclick="openAuthModal()">Ingia / Jisajili</button>
+    </div>
+  </header>
 
-  <div class="modal-backdrop" id="depositModal">
+  <div class="history-bar" id="historyBar"></div>
+
+  <main>
+    <div class="stage-wrapper">
+      <canvas id="aviatorCanvas"></canvas>
+      <div class="stage-overlay">
+        <div class="multiplier-display" id="multiplierDisplay">1.00x</div>
+        <div class="status-label" id="statusLabel">INATAYARISHA MZUNGUKO...</div>
+        <div class="progress-bar-wrap" id="waitBarWrap">
+          <div class="progress-bar-fill" id="waitBarFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bet-grid">
+      <div class="bet-card">
+        <div class="bet-card-top">
+          <span>Mweka Dau 1</span>
+          <div class="auto-row">
+            <input type="checkbox" id="autoCheck1" />
+            <label for="autoCheck1">Auto</label>
+            <input type="number" id="autoVal1" value="2.00" step="0.10" min="1.10" />
+          </div>
+        </div>
+        <div class="bet-controls">
+          <div class="amount-box">
+            <div class="amount-input-group">
+              <button onclick="adjustBet(1, -10)">-</button>
+              <input type="number" id="betInput1" value="50" min="10" />
+              <button onclick="adjustBet(1, 10)">+</button>
+            </div>
+            <div class="quick-amounts">
+              <button onclick="setBet(1, 50)">50</button>
+              <button onclick="setBet(1, 100)">100</button>
+              <button onclick="setBet(1, 500)">500</button>
+              <button onclick="setBet(1, 1000)">1,000</button>
+            </div>
+          </div>
+          <button class="action-btn" id="betBtn1" onclick="handleBetAction(1)">
+            WEKA DAU
+            <small id="betBtnSub1">50.00</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="bet-card">
+        <div class="bet-card-top">
+          <span>Mweka Dau 2</span>
+          <div class="auto-row">
+            <input type="checkbox" id="autoCheck2" />
+            <label for="autoCheck2">Auto</label>
+            <input type="number" id="autoVal2" value="3.00" step="0.10" min="1.10" />
+          </div>
+        </div>
+        <div class="bet-controls">
+          <div class="amount-box">
+            <div class="amount-input-group">
+              <button onclick="adjustBet(2, -10)">-</button>
+              <input type="number" id="betInput2" value="100" min="10" />
+              <button onclick="adjustBet(2, 10)">+</button>
+            </div>
+            <div class="quick-amounts">
+              <button onclick="setBet(2, 100)">100</button>
+              <button onclick="setBet(2, 200)">200</button>
+              <button onclick="setBet(2, 500)">500</button>
+              <button onclick="setBet(2, 2000)">2,000</button>
+            </div>
+          </div>
+          <button class="action-btn" id="betBtn2" onclick="handleBetAction(2)">
+            WEKA DAU
+            <small id="betBtnSub2">100.00</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+                <div class="modal-backdrop" id="depositModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Weka Pesa</h3>
+        <h3>Weka Pesa — OptimaPay Global</h3>
         <button class="close-x" onclick="closeModal('depositModal')">✕</button>
       </div>
-      <div class="info-box">
-        Weka namba yako ya simu na kiasi ili kupokea prompt ya malipo ya sekunde 60.
+      <div class="info-box" id="depositGatewaySummary">
+        OptimaPay Global Gateway • Sarafu: <strong>KES</strong>
       </div>
       <div class="field">
-        <label>Namba ya Simu ya Mteja</label>
-        <input type="tel" id="depPhone" placeholder="Mfano: 0712345678 au 2547..." />
+        <label>Namba ya Simu ya Mteja (phone)</label>
+        <input type="tel" id="depPhone" placeholder="Mfano: 254712345678 au 2557..." />
       </div>
       <div class="field">
-        <label>Kiasi cha Kuweka (<span class="currLabel">KES</span>)</label>
+        <label>Kiasi cha Kuweka (amount — <span class="currLabel">KES</span>)</label>
         <input type="number" id="depAmount" value="200" min="10" />
+      </div>
+      <div class="field">
+        <label>Maelezo ya Muamala (description)</label>
+        <input type="text" id="depDescription" value="SIMBABET Wallet Deposit" />
       </div>
       <button class="btn btn-purple" style="padding:12px;font-size:0.95rem;" onclick="startStkPromptOnly()">
         Tuma Prompt (60s)
@@ -615,7 +640,6 @@
     </div>
   </div>
 
-  <!-- 60s STK MODAL (NO "Nimelipa (Thibitisha)" BUTTON) -->
   <div class="modal-backdrop" id="stkModal">
     <div class="modal-card">
       <div class="stk-box">
@@ -649,7 +673,7 @@
       </div>
       <div class="field">
         <label>Namba ya Simu ya Kupokea</label>
-        <input type="tel" id="withPhone" placeholder="07..." />
+        <input type="tel" id="withPhone" placeholder="2547..." />
       </div>
       <div class="field">
         <label>Kiasi cha Kutoa (<span class="currLabel">KES</span>)</label>
@@ -706,8 +730,24 @@
 
       <div class="admin-section">
         <h4>1. Vizidisho 3 Vifuatavyo (Predictor Exact)</h4>
+
+        <div class="panel-predictor-box">
+          <div class="pred-top">
+            <div class="pred-left">
+              <span class="pred-dot"></span>
+              <span>PREDICTOR ACTIVE:</span>
+              <span id="predictorQueueText" style="color:#cbd5e1;font-size:0.74rem;"></span>
+            </div>
+            <div class="pred-exact" id="predictorExactValue">Exact: 2.45x</div>
+          </div>
+          <div class="pred-track">
+            <div class="pred-fill" id="predProgressFill"></div>
+            <div class="pred-plane-marker" id="predPlaneMarker">✈️</div>
+          </div>
+        </div>
+
         <div class="field">
-          <label>Mzunguko Unaofuata (1)</label>
+          <label>Mzunguko Unaofuata (1 — Exact)</label>
           <input type="number" id="nextMult1" step="0.01" min="1.00" placeholder="Mfano: 2.45" />
         </div>
         <div class="field">
@@ -722,15 +762,37 @@
       </div>
 
       <div class="admin-section">
-        <h4>2. Mipangilio ya Sarafu</h4>
+        <h4>2. OptimaPay Global Gateway Requirements</h4>
         <div class="field">
-          <label>Sarafu Chaguo-Msingi</label>
+          <label>Sarafu (Currency — OptimaPay Global)</label>
           <select id="adminCurrency">
-            <option value="KES">KES (Kenya Shilling)</option>
-            <option value="TZS">TZS (Tanzania Shilling)</option>
+            <option value="KES">KES (Kenya)</option>
+            <option value="TZS">TZS (Tanzania)</option>
+            <option value="UGX">UGX (Uganda)</option>
+            <option value="ZMW">ZMW (Zambia)</option>
+            <option value="RWF">RWF (Rwanda)</option>
+            <option value="NGN">NGN (Nigeria)</option>
+            <option value="GHS">GHS (Ghana)</option>
+            <option value="ZAR">ZAR (South Africa)</option>
           </select>
         </div>
-        <button class="btn btn-purple" onclick="savePaymentSettings()">Hifadhi Sarafu</button>
+        <div class="field">
+          <label>Payment Account ID (payment_account_id)</label>
+          <input type="text" id="optimaAccountIdInput" placeholder="Mfano: 17" />
+        </div>
+        <div class="field">
+          <label>Reference Prefix (reference)</label>
+          <input type="text" id="optimaRefPrefixInput" placeholder="Mfano: SIMBA_REF" />
+        </div>
+        <div class="field">
+          <label>Default Description (description)</label>
+          <input type="text" id="optimaDescInput" placeholder="Mfano: SIMBABET Deposit" />
+        </div>
+        <div class="field">
+          <label>Public X-API-KEY (Usiweke X-API-SECRET kwenye faili la umma)</label>
+          <input type="text" id="optimaPublicKeyInput" placeholder="Public API Key yako" />
+        </div>
+        <button class="btn btn-purple" onclick="savePaymentSettings()">Hifadhi OptimaPay Global</button>
       </div>
 
       <div class="admin-section">
@@ -751,7 +813,7 @@
       </div>
 
       <div class="admin-section">
-        <h4>4. Orodha ya Maombi ya Amana</h4>
+        <h4>4. Orodha ya Maombi ya Malipo (OptimaPay)</h4>
         <div class="tx-list" id="adminTxList">Hakuna maombi yaliyorekodiwa bado.</div>
       </div>
     </div>
@@ -760,11 +822,15 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-                const STORAGE_KEY = 'simbabet_predictor_exact_v1';
+      const STORAGE_KEY = 'simbabet_optimapay_global_panel_pred_v5';
     const ADMIN_PASS = '979254';
 
     let state = {
       currency: 'KES',
+      optimaAccountId: '',
+      optimaRefPrefix: 'SIMBA',
+      optimaDesc: 'SIMBABET Wallet Deposit',
+      optimaPublicKey: '',
       currentUser: null,
       users: {},
       history: [2.14, 1.08, 5.62, 1.45, 3.20, 1.92, 11.40, 1.22],
@@ -772,7 +838,7 @@
       deposits: []
     };
 
-    let activeRoundCrash = null;
+    let lockedRoundMultiplier = 2.45;
 
     function loadState() {
       try {
@@ -805,20 +871,37 @@
       updateUI();
     }
 
-    function peekExactMultiplier() {
-      if (state.plannedMultipliers.length > 0) {
-        return Number(state.plannedMultipliers[0]).toFixed(2) + 'x';
+    function getExactTargetValue() {
+      if (Array.isArray(state.plannedMultipliers) && state.plannedMultipliers.length > 0) {
+        return Math.max(1.00, Number(state.plannedMultipliers[0]));
       }
-      if (activeRoundCrash !== null) {
-        return Number(activeRoundCrash).toFixed(2) + 'x';
+      if (gamePhase === 'FLYING') {
+        return Math.max(1.00, Number(targetCrash || lockedRoundMultiplier || 1.85));
       }
-      return '1.85x';
+      return Math.max(1.00, Number(lockedRoundMultiplier || 1.85));
     }
 
-    function updatePredictorUI() {
-      document.getElementById('predictorExactValue').textContent = `Exact: ${peekExactMultiplier()}`;
-      const queue = state.plannedMultipliers.map(v => `${Number(v).toFixed(2)}x`).join(' → ');
-      document.getElementById('predictorQueueText').textContent = queue ? `Next: ${queue}` : 'Live Exact Lock';
+    function syncMovingPredictor() {
+      const exactVal = getExactTargetValue();
+      const flightVal = gamePhase === 'FLYING' ? currentMultiplier : (gamePhase === 'CRASHED' ? targetCrash : 1.00);
+
+      document.getElementById('predictorExactValue').textContent = `Exact: ${exactVal.toFixed(2)}x`;
+
+      const upcoming = (Array.isArray(state.plannedMultipliers) && state.plannedMultipliers.length > 0)
+        ? state.plannedMultipliers.map(v => `${Number(v).toFixed(2)}x`).join(' → ')
+        : `Exact Lock: ${exactVal.toFixed(2)}x`;
+      document.getElementById('predictorQueueText').textContent = upcoming;
+
+      let pct = 0;
+      if (gamePhase === 'FLYING') {
+        const denom = Math.max(0.25, exactVal - 1.00);
+        pct = Math.max(0, Math.min(100, ((flightVal - 1.00) / denom) * 100));
+      } else if (gamePhase === 'CRASHED') {
+        pct = 100;
+      }
+
+      document.getElementById('predProgressFill').style.width = `${pct}%`;
+      document.getElementById('predPlaneMarker').style.left = `${pct}%`;
     }
 
     function updateUI() {
@@ -826,6 +909,16 @@
         `${state.currency} ${getBalance().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
       document.querySelectorAll('.currLabel').forEach(el => el.textContent = state.currency);
+
+      const summary = document.getElementById('depositGatewaySummary');
+      summary.innerHTML =
+        `OptimaPay Global • Sarafu: <strong>${state.currency}</strong>` +
+        (state.optimaAccountId ? ` • Account ID: <strong>${state.optimaAccountId}</strong>` : '');
+
+      const descInput = document.getElementById('depDescription');
+      if (descInput && !descInput.dataset.touched && state.optimaDesc) {
+        descInput.value = state.optimaDesc;
+      }
 
       const authBtn = document.getElementById('authBtn');
       if (state.currentUser) {
@@ -842,9 +935,14 @@
         return `<span class="mult-chip ${cls}">${m.toFixed(2)}x</span>`;
       }).join('');
 
-      updatePredictorUI();
+      syncMovingPredictor();
       updateBetButtonsUI();
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const descEl = document.getElementById('depDescription');
+      if (descEl) descEl.addEventListener('input', () => { descEl.dataset.touched = '1'; });
+    });
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -877,7 +975,12 @@
       document.getElementById('nextMult1').value = state.plannedMultipliers[0] || '';
       document.getElementById('nextMult2').value = state.plannedMultipliers[1] || '';
       document.getElementById('nextMult3').value = state.plannedMultipliers[2] || '';
-      document.getElementById('adminCurrency').value = state.currency;
+      document.getElementById('adminCurrency').value = state.currency || 'KES';
+      document.getElementById('optimaAccountIdInput').value = state.optimaAccountId || '';
+      document.getElementById('optimaRefPrefixInput').value = state.optimaRefPrefix || 'SIMBA';
+      document.getElementById('optimaDescInput').value = state.optimaDesc || 'SIMBABET Wallet Deposit';
+      document.getElementById('optimaPublicKeyInput').value = state.optimaPublicKey || '';
+      syncMovingPredictor();
       renderAdminDeposits();
     }
 
@@ -886,16 +989,23 @@
       const m2 = parseFloat(document.getElementById('nextMult2').value);
       const m3 = parseFloat(document.getElementById('nextMult3').value);
       state.plannedMultipliers = [m1, m2, m3].filter(v => !isNaN(v) && v >= 1.0);
+      if (state.plannedMultipliers.length > 0) {
+        lockedRoundMultiplier = Number(state.plannedMultipliers[0]);
+      }
       saveState();
-      updatePredictorUI();
-      showToast('Vizidisho vya Predictor vimehifadhiwa!');
+      syncMovingPredictor();
+      showToast('Vizidisho vya Predictor (Exact) vimehifadhiwa!');
     }
 
     function savePaymentSettings() {
       state.currency = document.getElementById('adminCurrency').value;
+      state.optimaAccountId = document.getElementById('optimaAccountIdInput').value.trim();
+      state.optimaRefPrefix = document.getElementById('optimaRefPrefixInput').value.trim() || 'SIMBA';
+      state.optimaDesc = document.getElementById('optimaDescInput').value.trim() || 'SIMBABET Wallet Deposit';
+      state.optimaPublicKey = document.getElementById('optimaPublicKeyInput').value.trim();
       saveState();
       updateUI();
-      showToast('Sarafu imehifadhiwa!');
+      showToast('Mipangilio ya OptimaPay Global imehifadhiwa!');
     }
 
     function awardBonus() {
@@ -911,6 +1021,7 @@
       state.deposits.unshift({
         phone,
         amount: amt,
+        ref: `BONUS_${Date.now().toString().slice(-5)}`,
         method: `Bonasi (${note})`,
         time: new Date().toLocaleTimeString()
       });
@@ -929,10 +1040,10 @@
       list.innerHTML = state.deposits.map(d => `
         <div class="tx-item">
           <div>
-            <strong>${d.phone}</strong> • ${d.method}<br/>
-            <span style="color:var(--text-muted)">${d.time}</span>
+            <strong>${d.phone}</strong> • ${d.ref || ''}<br/>
+            <span style="color:var(--text-muted)">${d.method} • ${d.time}</span>
           </div>
-          <strong style="color:#4ade80">+${state.currency} ${Number(d.amount).toFixed(2)}</strong>
+          <strong style="color:#4ade80">${state.currency} ${Number(d.amount).toFixed(2)}</strong>
         </div>
       `).join('');
     }
@@ -980,7 +1091,6 @@
       showToast('Umetoka kwenye akaunti.');
     }
 
-    // 60s STK Push Prompt only
     let stkTimerInterval = null;
     let stkSecondsLeft = 60;
 
@@ -993,22 +1103,36 @@
       }
       const phone = document.getElementById('depPhone').value.trim() || state.currentUser;
       const amount = parseFloat(document.getElementById('depAmount').value);
+      const description = document.getElementById('depDescription').value.trim() || state.optimaDesc || 'SIMBABET Deposit';
+
       if (!phone || isNaN(amount) || amount < 10) {
         showToast('Weka namba sahihi na kiasi cha kuanzia 10.');
         return;
       }
 
-      state.deposits.unshift({
+      const reference = `${state.optimaRefPrefix || 'SIMBA'}_${Date.now().toString().slice(-6)}`;
+      const optimaPayload = {
+        payment_account_id: state.optimaAccountId || null,
         phone,
         amount,
-        method: 'STK Prompt (60s)',
+        currency: state.currency,
+        reference,
+        description
+      };
+
+      state.deposits.unshift({
+        phone: optimaPayload.phone,
+        amount: optimaPayload.amount,
+        ref: optimaPayload.reference,
+        method: `OptimaPay (${optimaPayload.currency})`,
         time: new Date().toLocaleTimeString()
       });
       saveState();
+      renderAdminDeposits();
 
       closeModal('depositModal');
       document.getElementById('stkCustomerDetail').innerHTML =
-        `Namba: <strong>${phone}</strong> • Kiasi: <strong>${state.currency} ${amount.toFixed(2)}</strong><br/>Weka <strong>PIN</strong> yako kwenye simu kuthibitisha.`;
+        `Namba: <strong>${optimaPayload.phone}</strong> • Kiasi: <strong>${optimaPayload.currency} ${Number(optimaPayload.amount).toFixed(2)}</strong><br/>Ref: <strong>${optimaPayload.reference}</strong> • Weka <strong>PIN</strong> yako kwenye simu.`;
       document.getElementById('stkSubStatus').textContent = 'Inasubiri PIN yako kwenye simu...';
 
       openModal('stkModal');
@@ -1034,7 +1158,8 @@
           return;
         }
         text.textContent = stkSecondsLeft;
-        ring.style.strokeDashoffset = circumference - (stkSecondsLeft / 60) * circumference;
+        const offset = circumference - (stkSecondsLeft / 60) * circumference;
+        ring.style.strokeDashoffset = offset;
       }, 1000);
     }
 
@@ -1059,10 +1184,9 @@
       showToast(`Ombi la kutoa ${state.currency} ${amt.toFixed(2)} limepokelewa.`);
     }
 
-    // Aviator Engine
     let gamePhase = 'WAITING';
     let currentMultiplier = 1.00;
-    let targetCrash = 2.00;
+    let targetCrash = 2.45;
     let waitCountdown = 5.0;
     let flightStartTime = 0;
 
@@ -1148,24 +1272,36 @@
       });
     }
 
-    function consumeExactCrashPoint() {
-      if (state.plannedMultipliers.length > 0) {
-        const next = Number(state.plannedMultipliers.shift());
-        saveState();
-        updatePredictorUI();
-        return Math.max(1.00, next);
+    function prepareRoundMultiplier() {
+      if (Array.isArray(state.plannedMultipliers) && state.plannedMultipliers.length > 0) {
+        lockedRoundMultiplier = Math.max(1.00, Number(state.plannedMultipliers[0]));
+      } else if (!lockedRoundMultiplier || lockedRoundMultiplier < 1.00) {
+        const r = Math.random();
+        lockedRoundMultiplier = r < 0.08 ? 1.00 : Math.max(1.05, Number((0.96 / (1 - r)).toFixed(2)));
       }
+      syncMovingPredictor();
+      return lockedRoundMultiplier;
+    }
+
+    function consumeRoundMultiplier() {
+      if (Array.isArray(state.plannedMultipliers) && state.plannedMultipliers.length > 0) {
+        const chosen = Math.max(1.00, Number(state.plannedMultipliers.shift()));
+        lockedRoundMultiplier = chosen;
+        saveState();
+        syncMovingPredictor();
+        return chosen;
+      }
+      const chosen = prepareRoundMultiplier();
       const r = Math.random();
-      if (r < 0.08) return 1.00;
-      return Math.max(1.05, Number((0.96 / (1 - r)).toFixed(2)));
+      lockedRoundMultiplier = r < 0.08 ? 1.00 : Math.max(1.05, Number((0.96 / (1 - r)).toFixed(2)));
+      return chosen;
     }
 
     function startWaitingPhase() {
       gamePhase = 'WAITING';
       currentMultiplier = 1.00;
       waitCountdown = 5.0;
-      activeRoundCrash = state.plannedMultipliers.length > 0 ? Number(state.plannedMultipliers[0]) : 1.85;
-      updatePredictorUI();
+      prepareRoundMultiplier();
 
       const multEl = document.getElementById('multiplierDisplay');
       multEl.classList.remove('flew-away');
@@ -1177,9 +1313,7 @@
 
     function startFlyingPhase() {
       gamePhase = 'FLYING';
-      targetCrash = consumeExactCrashPoint();
-      activeRoundCrash = targetCrash;
-      updatePredictorUI();
+      targetCrash = consumeRoundMultiplier();
       flightStartTime = performance.now();
       document.getElementById('waitBarWrap').style.display = 'none';
       document.getElementById('statusLabel').textContent = 'INAPAA...';
@@ -1232,8 +1366,30 @@
 
       if (gamePhase === 'WAITING') {
         waitCountdown -= dt;
+        const pct = Math.max(0, (waitCountdown      setTimeout(startWaitingPhase, 2600);
+    }
+
+    const canvas = document.getElementById('aviatorCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth * window.devicePixelRatio;
+      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let lastFrameTime = performance.now();
+
+    function gameLoop(now) {
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+
+      if (gamePhase === 'WAITING') {
+        waitCountdown -= dt;
         const pct = Math.max(0, (waitCountdown / 5.0) * 100);
         document.getElementById('waitBarFill').style.width = `${pct}%`;
+        syncMovingPredictor();
         if (waitCountdown <= 0) startFlyingPhase();
       } else if (gamePhase === 'FLYING') {
         const elapsed = (now - flightStartTime) / 1000;
@@ -1254,9 +1410,11 @@
 
         if (currentMultiplier >= targetCrash) {
           currentMultiplier = targetCrash;
+          syncMovingPredictor();
           triggerCrash();
         } else {
           document.getElementById('multiplierDisplay').textContent = `${currentMultiplier.toFixed(2)}x`;
+          syncMovingPredictor();
           updateBetButtonsUI();
         }
       }
