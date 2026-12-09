@@ -80,6 +80,30 @@
       border-radius: 999px;
       font-weight: 800;
     }
+
+    .prompt-modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+    .prompt-ring {
+      width: 96px;
+      height: 96px;
+      margin: 14px auto;
+      border-radius: 50%;
+      border: 4px solid #a855f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.12);
+    }
         .container { max-width: 1140px; margin: 24px auto; padding: 0 16px; }
     .page { display: none; }
     .page.active { display: block; }
@@ -258,7 +282,7 @@
 
     <div class="nav-tabs">
       <button type="button" class="tab-btn active" data-tab="aviator">Aviator</button>
-      <button type="button" class="tab-btn" data-tab="auth">Jisajili / Ingia</button>
+      <button type="button" class="tab-btn" id="auth-tab-btn" data-tab="auth">Jisajili / Ingia</button>
       <button type="button" class="tab-btn wallet-highlight" data-tab="wallet">💰 Weka na Toa Pesa</button>
     </div>
 
@@ -369,8 +393,8 @@
           <button type="button" class="btn btn-warning" id="reset-pass-btn">Badili Nenosiri</button>
         </div>
       </div>
-            </section>
-                <!-- 3. WEKA NA TOA PESA -->
+    </section>
+        <!-- 3. WEKA NA TOA PESA -->
     <section id="page-wallet" class="page">
       <div class="grid-2">
         <div class="card">
@@ -542,6 +566,21 @@
     </section>
   </div>
 
+  <!-- MODAL YA PROMPT YA SEKUNDE 60 (MTANDAO WA MTEJA TZ) -->
+  <div class="modal-backdrop" id="stk-countdown-modal">
+    <div class="prompt-modal-card">
+      <h3 id="stk-modal-title">Prompt Imetumwa</h3>
+      <div class="prompt-ring" id="stk-seconds-ring">60</div>
+      <p id="stk-modal-network-msg" style="font-weight:700; color:#e2e8f0; margin-top:6px;">
+        Angalia simu yako kwa prompt ya PIN.
+      </p>
+      <p class="muted" id="stk-modal-sub" style="margin-top:6px;">
+        Weka PIN yako na ubonyeze OK ili salio li-reflect.
+      </p>
+      <button type="button" class="btn btn-secondary" id="close-stk-modal-btn" style="margin-top:16px;">Funga</button>
+    </div>
+  </div>
+
   <!-- MODAL YA NENOSIRI LA SETTINGS (979254) -->
   <div class="modal-backdrop" id="passcode-modal">
     <div class="modal-card">
@@ -555,10 +594,10 @@
       </div>
       <div class="status-box" id="passcode-msg">Inasubiri nenosiri...</div>
     </div>
-  </div>
-    <script>
+              </div>
+            <script>
     const ADMIN_PASSCODE = "979254";
-    const STORAGE_KEY = "simbabet_tz_state_v11";
+    const STORAGE_KEY = "simbabet_tz_state_v14";
 
     function randomSignalItem() {
       return {
@@ -616,6 +655,7 @@
       crashPoint: Number(state.upcomingSignals[0].mult),
       timer: null,
       relaxTimer: null,
+      stkTimer: null,
       tapCount: 0,
       tapTimer: null,
       topBet: { active: false, amount: 0 },
@@ -666,7 +706,17 @@
     }
 
     document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tab === "auth" && getCurrentUser()) {
+          state.currentUserPhone = null;
+          saveState();
+          refreshAll();
+          switchTab("auth");
+          setAuthMessage("Umetoka kwenye akaunti. Unaweza kuingia au kujisajili tena.", false);
+          return;
+        }
+        switchTab(btn.dataset.tab);
+      });
     });
 
     function adjustStakeInput(inputId, delta) {
@@ -752,6 +802,9 @@
       const rec = state.deposits.find(d => d.id === depositId);
       if (!rec || rec.status === "Imefanikiwa") return;
 
+      clearInterval(runtime.stkTimer);
+      document.getElementById("stk-countdown-modal").classList.remove("open");
+
       const user = state.users.find(u => u.phone === rec.targetPhone) || getWalletTargetUser();
       rec.status = "Imefanikiwa";
       user.balance += Number(rec.amount);
@@ -772,6 +825,9 @@
       document.getElementById("auth-status").textContent = user
         ? `${user.name} (${user.phone})`
         : "Mgeni";
+      document.getElementById("auth-tab-btn").textContent = user
+        ? "Toka"
+        : "Jisajili / Ingia";
       document.getElementById("balance-display").textContent = fmtTZS(walletUser.balance);
 
       document.getElementById("last-crash-display").textContent = state.lastCrashPoint !== null
@@ -846,7 +902,7 @@
       updateSlotButtons();
       renderStakers();
     }
-          function showTopToast(text, isError = false) {
+                  function showTopToast(text, isError = false) {
       let toast = document.getElementById("simba-toast");
       if (!toast) {
         toast = document.createElement("div");
@@ -1117,6 +1173,43 @@
       }, 120);
     }
 
+    function openStkCountdownModal(network, phone, depositId) {
+      clearInterval(runtime.stkTimer);
+      let secs = 60;
+      const modal = document.getElementById("stk-countdown-modal");
+      const ring = document.getElementById("stk-seconds-ring");
+      const title = document.getElementById("stk-modal-title");
+      const netMsg = document.getElementById("stk-modal-network-msg");
+      const subMsg = document.getElementById("stk-modal-sub");
+
+      title.textContent = `Prompt ya ${network} Imetumwa`;
+      ring.textContent = String(secs);
+      netMsg.textContent = `Angalia simu yako (${phone}) kwa prompt ya PIN ya ${network}.`;
+      subMsg.textContent = `Weka PIN ya ${network} na ubonyeze OK...`;
+      modal.classList.add("open");
+
+      runtime.stkTimer = setInterval(() => {
+        const rec = state.deposits.find(d => d.id === depositId);
+        if (!rec || rec.status === "Imefanikiwa") {
+          clearInterval(runtime.stkTimer);
+          modal.classList.remove("open");
+          return;
+        }
+
+        secs -= 1;
+        ring.textContent = String(Math.max(0, secs));
+        if (secs <= 0) {
+          clearInterval(runtime.stkTimer);
+          subMsg.textContent = `Muda wa sekunde 60 umeisha. Kama uliweka PIN ya ${network}, salio lita-reflect baada ya uthibitisho.`;
+        }
+      }, 1000);
+    }
+
+    document.getElementById("close-stk-modal-btn").addEventListener("click", () => {
+      clearInterval(runtime.stkTimer);
+      document.getElementById("stk-countdown-modal").classList.remove("open");
+    });
+
     function pollPinConfirmation(depositId, statusUrl) {
       let attempts = 0;
       const maxAttempts = 24;
@@ -1142,10 +1235,12 @@
               }
               if (["failed", "cancelled", "rejected", "imeshindikana"].includes(st)) {
                 clearInterval(intervalId);
+                clearInterval(runtime.stkTimer);
+                document.getElementById("stk-countdown-modal").classList.remove("open");
                 rec.status = "Imeshindikana";
                 saveState();
                 document.getElementById("prompt-text").textContent =
-                  `Malipo ya ${fmtTZS(rec.amount)} kwa namba ${rec.phone} hayakukamilika / PIN ilikataliwa.`;
+                  `Malipo ya ${fmtTZS(rec.amount)} (${rec.network}) kwa namba ${rec.phone} hayakukamilika / PIN ilikataliwa.`;
                 refreshAll();
                 return;
               }
@@ -1186,8 +1281,9 @@
       saveState();
 
       document.getElementById("prompt-text").textContent =
-        `Prompt imetumwa kwenye simu ${phone} (${network}). Weka PIN yako; salio lita-reflect baada ya uthibitisho.`;
+        `Prompt ya ${network} imetumwa kwenye ${phone}. Weka PIN yako (60s); salio lita-reflect baada ya uthibitisho.`;
       refreshAll();
+      openStkCountdownModal(network, phone, record.id);
 
       const statusEndpoint = state.optimaPayCallback
         ? state.optimaPayCallback.replace(/\/webhook\/optimapay\/?$/i, "/api/payment-status")
