@@ -2,842 +2,1380 @@
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIMBABET — Aviator & DPO Pay</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SIMBABET | Aviator & OptimaPay Global</title>
   <style>
     :root {
-      --bg: #090d14;
-      --panel: #121824;
-      --panel-2: #1a2232;
-      --accent: #e11d48;
-      --green: #16a34a;
-      --amber: #f59e0b;
-      --blue: #2563eb;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #263146;
+      --bg-main: #0b0d14;
+      --bg-card: #141824;
+      --bg-input: #1d2233;
+      --accent-red: #e51937;
+      --accent-green: #28a745;
+      --accent-orange: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --border: #262d42;
     }
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 20; flex-wrap: wrap; gap: 8px;
+      background: #10131d;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
-    .brand-main {
-      font-weight: 900; font-size: 1.15rem; color: #fb7185; letter-spacing: 0.6px;
-      cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 6px;
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      color: var(--accent-red);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    button {
-      border: none; border-radius: 8px; padding: 9px 13px; font-weight: 700;
-      cursor: pointer; color: #fff; background: var(--panel-2);
+
+    .brand span {
+      color: #fff;
     }
-    button.primary { background: var(--accent); }
-    button.green { background: var(--green); }
-    button.amber { background: var(--amber); color: #111; }
-    button.blue { background: var(--blue); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .wallet-badge {
-      background: var(--panel-2); padding: 8px 12px; border-radius: 8px;
-      font-weight: 700; font-size: 0.88rem; border: 1px solid var(--border);
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
-    .container { max-width: 980px; margin: 14px auto; padding: 0 12px 40px; }
+
+    .balance-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #4ade80;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      color: #fff;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-green { background: var(--accent-green); }
+    .btn-red { background: var(--accent-red); }
+    .btn-orange { background: var(--accent-orange); color: #111; }
+    .btn-purple { background: var(--accent-purple); }
+    .btn-dark { background: var(--bg-input); border: 1px solid var(--border); }
+
+    /* History Bar */
     .history-bar {
-      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #0e111a;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
     }
-    .pill {
-      padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      background: var(--panel-2); border: 1px solid var(--border); white-space: nowrap;
+
+    .history-bar::-webkit-scrollbar { display: none; }
+
+    .mult-chip {
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #1b2030;
     }
-    .pill.high { color: #4ade80; }
-    .pill.low { color: #f87171; }
-    .stage {
-      background: linear-gradient(180deg, #111927 0%, #0b0f17 100%);
-      border: 1px solid var(--border); border-radius: 14px;
-      height: 250px; position: relative; overflow: hidden; margin-bottom: 14px;
+
+    .mult-low { color: #38bdf8; }
+    .mult-mid { color: #c084fc; }
+    .mult-high { color: #f43f5e; }
+
+    /* Main Container */
+    main {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    canvas#aviatorCanvas { width: 100%; height: 100%; display: block; }
+
+    /* Aviator Stage */
+    .stage-wrapper {
+      position: relative;
+      background: radial-gradient(circle at 20% 80%, #24132d 0%, #0d1019 65%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      height: 240px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#aviatorCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
     .stage-overlay {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; pointer-events: none;
-      text-align: center; padding: 12px;
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
     }
-    .live-tag {
-      position: absolute; top: 10px; left: 12px; font-size: 0.75rem; font-weight: 800;
-      background: rgba(22, 163, 74, 0.18); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35);
-      padding: 4px 8px; border-radius: 999px;
+
+    .multiplier-display {
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.75);
     }
-    .multiplier { font-size: 3.3rem; font-weight: 900; text-shadow: 0 2px 14px rgba(0,0,0,0.75); }
-    .multiplier.crashed { color: #f87171; }
-    .multiplier.active { color: #4ade80; }
-    .status-text { margin-top: 6px; color: #d1d5db; font-size: 0.92rem; font-weight: 600; }
-    .stakers-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;
+
+    .status-label {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
-    .staker-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+
+    .flew-away {
+      color: var(--accent-red) !important;
     }
-    .staker-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .staker-sub { font-size: 0.76rem; color: var(--muted); }
-    .row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
-    input, select {
-      width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--panel-2); color: var(--text);
+
+    .progress-bar-wrap {
+      width: 180px;
+      height: 6px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 99px;
+      margin: 10px auto 0;
+      overflow: hidden;
+      display: none;
     }
-    label { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 8px; }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent-red);
+      width: 100%;
+      transition: width 0.1s linear;
+    }
+
+    /* Bet Panels */
+    .bet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .bet-grid { grid-template-columns: 1fr; }
+    }
+
+    .bet-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+        .bet-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .auto-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .auto-row input[type="number"] {
+      width: 68px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .bet-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .amount-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .amount-input-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .amount-input-group button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 8px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .amount-input-group input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .quick-amounts button {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      color: #fff;
+      background: var(--accent-green);
+      box-shadow: 0 4px 14px rgba(40, 167, 69, 0.25);
+    }
+
+    .action-btn small {
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .action-btn.cancel { background: var(--accent-red); box-shadow: 0 4px 14px rgba(229, 25, 55, 0.25); }
+    .action-btn.cashout { background: var(--accent-orange); color: #111; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+
+    /* Modals */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.76);
-      align-items: center; justify-content: center; padding: 16px; z-index: 60;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 460px; padding: 18px; max-height: 88vh; overflow-y: auto;
+
+    .modal-backdrop.open {
+      display: flex;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .tx-list { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+
+    .modal-card {
+      background: #141826;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+    }
+
+    .close-x {
+      background: var(--bg-input);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .field input, .field select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .info-box {
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.8rem;
+      color: #ddd6fe;
+      line-height: 1.45;
+    }
+
+    /* 60-Second STK Push Countdown Circle */
+    .stk-box {
+      text-align: center;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .countdown-ring {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .countdown-ring svg {
+      transform: rotate(-90deg);
+      width: 124px;
+      height: 124px;
+    }
+
+    .countdown-ring circle {
+      fill: none;
+      stroke-width: 8;
+    }
+
+    .ring-bg { stroke: #252b40; }
+    .ring-fg {
+      stroke: var(--accent-purple);
+      stroke-linecap: round;
+      stroke-dasharray: 326.72;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+
+    .countdown-number {
+      position: absolute;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #a78bfa;
+    }
+
+    .pin-alert {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    /* Admin specific */
+    .admin-section {
+      background: #101420;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-section h4 {
+      font-size: 0.88rem;
+      color: #f59e0b;
+    }
+
+    .tx-list {
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
     .tx-item {
-      padding: 7px 0; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+      background: var(--bg-input);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .pred-list-vertical { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
-    .pred-chip-vert {
-      background: var(--panel-2); border: 1px solid var(--border); color: #4ade80;
-      padding: 8px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 800;
-      display: flex; justify-content: space-between; align-items: center;
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
     }
-    .gateway-box {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 10px; margin-top: 8px; font-size: 0.78rem; color: #d1d5db;
-    }
-    hr.divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
   </style>
 </head>
 <body>
+
+  <!-- HEADER -->
   <header>
-    <div class="brand-group">
-      <span id="simbabetTrigger" class="brand-main" title="Gusa mara 3 kufungua dirisha la siri">SIMBABET</span>
-    </div>
+    <div class="brand" id="secretTrigger" title="SIMBABET">SIMBA<span>BET</span></div>
     <div class="header-actions">
-      <div class="wallet-badge">Salio: <span id="balanceDisplay">0.00</span> <span id="currencyDisplay">KES</span></div>
-      <button class="green" onclick="openModal('depositModal')">Weka Pesa</button>
-      <button class="amber" onclick="openModal('withdrawModal')">Toa Pesa</button>
-      <span id="guestAuthButtons">
-        <button class="blue" onclick="openModal('registerModal')">Jisajili</button>
-        <button class="primary" onclick="openModal('loginModal')">Ingia</button>
-      </span>
-      <span id="activeUserBar" style="display:none; align-items:center; gap:6px;">
-        <span class="wallet-badge" id="activeUserBadge"></span>
-        <button onclick="logoutUser()">Toka</button>
-      </span>
+      <div class="balance-pill" id="balanceDisplay">KES 0.00</div>
+      <button class="btn btn-green" onclick="openModal('depositModal')">Weka Pesa</button>
+      <button class="btn btn-dark" onclick="openModal('withdrawModal')">Toa Pesa</button>
+      <button class="btn btn-red" id="authBtn" onclick="openAuthModal()">Ingia / Jisajili</button>
     </div>
   </header>
 
-  <div class="container">
-        <div id="historyBar" class="history-bar"></div>
+  <!-- HISTORY BAR -->
+  <div class="history-bar" id="historyBar"></div>
 
-    <div class="stage">
+  <!-- MAIN AVIATOR STAGE -->
+  <main>
+    <div class="stage-wrapper">
       <canvas id="aviatorCanvas"></canvas>
-      <div class="live-tag">MOJA KWA MOJA • LIVE</div>
       <div class="stage-overlay">
-        <div id="multiplierText" class="multiplier">1.00x</div>
-        <div id="statusText" class="status-text">Mzunguko unaanza...</div>
-      </div>
-    </div>
-
-    <div class="stakers-grid" id="stakersContainer"></div>
-  </div>
-
-  <!-- Sanduku Tofauti la Kujisajili (Namba ya Simu Pekee) -->
-  <div id="registerModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Jisajili kwa Namba ya Simu</h3>
-        <button onclick="closeModal('registerModal')">✕</button>
-      </div>
-      <label>Namba ya Simu</label>
-      <input id="regPhone" type="tel" inputmode="numeric" placeholder="Mfano: 0712345678 au +254712345678" />
-      <label>Nenosiri la Siri</label>
-      <input id="regPassword" type="password" placeholder="Unda nenosiri lako" />
-      <div class="row">
-        <button class="green" style="flex:1" onclick="handleAuth('register')">Kamilisha Usajili</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sanduku Tofauti la Kuingia (Namba ya Simu Pekee) -->
-  <div id="loginModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Ingia kwa Namba ya Simu</h3>
-        <button onclick="closeModal('loginModal')">✕</button>
-      </div>
-      <label>Namba ya Simu</label>
-      <input id="loginPhone" type="tel" inputmode="numeric" placeholder="Mfano: 0712345678 au +254712345678" />
-      <label>Nenosiri la Siri</label>
-      <input id="loginPassword" type="password" placeholder="Weka nenosiri lako" />
-      <div class="row">
-        <button class="primary" style="flex:1" onclick="handleAuth('login')">Ingia Sasa</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sanduku Tofauti la Kuweka Pesa (DPO Pay TZ -> KE) -->
-  <div id="depositModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Weka Pesa (DPO Pay)</h3>
-        <button onclick="closeModal('depositModal')">✕</button>
-      </div>
-      <label>1. Chagua Mtandao wa Simu</label>
-      <select id="depositNetwork" onchange="updatePhonePlaceholder('deposit')">
-        <option value="DPO Pay (M-Pesa / Airtel / Tigo)">DPO Pay (M-Pesa / Airtel / Tigo)</option>
-        <option value="Tigo Pesa">Tigo Pesa</option>
-        <option value="M-Pesa">M-Pesa</option>
-        <option value="Airtel Money">Airtel Money</option>
-        <option value="HaloPesa">HaloPesa</option>
-      </select>
-      <label>2. Sarafu ya Malipo</label>
-      <select id="depositCurrency" onchange="syncCurrencyFromDeposit()">
-        <option value="KES">KES</option>
-        <option value="TZS">TZS</option>
-      </select>
-      <label>3. Andika Namba ya Simu</label>
-      <input id="depositPhone" type="tel" inputmode="numeric" placeholder="Mfano: 0712345678 au +254712345678" />
-      <label>4. Kiasi cha Kuweka</label>
-      <input id="depositAmount" type="number" min="1" step="1" placeholder="Weka kiasi cha pesa" />
-      <div id="depositGatewayInfo" class="gateway-box" style="display:none;"></div>
-      <div class="row">
-        <button class="amber" style="flex:1" onclick="openDpoPaymentLink()">Fungua DPO Pay</button>
-        <button class="green" style="flex:1" onclick="processTransaction('deposit')">Rekodi Amana</button>
-      </div>
-      <div class="tx-list" id="depositHistoryList"></div>
-    </div>
-  </div>
-
-  <!-- Sanduku Tofauti la Kutoa Pesa -->
-  <div id="withdrawModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Toa Pesa</h3>
-        <button onclick="closeModal('withdrawModal')">✕</button>
-      </div>
-      <label>1. Chagua Mtandao wa Simu</label>
-      <select id="withdrawNetwork" onchange="updatePhonePlaceholder('withdraw')">
-        <option value="M-Pesa">M-Pesa</option>
-        <option value="Tigo Pesa">Tigo Pesa</option>
-        <option value="Airtel Money">Airtel Money</option>
-        <option value="HaloPesa">HaloPesa</option>
-      </select>
-      <label>2. Andika Namba ya Simu</label>
-      <input id="withdrawPhone" type="tel" inputmode="numeric" placeholder="Mfano: 0712345678 au +254712345678" />
-      <label>3. Kiasi cha Kutoa</label>
-      <input id="withdrawAmount" type="number" min="1" step="1" placeholder="Weka kiasi cha kutoa" />
-      <div class="row">
-        <button class="amber" style="flex:1" onclick="processTransaction('withdraw')">Thibitisha Kutoa Pesa</button>
-      </div>
-      <div class="tx-list" id="withdrawHistoryList"></div>
-    </div>
-  </div>
-
-  <!-- Dirisha la Nenosiri la Siri (979254) -->
-  <div id="passcodeModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Weka Nenosiri la Siri</h3>
-        <button onclick="closeModal('passcodeModal')">✕</button>
-      </div>
-      <label>Nenosiri la Tarafa 6 (Passcode)</label>
-      <input id="secretPasscodeInput" type="password" inputmode="numeric" maxlength="6" placeholder="Weka nenosiri" />
-      <div class="row">
-        <button class="primary" style="flex:1" onclick="verifySecretPasscode()">Fungua Paneli</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paneli ya Siri ya Vizidisho 3 (Wima), DPO Pay, Bonasi & Amana za Wateja -->
-  <div id="adminModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Paneli ya Siri (979254)</h3>
-        <button onclick="closeModal('adminModal')">✕</button>
-      </div>
-
-      <h4 style="margin:4px 0 6px;">Vizidisho 3 Vifuatavyo (Wima — Sahihi 100%)</h4>
-      <div id="nextThreeMultipliers" class="pred-list-vertical"></div>
-
-      <hr class="divider" />
-
-      <h4 style="margin:0 0 6px;">Mipangilio ya DPO Pay (TZ → KE)</h4>
-      <label>Sarafu Chaguo-msingi</label>
-      <select id="cfgCurrency">
-        <option value="KES">KES</option>
-        <option value="TZS">TZS</option>
-      </select>
-      <label>Kiungo cha Malipo cha DPO Pay (Payment Link / Checkout URL)</label>
-      <input id="cfgGatewayUrl" type="text" placeholder="https://secure.3gdirectpay.com/payv3.php?ID=..." />
-      <label>Company Token / Reference Tag (Hiari)</label>
-      <input id="cfgGatewayKey" type="text" placeholder="DPO_COMPANY_TOKEN" />
-      <div class="row">
-        <button class="amber" style="flex:1" onclick="savePaymentSettings()">Hifadhi DPO Pay</button>
-      </div>
-
-      <hr class="divider" />
-
-      <h4 style="margin:0 0 6px;">Toa Bonasi kwa Mteja</h4>
-      <label>Namba ya Simu ya Mteja</label>
-      <input id="bonusCustomerInput" type="tel" inputmode="numeric" placeholder="Mfano: 0712345678 au +254712345678" />
-      <label>Kiasi cha Bonasi</label>
-      <input id="bonusAmountInput" type="number" min="1" step="1" placeholder="Mfano: 500" />
-      <label>Sababu ya Bonasi (Hiari)</label>
-      <input id="bonusNoteInput" type="text" placeholder="Mfano: Bonasi maalum" />
-      <div class="row">
-        <button class="green" style="flex:1" onclick="giveCustomerBonus()">Tuma Bonasi kwa Mteja</button>
-      </div>
-
-      <hr class="divider" />
-
-      <h4 style="margin:0 0 6px;">Amana za Wateja (DPO Pay & Bonasi)</h4>
-      <div id="adminDepositsList" class="tx-list"></div>
-    </div>
+        <div class="multiplier-display" id="multiplierDisplay">1.00x</div>
+        <div class="status-label" id="statusLabel">INATAYARISHA MZUNGUKO...</div>
+        <div class="progress-bar-wrap" id="waitBarWrap">
+          <div class="progress-bar-fill" id="waitBarFill"></div>
         </div>
-          <script>
-    const SECRET_PASSCODE = "979254";
+      </div>
+    </div>
 
-    function generateCrashMultiplier() {
-      const u = Math.random();
-      const val = Math.max(1.0, 0.97 / (1 - Math.min(u, 0.962)));
-      return Number(Math.min(val, 25).toFixed(2));
-    }
+    <!-- BET PANELS -->
+    <div class="bet-grid">
+      <!-- PANEL 1 -->
+      <div class="bet-card">
+        <div class="bet-card-top">
+          <span>Mweka Dau 1</span>
+          <div class="auto-row">
+            <input type="checkbox" id="autoCheck1" />
+            <label for="autoCheck1">Auto</label>
+            <input type="number" id="autoVal1" value="2.00" step="0.10" min="1.10" />
+          </div>
+        </div>
+        <div class="bet-controls">
+          <div class="amount-box">
+            <div class="amount-input-group">
+              <button onclick="adjustBet(1, -10)">-</button>
+              <input type="number" id="betInput1" value="50" min="10" />
+              <button onclick="adjustBet(1, 10)">+</button>
+            </div>
+            <div class="quick-amounts">
+              <button onclick="setBet(1, 50)">50</button>
+              <button onclick="setBet(1, 100)">100</button>
+              <button onclick="setBet(1, 500)">500</button>
+              <button onclick="setBet(1, 1000)">1,000</button>
+            </div>
+          </div>
+          <button class="action-btn" id="betBtn1" onclick="handleBetAction(1)">
+            WEKA DAU
+            <small id="betBtnSub1">50.00</small>
+          </button>
+        </div>
+      </div>
 
-    function ensureUpcomingQueue() {
-      while (state.upcomingThree.length < 3) {
-        state.upcomingThree.push(generateCrashMultiplier());
-      }
-    }
+      <!-- PANEL 2 -->
+      <div class="bet-card">
+        <div class="bet-card-top">
+          <span>Mweka Dau 2</span>
+          <div class="auto-row">
+            <input type="checkbox" id="autoCheck2" />
+            <label for="autoCheck2">Auto</label>
+            <input type="number" id="autoVal2" value="3.00" step="0.10" min="1.10" />
+          </div>
+        </div>
+        <div class="bet-controls">
+          <div class="amount-box">
+            <div class="amount-input-group">
+              <button onclick="adjustBet(2, -10)">-</button>
+              <input type="number" id="betInput2" value="100" min="10" />
+              <button onclick="adjustBet(2, 10)">+</button>
+            </div>
+            <div class="quick-amounts">
+              <button onclick="setBet(2, 100)">100</button>
+              <button onclick="setBet(2, 200)">200</button>
+              <button onclick="setBet(2, 500)">500</button>
+              <button onclick="setBet(2, 2000)">2,000</button>
+            </div>
+          </div>
+          <button class="action-btn" id="betBtn2" onclick="handleBetAction(2)">
+            WEKA DAU
+            <small id="betBtnSub2">100.00</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+                <!-- DEPOSIT MODAL -->
+  <div class="modal-backdrop" id="depositModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Weka Pesa</h3>
+        <button class="close-x" onclick="closeModal('depositModal')">✕</button>
+      </div>
+      <div class="info-box">
+        Weka namba yako ya simu na kiasi ili kupokea prompt ya malipo ya sekunde 60.
+      </div>
+      <div class="field">
+        <label>Namba ya Simu ya Mteja</label>
+        <input type="tel" id="depPhone" placeholder="Mfano: 0712345678 au 2547..." />
+      </div>
+      <div class="field">
+        <label>Kiasi cha Kuweka (<span class="currLabel">KES</span>)</label>
+        <input type="number" id="depAmount" value="200" min="10" />
+      </div>
+      <button class="btn btn-purple" style="padding:12px;font-size:0.95rem;" onclick="startStkPromptOnly()">
+        Tuma Prompt (60s)
+      </button>
+    </div>
+  </div>
 
-    const state = {
-      userPhone: null,
-      balance: 0,
-      currency: "KES",
-      gatewayUrl: "",
-      gatewayKey: "",
-      upcomingThree: [generateCrashMultiplier(), generateCrashMultiplier(), generateCrashMultiplier()],
-      history: [1.64, 3.28, 1.19, 2.45, 5.10, 1.38],
-      phase: "countdown",
-      countdown: 4.0,
-      multiplier: 1.0,
-      targetCrash: 1.85,
-      deposits: [],
-      withdrawals: [],
-      stakers: [
-        { id: 1, label: "Mweka Dau 1", amount: 50, autoCashout: 2.0, status: "idle", payout: 0 },
-        { id: 2, label: "Mweka Dau 2", amount: 50, autoCashout: 1.5, status: "idle", payout: 0 }
-      ]
+  <!-- 60-SECOND STK PUSH COUNTDOWN MODAL (PROMPT PEKE YAKE) -->
+  <div class="modal-backdrop" id="stkModal">
+    <div class="modal-card">
+      <div class="stk-box">
+        <h3 style="font-size:1.2rem;">STK Push Sent</h3>
+        <div class="countdown-ring">
+          <svg viewBox="0 0 124 124">
+            <circle class="ring-bg" cx="62" cy="62" r="52"></circle>
+            <circle class="ring-fg" id="stkRingProgress" cx="62" cy="62" r="52"></circle>
+          </svg>
+          <div class="countdown-number" id="stkSecondsText">60</div>
+        </div>
+        <div class="pin-alert" id="stkCustomerDetail">
+          Angalia simu yako kwa ajili ya PIN prompt ya malipo.
+        </div>
+        <p style="font-size:0.88rem;color:#e2e8f0;line-height:1.45;">
+          Ingiza <strong>PIN</strong> yako kwenye simu na ubonyeze <strong>OK</strong>.<br/>
+          <span style="color:var(--text-muted);font-size:0.8rem;" id="stkSubStatus">Inasubiri uthibitisho wa PIN...</span>
+        </p>
+        <button class="btn btn-green" style="width:100%;padding:11px;" onclick="confirmDepositPrompt()">
+          Nimelipa (Thibitisha)
+        </button>
+        <button class="btn btn-dark" style="width:100%;padding:9px;" onclick="cancelStkModal()">
+          Funga
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WITHDRAW MODAL -->
+  <div class="modal-backdrop" id="withdrawModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Toa Pesa</h3>
+        <button class="close-x" onclick="closeModal('withdrawModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>Namba ya Simu ya Kupokea</label>
+        <input type="tel" id="withPhone" placeholder="07..." />
+      </div>
+      <div class="field">
+        <label>Kiasi cha Kutoa (<span class="currLabel">KES</span>)</label>
+        <input type="number" id="withAmount" value="200" min="50" />
+      </div>
+      <button class="btn btn-orange" style="padding:12px;" onclick="submitWithdraw()">Omba Kutoa Pesa</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="authTitle">Akaunti ya SIMBABET</h3>
+        <button class="close-x" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div id="loggedOutView" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="field">
+          <label>Namba ya Simu</label>
+          <input type="tel" id="authPhone" placeholder="0712345678" />
+        </div>
+        <div class="field">
+          <label>Nenosiri</label>
+          <input type="password" id="authPass" placeholder="••••••" />
+        </div>
+        <button class="btn btn-green" style="padding:11px;" onclick="loginOrRegister()">Ingia / Jisajili</button>
+      </div>
+      <div id="loggedInView" style="display:none;flex-direction:column;gap:10px;">
+        <div class="info-box" id="userProfileInfo"></div>
+        <button class="btn btn-red" style="padding:10px;" onclick="logoutUser()">Toka (Logout)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PASSCODE MODAL -->
+  <div class="modal-backdrop" id="passcodeModal">
+    <div class="modal-card" style="max-width:340px;">
+      <div class="modal-header">
+        <h3>Uthibitisho wa Admin</h3>
+        <button class="close-x" onclick="closeModal('passcodeModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>Ingiza Passcode ya Tarafa 6</label>
+        <input type="password" id="adminPassInput" maxlength="6" placeholder="••••••" style="text-align:center;font-size:1.3rem;letter-spacing:6px;" />
+      </div>
+      <button class="btn btn-orange" style="padding:10px;" onclick="verifyAdminPasscode()">Fungua Paneli</button>
+    </div>
+  </div>
+
+  <!-- SECRET ADMIN PANEL MODAL -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card" style="max-width:500px;">
+      <div class="modal-header">
+        <h3>Paneli ya Siri — SIMBABET</h3>
+        <button class="close-x" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <!-- 1. Next 3 Multipliers (Vertical) -->
+      <div class="admin-section">
+        <h4>1. Vizidisho 3 Vifuatavyo (Aviator)</h4>
+        <div class="field">
+          <label>Mzunguko Unaofuata (1)</label>
+          <input type="number" id="nextMult1" step="0.01" min="1.00" placeholder="Mfano: 2.45" />
+        </div>
+        <div class="field">
+          <label>Mzunguko wa 2</label>
+          <input type="number" id="nextMult2" step="0.01" min="1.00" placeholder="Mfano: 1.35" />
+        </div>
+        <div class="field">
+          <label>Mzunguko wa 3</label>
+          <input type="number" id="nextMult3" step="0.01" min="1.00" placeholder="Mfano: 8.90" />
+        </div>
+        <button class="btn btn-green" onclick="saveNextMultipliers()">Hifadhi Vizidisho</button>
+      </div>
+
+      <!-- 2. Gateway & Currency Settings -->
+      <div class="admin-section">
+        <h4>2. Mipangilio ya Sarafu na Malipo</h4>
+        <div class="field">
+          <label>Sarafu Chaguo-Msingi</label>
+          <select id="adminCurrency">
+            <option value="KES">KES (Kenya Shilling)</option>
+            <option value="TZS">TZS (Tanzania Shilling)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Account ID / Reference Tag (Hiari)</label>
+          <input type="text" id="optimaAccountIdInput" placeholder="Mfano: SIMBABET-01" />
+        </div>
+        <button class="btn btn-purple" onclick="savePaymentSettings()">Hifadhi Mipangilio</button>
+      </div>
+
+      <!-- 3. Award Bonus -->
+      <div class="admin-section">
+        <h4>3. Toa Bonasi kwa Mteja</h4>
+        <div class="field">
+          <label>Namba ya Simu ya Mteja</label>
+          <input type="tel" id="bonusPhone" placeholder="0712345678" />
+        </div>
+        <div class="field">
+          <label>Kiasi cha Bonasi</label>
+          <input type="number" id="bonusAmount" value="100" min="1" />
+        </div>
+        <div class="field">
+          <label>Maelezo ya Bonasi</label>
+          <input type="text" id="bonusNote" value="Bonasi ya Karibu SIMBABET" />
+        </div>
+        <button class="btn btn-orange" onclick="awardBonus()">Tuma Bonasi</button>
+      </div>
+
+      <!-- 4. Customer Deposit Log -->
+      <div class="admin-section">
+        <h4>4. Orodha ya Amana za Wateja</h4>
+        <div class="tx-list" id="adminTxList">Hakuna amana zilizorekodiwa bado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+        const STORAGE_KEY = 'simbabet_prompt_only_v1';
+    const ADMIN_PASS = '979254';
+
+    let state = {
+      currency: 'KES',
+      optimaAccountId: '',
+      currentUser: null,
+      users: {},
+      history: [2.14, 1.08, 5.62, 1.45, 3.20, 1.92, 11.40, 1.22],
+      plannedMultipliers: [],
+      deposits: []
     };
 
-    ensureUpcomingQueue();
-    state.targetCrash = Number(state.upcomingThree[0].toFixed(2));
-
-    function updatePhonePlaceholder(kind) {
-      const net = document.getElementById(kind === "deposit" ? "depositNetwork" : "withdrawNetwork").value;
-      const input = document.getElementById(kind === "deposit" ? "depositPhone" : "withdrawPhone");
-      input.placeholder = `Mfano: 0712345678 au +254712345678 (${net})`;
-    }
-
-    function syncCurrencyFromDeposit() {
-      state.currency = document.getElementById("depositCurrency").value;
-      renderBalance();
-      renderStakers();
-    }
-
-    function renderNextThreeMultipliers() {
-      ensureUpcomingQueue();
-      const box = document.getElementById("nextThreeMultipliers");
-      box.innerHTML = state.upcomingThree.slice(0, 3).map((m, idx) =>
-        `<div class="pred-chip-vert">
-          <span>${idx === 0 ? "Mzunguko Unaofuata (Sasa)" : `Mzunguko Ujao +${idx}`}</span>
-          <span>${Number(m).toFixed(2)}x</span>
-        </div>`
-      ).join("");
-    }
-
-    function refreshGatewayInfo() {
-      const box = document.getElementById("depositGatewayInfo");
-      if (!box) return;
-      if (state.gatewayUrl) {
-        box.style.display = "block";
-        box.innerHTML = `DPO Pay Imeunganishwa: <strong>${state.gatewayUrl}</strong>`;
-      } else {
-        box.style.display = "none";
-        box.innerHTML = "";
-      }
-    }
-
-    function buildDpoLink(phone, amount, currency) {
-      if (!state.gatewayUrl) return "";
+    function loadState() {
       try {
-        const u = new URL(state.gatewayUrl);
-        if (amount > 0) u.searchParams.set("amount", String(amount));
-        if (currency) u.searchParams.set("currency", currency);
-        if (phone) u.searchParams.set("phone", phone);
-        if (state.gatewayKey) u.searchParams.set("token", state.gatewayKey);
-        return u.toString();
-      } catch (e) {
-        return state.gatewayUrl;
-      }
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) state = { ...state, ...saved };
+      } catch (e) {}
     }
 
-    function openDpoPaymentLink() {
-      const phone = document.getElementById("depositPhone").value.trim();
-      const amount = parseFloat(document.getElementById("depositAmount").value);
-      const currency = document.getElementById("depositCurrency").value;
-      if (!isValidMobileNumber(phone)) return alert("Tafadhali weka namba sahihi ya simu.");
-      if (isNaN(amount) || amount <= 0) return alert("Tafadhali weka kiasi sahihi.");
-      if (!state.gatewayUrl) {
-        return alert("Weka kwanza Kiungo cha Malipo cha DPO Pay kwenye paneli ya siri (gusa SIMBABET mara 3 -> 979254).");
-      }
-      const link = buildDpoLink(phone, amount, currency);
-      window.open(link, "_blank", "noopener,noreferrer");
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function recordConnectedDeposit({ phone, network, amount, source, creditBalance = true }) {
-      const cleanAmount = parseFloat(amount);
-      if (isNaN(cleanAmount) || cleanAmount <= 0) return false;
-      const cleanPhone = (phone || state.userPhone || "Namba Haijawekwa").toString().trim();
-      const cleanNetwork = (network || "DPO Pay").toString().trim();
-      const nowTime = new Date().toLocaleTimeString();
-
-      if (creditBalance) {
-        state.balance = Number((state.balance + cleanAmount).toFixed(2));
-      }
-      state.deposits.unshift({
-        phone: cleanPhone,
-        network: cleanNetwork,
-        source: source || (state.gatewayUrl ? `DPO Pay (${state.gatewayUrl})` : cleanNetwork),
-        amount: cleanAmount,
-        time: nowTime
-      });
-      renderBalance();
-      renderDepositsList();
-      return true;
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 3000);
     }
 
-    window.simbabetRecordPayment = function(payload) {
-      if (!payload) return false;
-      return recordConnectedDeposit({
-        phone: payload.phone || payload.msisdn || payload.customer,
-        network: payload.network || "DPO Pay",
-        amount: payload.amount,
-        source: payload.source || (state.gatewayUrl ? `DPO Pay (${state.gatewayUrl})` : "DPO Pay"),
-        creditBalance: payload.creditBalance !== false
-      });
-    };
+    function getBalance() {
+      if (!state.currentUser || !state.users[state.currentUser]) return 0;
+      return state.users[state.currentUser].balance || 0;
+    }
 
-    window.addEventListener("message", (event) => {
-      const data = event && event.data;
-      if (data && data.type === "SIMBABET_PAYMENT_SUCCESS") {
-        recordConnectedDeposit({
-          phone: data.phone || data.customer,
-          network: data.network || "DPO Pay",
-          amount: data.amount,
-          source: data.source || (state.gatewayUrl ? `DPO Pay (${state.gatewayUrl})` : "DPO Pay"),
-          creditBalance: data.creditBalance !== false
-        });
-      }
-    });
+    function setBalance(val) {
+      if (!state.currentUser) return;
+      state.users[state.currentUser].balance = Math.max(0, Number(val.toFixed(2)));
+      saveState();
+      updateUI();
+    }
 
-    let simbabetTaps = [];
-    document.getElementById("simbabetTrigger").addEventListener("click", () => {
-      const now = Date.now();
-      simbabetTaps = simbabetTaps.filter(t => now - t < 1000);
-      simbabetTaps.push(now);
-      if (simbabetTaps.length >= 3) {
-        simbabetTaps = [];
-        document.getElementById("secretPasscodeInput").value = "";
-        openModal("passcodeModal");
-      }
-    });
+    function updateUI() {
+      document.getElementById('balanceDisplay').textContent =
+        `${state.currency} ${getBalance().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-    function verifySecretPasscode() {
-      const code = document.getElementById("secretPasscodeInput").value.trim();
-      if (code !== SECRET_PASSCODE) {
-        return alert("Nenosiri si sahihi. Jaribu tena.");
+      document.querySelectorAll('.currLabel').forEach(el => el.textContent = state.currency);
+
+      const authBtn = document.getElementById('authBtn');
+      if (state.currentUser) {
+        authBtn.textContent = state.currentUser;
+        authBtn.className = 'btn btn-dark';
+      } else {
+        authBtn.textContent = 'Ingia / Jisajili';
+        authBtn.className = 'btn btn-red';
       }
-      closeModal("passcodeModal");
-      document.getElementById("cfgCurrency").value = state.currency;
-      document.getElementById("cfgGatewayUrl").value = state.gatewayUrl;
-      document.getElementById("cfgGatewayKey").value = state.gatewayKey;
-      document.getElementById("bonusCustomerInput").value = state.userPhone || "";
-      document.getElementById("bonusAmountInput").value = "";
-      document.getElementById("bonusNoteInput").value = "";
-      renderNextThreeMultipliers();
-      renderDepositsList();
-      openModal("adminModal");
+
+      const hb = document.getElementById('historyBar');
+      hb.innerHTML = state.history.slice(0, 18).map(m => {
+        const cls = m < 2 ? 'mult-low' : (m < 10 ? 'mult-mid' : 'mult-high');
+        return `<span class="mult-chip ${cls}">${m.toFixed(2)}x</span>`;
+      }).join('');
+
+      updateBetButtonsUI();
     }
 
     function openModal(id) {
-      if (id === "depositModal") {
-        refreshGatewayInfo();
-        document.getElementById("depositCurrency").value = state.currency;
-        if (state.userPhone && !document.getElementById("depositPhone").value) {
-          document.getElementById("depositPhone").value = state.userPhone;
-        }
-      }
-      if (id === "withdrawModal" && state.userPhone && !document.getElementById("withdrawPhone").value) {
-        document.getElementById("withdrawPhone").value = state.userPhone;
-      }
-      document.getElementById(id).classList.add("open");
+      document.getElementById(id).classList.add('open');
     }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
 
-    function updateAuthUI() {
-      const guestBox = document.getElementById("guestAuthButtons");
-      const activeBar = document.getElementById("activeUserBar");
-      const badge = document.getElementById("activeUserBadge");
-      if (state.userPhone) {
-        guestBox.style.display = "none";
-        activeBar.style.display = "inline-flex";
-        badge.textContent = state.userPhone;
+    // Secret trigger: 3 taps on SIMBABET within 1s
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById('secretTrigger').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1000);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        document.getElementById('adminPassInput').value = '';
+        openModal('passcodeModal');
+      }
+    });
+
+    function verifyAdminPasscode() {
+      const val = document.getElementById('adminPassInput').value.trim();
+      if (val === ADMIN_PASS) {
+        closeModal('passcodeModal');
+        populateAdminModal();
+        openModal('adminModal');
       } else {
-        guestBox.style.display = "inline-flex";
-        activeBar.style.display = "none";
-        badge.textContent = "";
+        showToast('Passcode si sahihi!');
       }
     }
 
-    function isValidMobileNumber(num) {
-      const digits = num.replace(/\D/g, "");
-      return digits.length >= 9 && digits.length <= 15;
+    function populateAdminModal() {
+      document.getElementById('nextMult1').value = state.plannedMultipliers[0] || '';
+      document.getElementById('nextMult2').value = state.plannedMultipliers[1] || '';
+      document.getElementById('nextMult3').value = state.plannedMultipliers[2] || '';
+      document.getElementById('adminCurrency').value = state.currency;
+      document.getElementById('optimaAccountIdInput').value = state.optimaAccountId || '';
+      renderAdminDeposits();
     }
 
-    function handleAuth(mode) {
-      const isReg = mode === "register";
-      const phoneEl = document.getElementById(isReg ? "regPhone" : "loginPhone");
-      const pwEl = document.getElementById(isReg ? "regPassword" : "loginPassword");
-      const phoneVal = phoneEl.value.trim();
-      const pwVal = pwEl.value.trim();
-
-      if (!isValidMobileNumber(phoneVal)) {
-        return alert("Tafadhali weka namba sahihi ya simu (mfano: 0712345678 au +254712345678).");
-      }
-      if (!pwVal) {
-        return alert("Tafadhali weka nenosiri lako.");
-      }
-      state.userPhone = phoneVal;
-      pwEl.value = "";
-      updateAuthUI();
-      closeModal(isReg ? "registerModal" : "loginModal");
-      alert(isReg ? `Umesajiliwa na kuingia kwa namba ${phoneVal}` : `Umeingia kwa namba ${phoneVal}`);
-    }
-
-    function logoutUser() {
-      state.userPhone = null;
-      updateAuthUI();
-      alert("Umetoka kwenye akaunti.");
-    }
-
-    function renderDepositsList() {
-      const adminBox = document.getElementById("adminDepositsList");
-      const depBox = document.getElementById("depositHistoryList");
-      if (!state.deposits.length) {
-        const msg = "Hakuna amana zilizorekodiwa bado.";
-        if (adminBox) adminBox.innerHTML = msg;
-        if (depBox) depBox.innerHTML = msg;
-        return;
-      }
-      const html = state.deposits.map(d =>
-        `<div class="tx-item">
-          <div>
-            <strong>${d.phone}</strong> • <span>${d.network}</span><br />
-            <span>${d.source} • ${d.time}</span>
-          </div>
-          <strong>+${d.amount.toFixed(2)} ${state.currency}</strong>
-        </div>`
-      ).join("");
-      if (adminBox) adminBox.innerHTML = html;
-      if (depBox) depBox.innerHTML = html;
-    }
-
-    function renderWithdrawalsList() {
-      const box = document.getElementById("withdrawHistoryList");
-      if (!box) return;
-      if (!state.withdrawals.length) {
-        box.innerHTML = "Hakuna kutoa pesa kulikorekodiwa bado.";
-        return;
-      }
-      box.innerHTML = state.withdrawals.map(w =>
-        `<div class="tx-item">
-          <div>
-            <strong>${w.phone}</strong> • <span>${w.network}</span><br />
-            <span>${w.time}</span>
-          </div>
-          <strong>-${w.amount.toFixed(2)} ${state.currency}</strong>
-        </div>`
-      ).join("");
-    }
-
-    function processTransaction(type) {
-      const isDeposit = type === "deposit";
-      const network = document.getElementById(isDeposit ? "depositNetwork" : "withdrawNetwork").value;
-      const phoneEl = document.getElementById(isDeposit ? "depositPhone" : "withdrawPhone");
-      const amountEl = document.getElementById(isDeposit ? "depositAmount" : "withdrawAmount");
-      const phone = phoneEl.value.trim();
-      const amount = parseFloat(amountEl.value);
-
-      if (!isValidMobileNumber(phone)) {
-        return alert("Tafadhali andika namba sahihi ya simu.");
-      }
-      if (isNaN(amount) || amount <= 0) return alert("Weka kiasi sahihi.");
-      if (!isDeposit && amount > state.balance) return alert("Salio halitoshi kutoa kiasi hiki.");
-
-      const nowTime = new Date().toLocaleTimeString();
-
-      if (isDeposit) {
-        const curr = document.getElementById("depositCurrency").value;
-        state.currency = curr;
-        const sourceLabel = state.gatewayUrl ? `DPO Pay (${state.gatewayUrl})` : network;
-        recordConnectedDeposit({
-          phone,
-          network,
-          amount,
-          source: sourceLabel,
-          creditBalance: true
-        });
-        alert(`Amana ya ${amount.toFixed(2)} ${state.currency} (${phone}) imerekodiwa.`);
-      } else {
-        state.balance = Number((state.balance - amount).toFixed(2));
-        state.withdrawals.unshift({ phone, network, amount, time: nowTime });
-        renderWithdrawalsList();
-        renderBalance();
-        alert(`Umetoa ${amount.toFixed(2)} ${state.currency} kwenda ${phone}.`);
-      }
+    function saveNextMultipliers() {
+      const m1 = parseFloat(document.getElementById('nextMult1').value);
+      const m2 = parseFloat(document.getElementById('nextMult2').value);
+      const m3 = parseFloat(document.getElementById('nextMult3').value);
+      state.plannedMultipliers = [m1, m2, m3].filter(v => !isNaN(v) && v >= 1.0);
+      saveState();
+      showToast('Vizidisho vifuatavyo vimehifadhiwa!');
     }
 
     function savePaymentSettings() {
-      state.currency = document.getElementById("cfgCurrency").value || "KES";
-      state.gatewayUrl = document.getElementById("cfgGatewayUrl").value.trim();
-      state.gatewayKey = document.getElementById("cfgGatewayKey").value.trim();
-      refreshGatewayInfo();
-      renderBalance();
-      renderStakers();
-      renderDepositsList();
-      renderWithdrawalsList();
-      alert("Mipangilio ya DPO Pay imehifadhiwa.");
+      state.currency = document.getElementById('adminCurrency').value;
+      state.optimaAccountId = document.getElementById('optimaAccountIdInput').value.trim();
+      saveState();
+      updateUI();
+      showToast('Mipangilio imehifadhiwa!');
     }
 
-    function giveCustomerBonus() {
-      const phone = document.getElementById("bonusCustomerInput").value.trim() || state.userPhone || "Mteja";
-      const amount = parseFloat(document.getElementById("bonusAmountInput").value);
-      const note = document.getElementById("bonusNoteInput").value.trim() || "Bonasi ya Admin";
-      if (isNaN(amount) || amount <= 0) return alert("Weka kiasi cha bonasi.");
-
-      recordConnectedDeposit({
+    function awardBonus() {
+      const phone = document.getElementById('bonusPhone').value.trim();
+      const amt = parseFloat(document.getElementById('bonusAmount').value);
+      const note = document.getElementById('bonusNote').value.trim() || 'Bonasi';
+      if (!phone || isNaN(amt) || amt <= 0) {
+        showToast('Weka namba sahihi na kiasi cha bonasi.');
+        return;
+      }
+      if (!state.users[phone]) {
+        state.users[phone] = { password: '', balance: 0 };
+      }
+      state.users[phone].balance += amt;
+      state.deposits.unshift({
         phone,
-        network: "BONASI YA ADMIN",
-        amount,
-        source: note,
-        creditBalance: true
+        amount: amt,
+        method: `Bonasi (${note})`,
+        time: new Date().toLocaleTimeString()
       });
-      document.getElementById("bonusAmountInput").value = "";
-      document.getElementById("bonusNoteInput").value = "";
-      alert(`Bonasi ya ${amount.toFixed(2)} ${state.currency} imetumwa kwa namba ${phone}.`);
-    }
-                function renderBalance() {
-      document.getElementById("balanceDisplay").textContent = state.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("currencyDisplay").textContent = state.currency;
+      saveState();
+      updateUI();
+      renderAdminDeposits();
+      showToast(`Bonasi ya ${state.currency} ${amt} imetumwa kwa ${phone}`);
     }
 
-    function renderHistory() {
-      const bar = document.getElementById("historyBar");
-      bar.innerHTML = state.history.slice(0, 12).map(x =>
-        `<span class="pill ${x >= 2 ? "high" : "low"}">${x.toFixed(2)}x</span>`
-      ).join("");
-    }
-
-    function renderStakers() {
-      const container = document.getElementById("stakersContainer");
-      container.innerHTML = state.stakers.map((s, idx) => {
-        const canBet = state.phase === "countdown" && s.status === "idle";
-        const canCash = state.phase === "flying" && s.status === "betting";
-        const liveWin = (s.amount * state.multiplier).toFixed(2);
-        return `
-          <div class="staker-card">
-            <div class="staker-top">
-              <strong>${s.label}</strong>
-              <span class="staker-sub">
-                ${s.status === "betting" ? "Dau hewani" : s.status === "cashed" ? `Imelipwa ${s.payout.toFixed(2)}` : s.status === "lost" ? "Imepotea" : "Tayari"}
-              </span>
-            </div>
-            <label>Kiasi cha Dau (${state.currency})</label>
-            <input type="number" min="1" value="${s.amount}" ${s.status !== "idle" ? "disabled" : ""}
-              onchange="state.stakers[${idx}].amount = Math.max(1, parseFloat(this.value) || 1)" />
-            <label>Chomoa Kiotomatiki (Auto Cash Out x)</label>
-            <input type="number" min="1.05" step="0.05" value="${s.autoCashout}" ${s.status !== "idle" ? "disabled" : ""}
-              onchange="state.stakers[${idx}].autoCashout = Math.max(1.05, parseFloat(this.value) || 1.5)" />
-            <div class="row">
-              ${
-                canCash
-                  ? `<button class="amber" style="flex:1" onclick="cashOutStaker(${idx})">CHOMOA ${liveWin} ${state.currency}</button>`
-                  : `<button class="green" style="flex:1" ${!canBet ? "disabled" : ""} onclick="placeStakerBet(${idx})">
-                      ${s.status === "betting" ? "DAU LIPO HEWANI" : "WEKA DAU"}
-                    </button>`
-              }
-            </div>
+    function renderAdminDeposits() {
+      const list = document.getElementById('adminTxList');
+      if (!state.deposits.length) {
+        list.textContent = 'Hakuna amana zilizorekodiwa bado.';
+        return;
+      }
+      list.innerHTML = state.deposits.map(d => `
+        <div class="tx-item">
+          <div>
+            <strong>${d.phone}</strong> • ${d.method}<br/>
+            <span style="color:var(--text-muted)">${d.time}</span>
           </div>
-        `;
-      }).join("");
+          <strong style="color:#4ade80">+${state.currency} ${Number(d.amount).toFixed(2)}</strong>
+        </div>
+      `).join('');
     }
 
-    function placeStakerBet(idx) {
-      const s = state.stakers[idx];
-      if (state.phase !== "countdown" || s.status !== "idle") return;
-      if (s.amount > state.balance) return alert("Salio halitoshi. Weka pesa au subiri bonasi ya Admin.");
-      state.balance = Number((state.balance - s.amount).toFixed(2));
-      s.status = "betting";
-      s.payout = 0;
-      renderBalance();
-      renderStakers();
+    // Auth
+    function openAuthModal() {
+      if (state.currentUser) {
+        document.getElementById('loggedOutView').style.display = 'none';
+        document.getElementById('loggedInView').style.display = 'flex';
+        document.getElementById('userProfileInfo').innerHTML =
+          `Namba ya Simu: <strong>${state.currentUser}</strong><br/>Salio: <strong>${state.currency} ${getBalance().toFixed(2)}</strong>`;
+      } else {
+        document.getElementById('loggedOutView').style.display = 'flex';
+        document.getElementById('loggedInView').style.display = 'none';
+      }
+      openModal('authModal');
     }
 
-    function cashOutStaker(idx) {
-      const s = state.stakers[idx];
-      if (state.phase !== "flying" || s.status !== "betting") return;
-      const win = Number((s.amount * state.multiplier).toFixed(2));
-      state.balance = Number((state.balance + win).toFixed(2));
-      s.status = "cashed";
-      s.payout = win;
-      renderBalance();
-      renderStakers();
+    function loginOrRegister() {
+      const phone = document.getElementById('authPhone').value.trim();
+      const pass = document.getElementById('authPass').value.trim();
+      if (!phone) {
+        showToast('Ingiza namba yako ya simu.');
+        return;
+      }
+      if (!state.users[phone]) {
+        state.users[phone] = { password: pass, balance: 0 };
+        showToast('Akaunti mpya imeundwa!');
+      } else {
+        if (state.users[phone].password && state.users[phone].password !== pass) {
+          showToast('Nenosiri si sahihi!');
+          return;
+        }
+        showToast('Umeingia kikamilifu!');
+      }
+      state.currentUser = phone;
+      saveState();
+      updateUI();
+      closeModal('authModal');
     }
 
-    const canvas = document.getElementById("aviatorCanvas");
-    const ctx = canvas.getContext("2d");
-    let flightClock = 0;
+    function logoutUser() {
+      state.currentUser = null;
+      saveState();
+      updateUI();
+      closeModal('authModal');
+      showToast('Umetoka kwenye akaunti.');
+    }
 
-    function drawUnpredictableStage(elapsedSec, flewAway) {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // 60s prompt only (no link shown or opened)
+    let pendingDeposit = null;
+    let stkTimerInterval = null;
+    let stkSecondsLeft = 60;
 
-      const w = rect.width;
-      const h = rect.height;
+    function startStkPromptOnly() {
+      if (!state.currentUser) {
+        closeModal('depositModal');
+        openAuthModal();
+        showToast('Tafadhali ingia kwenye akaunti kwanza.');
+        return;
+      }
+      const phone = document.getElementById('depPhone').value.trim() || state.currentUser;
+      const amount = parseFloat(document.getElementById('depAmount').value);
+      if (!phone || isNaN(amount) || amount < 10) {
+        showToast('Weka namba sahihi na kiasi cha kuanzia 10.');
+        return;
+      }
+
+      pendingDeposit = { phone, amount };
+      closeModal('depositModal');
+
+      document.getElementById('stkCustomerDetail').innerHTML =
+        `Namba: <strong>${phone}</strong> • Kiasi: <strong>${state.currency} ${amount.toFixed(2)}</strong><br/>Weka <strong>PIN</strong> yako kwenye simu kuthibitisha.`;
+      document.getElementById('stkSubStatus').textContent = 'Inasubiri PIN yako kwenye simu...';
+
+      openModal('stkModal');
+      startStkCountdown();
+    }
+
+    function startStkCountdown() {
+      clearInterval(stkTimerInterval);
+      stkSecondsLeft = 60;
+      const ring = document.getElementById('stkRingProgress');
+      const text = document.getElementById('stkSecondsText');
+      const circumference = 326.72;
+
+      ring.style.strokeDashoffset = 0;
+      text.textContent = stkSecondsLeft;
+
+      stkTimerInterval = setInterval(() => {
+        stkSecondsLeft--;
+        if (stkSecondsLeft < 0) {
+          clearInterval(stkTimerInterval);
+          text.textContent = '0';
+          document.getElementById('stkSubStatus').textContent = 'Muda wa sekunde 60 umeisha. Thibitisha kama umeweka PIN.';
+          return;
+        }
+        text.textContent = stkSecondsLeft;
+        const offset = circumference - (stkSecondsLeft / 60) * circumference;
+        ring.style.strokeDashoffset = offset;
+      }, 1000);
+    }
+
+    function confirmDepositPrompt() {
+      if (!pendingDeposit) return;
+      clearInterval(stkTimerInterval);
+      setBalance(getBalance() + pendingDeposit.amount);
+      state.deposits.unshift({
+        phone: pendingDeposit.phone,
+        amount: pendingDeposit.amount,
+        method: state.optimaAccountId ? `Prompt (${state.optimaAccountId})` : 'STK Prompt (60s)',
+        time: new Date().toLocaleTimeString()
+      });
+      saveState();
+      showToast(`Amana ya ${state.currency} ${pendingDeposit.amount.toFixed(2)} imeongezwa!`);
+      pendingDeposit = null;
+      closeModal('stkModal');
+    }
+
+    function cancelStkModal() {
+      clearInterval(stkTimerInterval);
+      closeModal('stkModal');
+    }
+
+    function submitWithdraw() {
+      if (!state.currentUser) {
+        closeModal('withdrawModal');
+        openAuthModal();
+        return;
+      }
+      const amt = parseFloat(document.getElementById('withAmount').value);
+      if (isNaN(amt) || amt <= 0 || amt > getBalance()) {
+        showToast('Salio halitoshi au kiasi si sahihi.');
+        return;
+      }
+      setBalance(getBalance() - amt);
+      closeModal('withdrawModal');
+      showToast(`Ombi la kutoa ${state.currency} ${amt.toFixed(2)} limepokelewa.`);
+    }
+
+    // Aviator Game Engine
+    let gamePhase = 'WAITING';
+    let currentMultiplier = 1.00;
+    let targetCrash = 2.00;
+    let waitCountdown = 5.0;
+    let flightStartTime = 0;
+
+    const bets = {
+      1: { queued: false, active: false, amount: 50, cashedOut: false },
+      2: { queued: false, active: false, amount: 100, cashedOut: false }
+    };
+
+    function adjustBet(slot, delta) {
+      const inp = document.getElementById(`betInput${slot}`);
+      const val = Math.max(10, (parseFloat(inp.value) || 10) + delta);
+      inp.value = val;
+      updateBetButtonsUI();
+    }
+
+    function setBet(slot, val) {
+      document.getElementById(`betInput${slot}`).value = val;
+      updateBetButtonsUI();
+    }
+
+    document.getElementById('betInput1').addEventListener('input', updateBetButtonsUI);
+    document.getElementById('betInput2').addEventListener('input', updateBetButtonsUI);
+
+    function handleBetAction(slot) {
+      if (!state.currentUser) {
+        openAuthModal();
+        showToast('Ingia kwenye akaunti kucheza.');
+        return;
+      }
+
+      const b = bets[slot];
+      const inputAmt = Math.max(10, parseFloat(document.getElementById(`betInput${slot}`).value) || 10);
+
+      if (gamePhase === 'FLYING' && b.active && !b.cashedOut) {
+        b.cashedOut = true;
+        b.active = false;
+        const winAmt = b.amount * currentMultiplier;
+        setBalance(getBalance() + winAmt);
+        showToast(`Umechomoa ${state.currency} ${winAmt.toFixed(2)} (${currentMultiplier.toFixed(2)}x)!`);
+        updateBetButtonsUI();
+        return;
+      }
+
+      if (b.queued) {
+        b.queued = false;
+        setBalance(getBalance() + b.amount);
+        showToast('Dau limeghairiwa.');
+        updateBetButtonsUI();
+        return;
+      }
+
+      if (getBalance() < inputAmt) {
+        showToast('Salio halitoshi! Weka pesa kwanza.');
+        openModal('depositModal');
+        return;
+      }
+
+      setBalance(getBalance() - inputAmt);
+      b.amount = inputAmt;
+      b.queued = true;
+      b.cashedOut = false;
+      updateBetButtonsUI();
+    }
+
+    function updateBetButtonsUI() {
+      [1, 2].forEach(slot => {
+        const btn = document.getElementById(`betBtn${slot}`);
+        const sub = document.getElementById(`betBtnSub${slot}`);
+        const inputAmt = Math.max(10, parseFloat(document.getElementById(`betInput${slot}`).value) || 10);
+        const b = bets[slot];
+
+        if (gamePhase === 'FLYING' && b.active && !b.cashedOut) {
+          btn.className = 'action-btn cashout';
+          btn.firstChild.textContent = 'CHOMOA';
+          sub.textContent = `${(b.amount * currentMultiplier).toFixed(2)} ${state.currency}`;
+        } else if (b.queued) {
+          btn.className = 'action-btn cancel';
+          btn.firstChild.textContent = 'GHAIRI';
+          sub.textContent = 'Inasubiri mzunguko';
+        } else {
+          btn.className = 'action-btn';
+          btn.firstChild.textContent = 'WEKA DAU';
+          sub.textContent = `${inputAmt.toFixed(2)} ${state.currency}`;
+        }
+      });
+    }
+
+    function generateCrashPoint() {
+      if (state.plannedMultipliers.length > 0) {
+        const next = state.plannedMultipliers.shift();
+        saveState();
+        return Math.max(1.00, Number(next));
+      }
+      const r = Math.random();
+      if (r < 0.08) return 1.00;
+      return Math.max(1.05, Number((0.96 / (1 - r)).toFixed(2)));
+    }
+
+    function startWaitingPhase() {
+      gamePhase = 'WAITING';
+      currentMultiplier = 1.00;
+      waitCountdown = 5.0;
+      const multEl = document.getElementById('multiplierDisplay');
+      const statusEl = document.getElementById('statusLabel');
+      const barWrap = document.getElementById('waitBarWrap');
+
+      multEl.classList.remove('flew-away');
+      multEl.textContent = '1.00x';
+      statusEl.textContent = 'INATAYARISHA MZUNGUKO...';
+      barWrap.style.display = 'block';
+      updateBetButtonsUI();
+    }
+
+    function startFlyingPhase() {
+      gamePhase = 'FLYING';
+      targetCrash = generateCrashPoint();
+      flightStartTime = performance.now();
+      document.getElementById('waitBarWrap').style.display = 'none';
+      document.getElementById('statusLabel').textContent = 'INAPAA...';
+
+      [1, 2].forEach(slot => {
+        if (bets[slot].queued) {
+          bets[slot].queued = false;
+          bets[slot].active = true;
+          bets[slot].cashedOut = false;
+        }
+      });
+      updateBetButtonsUI();
+    }
+
+    function triggerCrash() {
+      gamePhase = 'CRASHED';
+      const multEl = document.getElementById('multiplierDisplay');
+      const statusEl = document.getElementById('statusLabel');
+      multEl.classList.add('flew-away');
+      multEl.textContent = `${targetCrash.toFixed(2)}x`;
+      statusEl.textContent = 'NDEGE IMEONDOKA!';
+
+      [1, 2].forEach(slot => {
+        bets[slot].active = false;
+        bets[slot].cashedOut = false;
+      });
+
+      state.history.unshift(targetCrash);
+      if (state.history.length > 25) state.history.pop();
+      saveState();
+      updateUI();
+
+      setTimeout(startWaitingPhase, 2600);
+    }
+
+    const canvas = document.getElementById('aviatorCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth * window.devicePixelRatio;
+      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let lastFrameTime = performance.now();
+
+    function gameLoop(now) {
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+
+      if (gamePhase === 'WAITING') {
+        waitCountdown -= dt;
+        const pct = Math.max(0, (waitCountdown / 5.0) * 100);
+        document.getElementById('waitBarFill').style.width = `${pct}%`;
+        if (waitCountdown <= 0) {
+          startFlyingPhase();
+        }
+      } else if (gamePhase === 'FLYING') {
+        const elapsed = (now - flightStartTime) / 1000;
+        currentMultiplier = Math.pow(Math.E, 0.13 * elapsed);
+
+        [1, 2].forEach(slot => {
+          const b = bets[slot];
+          const autoOn = document.getElementById(`autoCheck${slot}`).checked;
+          const autoTarget = parseFloat(document.getElementById(`autoVal${slot}`).value) || 2.0;
+          if (b.active && !b.cashedOut && autoOn && currentMultiplier >= autoTarget) {
+            b.cashedOut = true;
+            b.active = false;
+            const winAmt = b.amount * autoTarget;
+            setBalance(getBalance() + winAmt);
+            showToast(`Auto-Chomoa ${state.currency} ${winAmt.toFixed(2)} (${autoTarget.toFixed(2)}x)!`);
+          }
+        });
+
+        if (currentMultiplier >= targetCrash) {
+          currentMultiplier = targetCrash;
+          triggerCrash();
+        } else {
+          document.getElementById('multiplierDisplay').textContent = `${currentMultiplier.toFixed(2)}x`;
+          updateBetButtonsUI();
+        }
+      }
+
+      drawStage(now);
+      requestAnimationFrame(gameLoop);
+    }
+
+    function drawStage(now) {
+      const w = canvas.width;
+      const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
       ctx.lineWidth = 1;
-      for (let i = 1; i < 5; i++) {
-        const y = (h / 5) * i;
+      for (let x = 0; x < w; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 60) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      const midX = w * 0.5 + Math.sin(elapsedSec * 1.45) * (w * 0.055);
-      const bobY = h * 0.52 + Math.sin(elapsedSec * 3.2) * 26 + Math.cos(elapsedSec * 1.85) * 14;
-      const tiltAngle = Math.cos(elapsedSec * 3.2) * 0.25;
+      if (gamePhase === 'FLYING') {
+        const progress = Math.min(1, (currentMultiplier - 1) / 4);
+        const bob = Math.sin(now / 180) * 8;
+        const endX = w * (0.15 + progress * 0.65);
+        const endY = h * (0.82 - progress * 0.55) + bob;
 
-      const planeX = flewAway ? Math.min(w * 0.68, midX + 26) : midX;
-      const planeY = flewAway ? 24 : bobY;
+        const grad = ctx.createLinearGradient(0, h, 0, endY);
+        grad.addColorStop(0, 'rgba(229, 25, 55, 0.02)');
+        grad.addColorStop(1, 'rgba(229, 25, 55, 0.28)');
 
-      ctx.save();
-      ctx.translate(planeX, planeY);
-      ctx.rotate(flewAway ? -0.58 : tiltAngle);
-      ctx.fillStyle = flewAway ? "#f87171" : "#fb7185";
-      ctx.beginPath();
-      ctx.moveTo(15, 0);
-      ctx.lineTo(-11, -7);
-      ctx.lineTo(-6, 0);
-      ctx.lineTo(-11, 7);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.quadraticCurveTo(endX * 0.55, h * 0.85, endX, endY);
+        ctx.lineTo(endX, h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.quadraticCurveTo(endX * 0.55, h * 0.85, endX, endY);
+        ctx.strokeStyle = '#e51937';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(endX, endY);
+        ctx.fillStyle = '#e51937';
+        ctx.beginPath();
+        ctx.moveTo(22, 0);
+        ctx.lineTo(-16, -11);
+        ctx.lineTo(-9, 0);
+        ctx.lineTo(-16, 11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
     }
 
-    let lastTick = Date.now();
-    setInterval(() => {
-      const now = Date.now();
-      const dt = Math.min(0.25, (now - lastTick) / 1000);
-      lastTick = now;
-
-      const multEl = document.getElementById("multiplierText");
-      const statusEl = document.getElementById("statusText");
-
-      if (state.phase === "countdown") {
-        ensureUpcomingQueue();
-        state.targetCrash = Number(state.upcomingThree[0].toFixed(2));
-        state.countdown -= dt;
-        flightClock = 0;
-        multEl.className = "multiplier";
-        multEl.textContent = "1.00x";
-        statusEl.textContent = `Mzunguko mpya unaanza baada ya sekunde ${Math.max(0, state.countdown).toFixed(1)}`;
-        drawUnpredictableStage(0, false);
-        if (state.countdown <= 0) {
-          state.multiplier = 1.0;
-          state.phase = "flying";
-          renderStakers();
-        }
-      } else if (state.phase === "flying") {
-        flightClock += dt;
-        const step = dt * (0.22 + state.multiplier * 0.08);
-        const nextMult = Number((state.multiplier + step).toFixed(2));
-
-        if (nextMult >= state.targetCrash) {
-          state.multiplier = state.targetCrash;
-          state.phase = "crashed";
-          multEl.className = "multiplier crashed";
-          multEl.textContent = `${state.targetCrash.toFixed(2)}x`;
-          statusEl.textContent = `IMEONDOKA kwenye ${state.targetCrash.toFixed(2)}x!`;
-          drawUnpredictableStage(flightClock, true);
-
-          state.history.unshift(state.targetCrash);
-          state.upcomingThree.shift();
-          ensureUpcomingQueue();
-          state.targetCrash = Number(state.upcomingThree[0].toFixed(2));
-
-          state.stakers.forEach(s => {
-            if (s.status === "betting") s.status = "lost";
-          });
-          renderHistory();
-          renderNextThreeMultipliers();
-          renderStakers();
-
-          setTimeout(() => {
-            state.stakers.forEach(s => { s.status = "idle"; s.payout = 0; });
-            state.countdown = 4.0;
-            state.phase = "countdown";
-            renderStakers();
-          }, 2000);
-        } else {
-          state.multiplier = nextMult;
-          multEl.className = "multiplier active";
-          multEl.textContent = `${state.multiplier.toFixed(2)}x`;
-          statusEl.textContent = "Ndege inacheza juu na chini katikati — Chomoa kabla haijaondoka!";
-          drawUnpredictableStage(flightClock, false);
-
-          state.stakers.forEach((s, idx) => {
-            if (s.status === "betting" && state.multiplier >= s.autoCashout) {
-              cashOutStaker(idx);
-            }
-          });
-          renderStakers();
-        }
-      }
-    }, 80);
-
-    updateAuthUI();
-    updatePhonePlaceholder("deposit");
-    updatePhonePlaceholder("withdraw");
-    renderBalance();
-    renderHistory();
-    renderStakers();
-    renderDepositsList();
-    renderWithdrawalsList();
-    renderNextThreeMultipliers();
-    refreshGatewayInfo();
-    drawUnpredictableStage(0, false);
+    loadState();
+    updateUI();
+    startWaitingPhase();
+    requestAnimationFrame(gameLoop);
   </script>
 </body>
 </html>
