@@ -804,18 +804,26 @@
       updateSlotButtons();
       renderStakers();
     }
-          // Jisajili, Ingia na Umesahau Nenosiri
-    document.getElementById("register-btn").addEventListener("click", () => {
+          function setAuthMessage(text) {
+      const msgEl = document.getElementById("auth-msg");
+      if (msgEl) {
+        msgEl.textContent = text;
+      }
+    }
+
+    // Jisajili, Ingia na Umesahau Nenosiri
+    document.getElementById("register-btn").addEventListener("click", (e) => {
+      e.preventDefault();
       const name = document.getElementById("reg-name").value.trim();
       const phone = document.getElementById("reg-phone").value.trim();
       const password = document.getElementById("reg-pass").value.trim();
 
       if (!name || !phone || !password) {
-        document.getElementById("auth-msg").textContent = "Jaza jina, namba ya simu na nenosiri.";
+        setAuthMessage("Taarifa si sahihi. Tafadhali jaza jina, namba ya simu na nenosiri.");
         return;
       }
       if (state.users.some(u => u.phone === phone)) {
-        document.getElementById("auth-msg").textContent = "Namba hii tayari imesajiliwa. Tumia Ingia au Badili Nenosiri.";
+        setAuthMessage("Taarifa si sahihi. Namba hii tayari imesajiliwa.");
         return;
       }
 
@@ -823,50 +831,58 @@
       state.users.push(user);
       state.currentUserPhone = user.phone;
       saveState();
-      document.getElementById("auth-msg").textContent =
-        `Imesajiliwa kikamilifu! Karibu ${user.name} (${user.phone}).`;
+
+      document.getElementById("reg-name").value = "";
+      document.getElementById("reg-phone").value = "";
+      document.getElementById("reg-pass").value = "";
+
+      setAuthMessage(`Usajili umefanikiwa! Karibu ${user.name} (${user.phone}).`);
       refreshAll();
     });
 
-    document.getElementById("login-btn").addEventListener("click", () => {
+    document.getElementById("login-btn").addEventListener("click", (e) => {
+      e.preventDefault();
       const phone = document.getElementById("login-phone").value.trim();
       const password = document.getElementById("login-pass").value.trim();
-      const user = state.users.find(u => u.phone === phone);
 
-      if (!user) {
-        document.getElementById("auth-msg").textContent = "Akaunti haikupatikana. Jisajili kwanza.";
+      if (!phone || !password) {
+        setAuthMessage("Taarifa si sahihi. Weka namba ya simu na nenosiri.");
         return;
       }
-      if (user.password !== password) {
-        document.getElementById("auth-msg").textContent = "Nenosiri si sahihi. Jaribu tena au badili nenosiri.";
+
+      const user = state.users.find(u => u.phone === phone);
+      if (!user || user.password !== password) {
+        setAuthMessage("Taarifa si sahihi. Hakikisha namba ya simu na nenosiri viko sahihi.");
         return;
       }
 
       state.currentUserPhone = user.phone;
       saveState();
-      document.getElementById("auth-msg").textContent =
-        `Imeingia kikamilifu! Karibu ${user.name}.`;
+      setAuthMessage(`Umeingia kikamilifu! Karibu ${user.name}.`);
       refreshAll();
     });
 
-    document.getElementById("reset-pass-btn").addEventListener("click", () => {
+    document.getElementById("reset-pass-btn").addEventListener("click", (e) => {
+      e.preventDefault();
       const phone = document.getElementById("reset-phone").value.trim();
       const newPass = document.getElementById("reset-new-pass").value.trim();
+
       if (!phone || !newPass) {
-        document.getElementById("auth-msg").textContent = "Weka namba ya simu na nenosiri jipya.";
+        setAuthMessage("Taarifa si sahihi. Weka namba ya simu na nenosiri jipya.");
         return;
       }
+
       const user = state.users.find(u => u.phone === phone);
       if (!user) {
-        document.getElementById("auth-msg").textContent = "Hakuna akaunti yenye namba hiyo.";
+        setAuthMessage("Taarifa si sahihi. Akaunti haikupatikana.");
         return;
       }
+
       user.password = newPass;
       saveState();
       document.getElementById("reset-phone").value = "";
       document.getElementById("reset-new-pass").value = "";
-      document.getElementById("auth-msg").textContent =
-        `Nenosiri limebadilishwa kikamilifu kwa namba ${user.phone}.`;
+      setAuthMessage(`Nenosiri limebadilishwa kikamilifu kwa akaunti ${user.phone}.`);
     });
 
     function handleSlotAction(slotKey, inputId) {
